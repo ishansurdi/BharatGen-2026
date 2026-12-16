@@ -12,7 +12,7 @@ body {
 }
 
 h1, h2, h3 { line-height: 1.25; margin: 0 0 var(--space-3); letter-spacing: -0.01em; }
-h1 { font-size: var(--fs-lg); }
+h1 { font-size: var(--fs-xl); }
 h2 { font-size: var(--fs-xl); }
 h3 { font-size: var(--fs-md); }
 p { margin: 0 0 var(--space-3); }
