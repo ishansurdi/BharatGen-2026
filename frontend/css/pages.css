@@ -13,7 +13,7 @@
 
 /* the best match: one answer given the room, the plant growing in its corner */
 .spot { position: relative; margin-bottom: var(--space-10); padding: var(--space-6) var(--space-6) var(--space-6); padding-right: 120px; border-radius: var(--radius); background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: var(--shadow-raised); overflow: hidden; animation: lift 600ms cubic-bezier(.2, .7, .2, 1) both; }
-.spot::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--color-primary); }
+.spot::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--c, var(--color-primary)); }
 .spot::after { content: ""; position: absolute; right: -60px; bottom: -80px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(closest-side, var(--color-ok-soft), transparent); pointer-events: none; z-index: 0; }
 .spot__kicker { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; margin: 0 0 var(--space-3); font-size: var(--fs-sm); color: var(--color-muted); }
 .spot__kicker > span { display: inline-flex; gap: var(--space-2); align-items: center; }
@@ -57,9 +57,9 @@
   box-shadow: inset 0 -3px 0 var(--color-bg); transition: transform 200ms ease, border-color 200ms ease;
   animation: slide-out 500ms cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 90ms + 300ms);
 }
-.drawer:hover { transform: translateX(6px); border-color: var(--color-primary); }
+.drawer:hover { transform: translateX(6px); border-color: var(--c, var(--color-primary)); }
 .drawer__dots { grid-column: 1 / -1; display: flex; gap: 4px; }
-.drawer__dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--color-primary); }
+.drawer__dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--c, var(--color-primary)); }
 .drawer__name { display: flex; gap: var(--space-2); align-items: center; font-weight: 600; font-size: var(--fs-sm); }
 .drawer__state { grid-column: 1 / -1; display: flex; gap: var(--space-1); align-items: center; font-size: var(--fs-xs); color: var(--color-muted); }
 .drawer--ok .drawer__state { color: var(--color-ok); }
@@ -176,3 +176,12 @@
   .flow__wire::before { left: -4px; top: 0; }
   @keyframes ride { 0% { opacity: 1; top: 0; } 90% { opacity: 1; } 100% { opacity: 0; top: calc(100% - 10px); } }
 }
+
+/* one colour per collection, the same as its road on the home page */
+.is-farmer { --c: var(--c-farmer); --c-soft: var(--c-farmer-soft); }
+.is-complaint { --c: var(--c-complaint); --c-soft: var(--c-complaint-soft); }
+.is-legal { --c: var(--c-legal); --c-soft: var(--c-legal-soft); }
+.section.is-farmer .section__icon, .section.is-complaint .section__icon, .section.is-legal .section__icon { background: var(--c-soft); color: var(--c); }
+.section[class*="is-"] .card:not(.card--muted) { border-left: 3px solid var(--c); }
+.drawer[class*="is-"] .drawer__name .icon { color: var(--c); }
+.board__hero h1, .about h1 { font-size: var(--fs-2xl); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
