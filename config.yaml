@@ -51,6 +51,7 @@ engines:
 complaint_board:
   departments: data/curated/departments.json
   repeat_threshold: 0.90
+  group_threshold: 0.75         # review items this similar form one emerging issue
   recent_window: 500            # complaints kept for repeat checks
 
 api:
