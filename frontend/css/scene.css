@@ -34,6 +34,6 @@
   .sprout__leaf, .sprout__bud { animation: none; transform: none; }
 }
 
-/* a seedling at the foot of the home hero, growing beside the cabinet */
-.hero > .sprout { position: absolute; right: calc(-1 * var(--space-4)); bottom: var(--space-4); width: 52px; height: 78px; z-index: 1; }
-@media (max-width: 820px) { .hero > .sprout { display: none; } }
+/* a seedling growing out of the search box's top-right corner */
+.hero__ask > .sprout { position: absolute; right: var(--space-6); bottom: calc(100% - 6px); width: 52px; height: 78px; z-index: 1; pointer-events: none; }
+@media (max-width: 520px) { .hero__ask > .sprout { display: none; } }
