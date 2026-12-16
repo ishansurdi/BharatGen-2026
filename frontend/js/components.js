@@ -66,7 +66,7 @@ export function card(engine, result, lookups, muted = false, rank = 0) {
 /** A titled block of results from one engine, with a warning when nothing is confident. */
 export function engineSection(engine, result, lookups, extra = null) {
   const confident = result.status === "ok";
-  return h("section", { class: "section", id: `section-${engine}`, "aria-labelledby": `heading-${engine}` },
+  return h("section", { class: `section is-${engine}`, id: `section-${engine}`, "aria-labelledby": `heading-${engine}` },
     h("div", { class: "section__head" },
       h("span", { class: "section__icon" }, icon(engine)),
       h("h2", { id: `heading-${engine}` }, t(`engine_${engine}`)),
@@ -107,8 +107,8 @@ export const stats = (items) =>
     h("div", { class: "stat" }, h("dt", { class: "stat__label" }, label), h("dd", { class: "stat__value" }, value))));
 
 /** An Icons8 picture named in CONFIG.art; decorative, so screen readers skip it. */
-export const art = (name, size = 48) =>
-  h("img", { class: "art", src: CONFIG.icons8(CONFIG.art[name]), alt: "", width: size, height: size, loading: "lazy" });
+export const art = (name, size = 48, color) =>
+  h("img", { class: "art", src: CONFIG.icons8(CONFIG.art[name], color), alt: "", width: size, height: size, loading: "lazy" });
 
 /** A line illustration from CONFIG.illustrations; decorative. */
 export const illustration = (name, cls = "") =>
