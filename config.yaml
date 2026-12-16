@@ -16,6 +16,9 @@ storage:
   vectors_dir: data/vectors
   dtype: float16
 
+build:
+  chunk_size: 2000              # texts per saved part, so a failed build resumes
+
 search:
   candidates: 50                # nearest vectors fetched before grouping
 
