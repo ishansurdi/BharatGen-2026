@@ -70,3 +70,9 @@ prepare:
     min_question_chars: 10
     min_answer_chars: 25
     drop_patterns: [weather, incomplete, irrelevant, call disconnect, no response, test call]
+  # Counts shown in the home page's "What farmers ask" charts (no model calls).
+  insights:
+    source: data/clean/farmer.jsonl
+    out: frontend/data/insights.json
+    top_n: 8
+    skip: [Others, NA, ""]
