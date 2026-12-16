@@ -27,6 +27,14 @@ app = FastAPI(title="BharatGen Embeddathon", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=cfg.cors_origins, allow_methods=["*"], allow_headers=["*"])
 
 
+@app.middleware("http")
+async def revalidate(request, call_next):
+    """Browsers must check every file with the server, so an edited module is never mixed with a stale one."""
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 class TextIn(BaseModel):
     text: str
 
