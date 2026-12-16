@@ -2,6 +2,9 @@
 export const CONTENT = {
   en: {
     nav_results: "Results",
+    bestMatch: "Best match",
+    alsoFound: "Also found",
+    alsoFoundLede: "Other places we looked, in case they help.",
     crumbs: "You are here",
     youAsked: "You asked",
     scriptLabel: "Script",
@@ -165,6 +168,9 @@ export const CONTENT = {
   },
   mr: {
     nav_results: "निकाल",
+    bestMatch: "सर्वोत्तम जुळणी",
+    alsoFound: "हेही सापडले",
+    alsoFoundLede: "आम्ही पाहिलेल्या इतर ठिकाणी, उपयोगी पडल्यास.",
     crumbs: "तुम्ही येथे आहात",
     youAsked: "तुम्ही विचारले",
     scriptLabel: "लिपी",
@@ -328,6 +334,9 @@ export const CONTENT = {
   },
   hi: {
     nav_results: "नतीजे",
+    bestMatch: "सबसे अच्छा मिलान",
+    alsoFound: "यह भी मिला",
+    alsoFoundLede: "जिन और जगहों में हमने देखा, शायद काम आए.",
     crumbs: "आप यहाँ हैं",
     youAsked: "आपने पूछा",
     scriptLabel: "लिपि",
