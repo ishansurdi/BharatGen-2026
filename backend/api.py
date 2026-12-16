@@ -40,7 +40,7 @@ def _clean(body: TextIn) -> str:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"ok": True, "engines": list(state["service"].engines)}
+    return {"ok": True, "engines": {name: len(e.corpus) for name, e in state["service"].engines.items()}}
 
 
 @app.post("/api/search")
