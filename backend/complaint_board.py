@@ -1,0 +1,60 @@
+"""Department board: routes complaints, flags repeats and groups the review queue."""
+from __future__ import annotations
+
+import json
+from collections import deque
+
+import numpy as np
+
+from backend.config import Config, path
+
+
+class ComplaintBoard:
+    """In-memory state of routed complaints for the demo board."""
+
+    def __init__(self, cfg: Config):
+        self.cfg = cfg
+        with open(path(cfg.departments), encoding="utf-8") as fh:
+            self.departments = {d["id"]: d for d in json.load(fh)}
+        self.counts = {dept_id: 0 for dept_id in self.departments}
+        self.review: list[dict] = []
+        self.recent: deque[tuple[np.ndarray, dict]] = deque(maxlen=cfg.recent_window)
+
+    def route(self, text: str, query: np.ndarray, result: dict) -> dict:
+        """Assign a complaint from an Engine result, or send it to human review."""
+        ranked = result["results"]
+        entry = {"text": text, "repeat_of": self._repeat_of(query)}
+        if result["status"] == "ok":
+            top = ranked[0]
+            entry.update(status="routed", department=self.departments.get(top["key"], {"id": top["key"]}),
+                         score=top["score"], because=top["evidence"],
+                         runner_up=ranked[1] if len(ranked) > 1 else None)
+            self.counts[top["key"]] = self.counts.get(top["key"], 0) + 1
+        else:
+            entry.update(status="review", closest=ranked[:2])
+            self.review.append({"text": text, "vector": query})
+        self.recent.append((query, {"text": text, "department": entry.get("department", {}).get("id")}))
+        return entry
+
+    def snapshot(self) -> dict:
+        return {"departments": [dict(d, count=self.counts[i]) for i, d in self.departments.items()],
+                "review_groups": self._group_review()}
+
+    def _repeat_of(self, query: np.ndarray) -> dict | None:
+        if not self.recent:
+            return None
+        sims = np.array([float(v @ query) for v, _ in self.recent])
+        i = int(sims.argmax())
+        return dict(self.recent[i][1], score=round(float(sims[i]), 4)) if sims[i] >= self.cfg.repeat_threshold else None
+
+    def _group_review(self) -> list[dict]:
+        """Greedy grouping: each item joins the first group whose leader is similar enough."""
+        groups: list[dict] = []
+        for item in self.review:
+            home = next((g for g in groups if float(g["leader"] @ item["vector"]) >= self.cfg.group_threshold), None)
+            if home is None:
+                groups.append({"leader": item["vector"], "texts": [item["text"]]})
+            else:
+                home["texts"].append(item["text"])
+        groups.sort(key=lambda g: -len(g["texts"]))
+        return [{"size": len(g["texts"]), "texts": g["texts"]} for g in groups]
