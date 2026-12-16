@@ -10,7 +10,7 @@ export function boardView() {
     const max = Math.max(0, ...data.departments.map((d) => d.count));
     return [
       h("section", { "aria-labelledby": "board-title" },
-        h("h2", { id: "board-title" }, t("boardTitle")),
+        h("h1", { id: "board-title" }, t("boardTitle")),
         h("p", { class: "hero__lede" }, t("boardLede")),
         h("div", { class: "tiles" }, data.departments.map((d) => tile(d, max)))),
       h("section", { "aria-labelledby": "review-title" },
