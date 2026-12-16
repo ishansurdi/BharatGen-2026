@@ -2,7 +2,7 @@
 // search box cycles its example. All of it is skipped when the reader asks for less motion.
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const SELECTOR = ".block, .stat, .engine, .trust li, .chart";
+const SELECTOR = ".block, .stat, .roads__lines, .dest, .trust li, .chart";
 
 /** Fades sections in once, counts up the stats, and grows charts when they first show. */
 export function reveal(root) {
