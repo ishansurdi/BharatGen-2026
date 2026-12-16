@@ -1,0 +1,23 @@
+// Every frontend setting lives here.
+export const CONFIG = {
+  appName: "Sahayak",
+  apiBase: "",
+  languages: [
+    { code: "en", label: "English" },
+    { code: "mr", label: "मराठी" },
+    { code: "hi", label: "हिन्दी" },
+  ],
+  defaultLanguage: "en",
+  textScales: [0.9, 1, 1.2],
+  // How each engine's records become a card. With "lookup", fields come from that
+  // table (loaded from /api/board) for the result's key, over the record's own fields.
+  // A field may hold {en, mr, hi}; the current language is picked.
+  // "evidence" is the record field listed under "Why this result" (null hides it).
+  engines: {
+    farmer: { icon: "🌾", title: "question", body: "answer", meta: ["crop", "district", "year", "source"], evidence: "question" },
+    complaint: { icon: "🏛️", lookup: "departments", title: "name", body: "description", meta: ["helpline"], evidence: "text" },
+    legal: { icon: "⚖️", title: "title", body: "summary", meta: ["act", "section", "scope"], evidence: null },
+  },
+  engineOrder: ["farmer", "complaint", "legal"],
+  complaintEngine: "complaint",
+};
