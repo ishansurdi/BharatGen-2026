@@ -15,6 +15,7 @@
   --color-border: #e1ded5;
   --color-border-strong: #c9c5b9;
   --color-text: #1c2230;
+  --color-ink: #141b2d;
   --color-muted: #586174;
   --color-focus: #ffbf47;
 
@@ -44,6 +45,7 @@
   --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
   --space-12: 3rem;
 
   --radius-sm: 6px;
