@@ -121,3 +121,50 @@ th, td { text-align: left; vertical-align: top; padding: var(--space-3) var(--sp
 thead th { background: var(--color-bg); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-muted); }
 tbody tr:last-child > * { border-bottom: 0; }
 tbody th { font-weight: 600; }
+
+/* charts: one navy hue, thin bars with rounded data ends, recessive tracks */
+.chart { margin: 0; padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.chart--wide { grid-column: 1 / -1; }
+.chart figcaption { font-weight: 600; margin-bottom: var(--space-4); }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.bars__row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 4.5rem; gap: var(--space-3); align-items: center; font-size: var(--fs-sm); border-radius: var(--radius-sm); }
+.bars__row:hover { background: var(--color-bg); }
+.bars__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars__track { height: 12px; }
+.bars__fill { display: block; height: 100%; width: var(--w); background: var(--color-primary); border-radius: 0 4px 4px 0; transform-origin: left; }
+.bars__value { text-align: right; font-variant-numeric: tabular-nums; color: var(--color-muted); }
+.cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; align-items: end; height: 180px; padding-top: var(--space-6); border-bottom: 1px solid var(--color-border-strong); }
+.cols__col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.cols__bar { display: block; height: var(--h); margin: 0 18%; background: var(--color-primary); opacity: 0.55; border-radius: 4px 4px 0 0; transform-origin: bottom; transition: opacity 150ms ease; }
+.cols__col.is-peak .cols__bar, .cols__col:hover .cols__bar { opacity: 1; }
+.cols__name { position: absolute; top: 100%; left: 0; right: 0; padding-top: var(--space-1); text-align: center; font-size: var(--fs-xs); color: var(--color-muted); }
+.cols__col.is-peak::before, .cols__col:hover::before {
+  content: attr(data-tip); position: absolute; bottom: calc(var(--h) + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font-size: var(--fs-xs); font-weight: 600; color: var(--color-text); background: var(--color-surface); padding: 2px var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); z-index: 1;
+}
+.chart--wide .cols { margin-bottom: var(--space-6); }
+.chart__table { margin-top: var(--space-4); font-size: var(--fs-sm); }
+.chart__table summary { cursor: pointer; color: var(--color-primary); }
+.chart__table table { margin-top: var(--space-3); }
+
+/* motion: reveal on scroll, bars grow, hovers lift a little */
+.will-reveal { opacity: 0; transform: translateY(12px); transition: opacity 600ms ease, transform 600ms cubic-bezier(.2,.7,.2,1); }
+.will-reveal.is-in { opacity: 1; transform: none; }
+.will-reveal .grow { transform: scaleX(0); transition: transform 900ms cubic-bezier(.2,.7,.2,1) 150ms; }
+.will-reveal .cols__bar.grow { transform: scaleY(0); }
+.will-reveal.is-in .grow { transform: none; }
+.engine, .chip, .helplines li { transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
+.engine:hover { transform: translateY(-3px); box-shadow: var(--shadow-raised); }
+.helplines li:hover { background: var(--color-primary-soft); }
+.searchbox textarea::placeholder { transition: opacity 250ms ease; }
+.searchbox textarea.is-swapping::placeholder { opacity: 0; }
+.faq details[open] p { animation: open 250ms ease; }
+@keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+.menu a { transition: background 150ms ease, border-color 200ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media (max-width: 520px) {
+  .bars__row { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-1); }
+  .bars__track { grid-column: 1 / -1; grid-row: 2; }
+}
