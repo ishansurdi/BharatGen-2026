@@ -1,6 +1,7 @@
 """HTTP API and static frontend. Run: uvicorn backend.api:app"""
 from __future__ import annotations
 
+import mimetypes
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException
@@ -11,6 +12,7 @@ from pydantic import BaseModel
 from backend.config import path, settings
 from backend.search_service import SearchService
 
+mimetypes.add_type("text/javascript", ".js")  # Windows may map .js to text/plain
 cfg = settings().api
 state: dict[str, SearchService] = {}
 
