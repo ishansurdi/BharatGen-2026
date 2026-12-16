@@ -25,7 +25,7 @@ class SearchService:
                 engines[name] = Engine(name, engine_cfg)
             else:
                 log.warning("No vectors for engine '%s': run scripts/build_index.py", name)
-        return cls(Embedder(), engines, ComplaintBoard(cfg.complaint_board))
+        return cls(Embedder(), engines, ComplaintBoard(cfg.complaint_board, cfg.engines.complaint.min_score))
 
     def search(self, text: str) -> dict:
         query = self.embedder.embed_query(text)
