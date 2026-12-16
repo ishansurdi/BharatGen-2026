@@ -14,3 +14,6 @@ __pycache__/
 # Generated data: rebuilt by scripts/
 data/clean/
 data/vectors/
+
+# Local editor and preview settings
+.claude/
