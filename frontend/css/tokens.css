@@ -1,41 +1,48 @@
-/* Design tokens: the only place colours, type, spacing and radii are defined. */
+/* Design tokens: the only place colours, type, spacing, radii and motion are defined. */
 :root {
-  /* colour: navy for action, saffron used once per screen, paper for calm */
-  --color-primary: #1a3d7c;
-  --color-primary-hover: #132f61;
-  --color-primary-soft: #e9eef8;
+  /* colour: warm chalk paper, ink for action, one earthy colour per collection */
+  --color-primary: #1f2a44;        /* ink: buttons, links, the menu */
+  --color-primary-hover: #141c30;
+  --color-primary-soft: #e8ebf1;
   --color-on-primary: #ffffff;
-  --color-accent: #b4530a;
-  --color-ok: #1e7a4a;
-  --color-ok-soft: #e8f4ed;
+  --color-accent: #a3401c;         /* terracotta, used once per screen */
+  --color-ok: #2f6b3f;
+  --color-ok-soft: #e6f0e8;
   --color-warn: #875800;
-  --color-warn-soft: #fdf4e0;
-  --color-bg: #f6f5f1;
-  --color-surface: #ffffff;
-  --color-border: #e1ded5;
-  --color-border-strong: #c9c5b9;
-  --color-text: #1c2230;
-  --color-ink: #141b2d;
-  --color-muted: #586174;
+  --color-warn-soft: #fbf1dc;
+  --color-bg: #f7f3ec;
+  --color-surface: #fffdf9;
+  --color-sunk: #efe9de;
+  --color-border: #e4dccd;
+  --color-border-strong: #cdc2ae;
+  --color-text: #24211c;
+  --color-ink: #1b1915;
+  --color-muted: #5f594f;
   --color-focus: #ffbf47;
 
-  /* the hero figure's line palette (read by vendor/hairline-kernel.js) */
+  /* one colour per collection, used on every page: road, drawer, stack, card edge */
+  --c-farmer: #2f6b3f;   --c-farmer-soft: #e6f0e8;
+  --c-complaint: #a3401c; --c-complaint-soft: #f7e6de;
+  --c-legal: #8a5a00;    --c-legal-soft: #f8eed9;
+
+  /* the line figures' palette (read by vendor/hairline-kernel.js) */
   --hairline-plate: var(--color-surface);
   --hairline-hi: var(--color-primary);
-  --hairline-edge: #8e9ab0;
-  --hairline-mid: #c3cad6;
-  --hairline-lo: #e2e6ed;
+  --hairline-edge: #978d7a;
+  --hairline-mid: #c8bfac;
+  --hairline-lo: #e7e0d2;
   --hairline-stroke: 1.1;
 
-  /* type */
-  --font-sans: "Noto Sans", "Noto Sans Devanagari", system-ui, sans-serif;
+  /* type: Mukta draws Latin and Devanagari as one family */
+  --font-sans: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
   --text-scale: 1;
   --fs-xs: calc(0.8125rem * var(--text-scale));
-  --fs-sm: calc(0.875rem * var(--text-scale));
-  --fs-md: calc(1rem * var(--text-scale));
-  --fs-lg: calc(1.25rem * var(--text-scale));
-  --fs-xl: calc(1.625rem * var(--text-scale));
-  --fs-2xl: calc(2.25rem * var(--text-scale));
+  --fs-sm: calc(0.9375rem * var(--text-scale));
+  --fs-md: calc(1.0625rem * var(--text-scale));
+  --fs-lg: calc(1.3125rem * var(--text-scale));
+  --fs-xl: calc(1.75rem * var(--text-scale));
+  --fs-2xl: calc(2.5rem * var(--text-scale));
+  --fs-3xl: calc(clamp(2.5rem, 5.2vw, 3.75rem) * var(--text-scale));
 
   /* space: a 4px scale */
   --space-1: 0.25rem;
@@ -47,10 +54,20 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
 
-  --radius-sm: 6px;
-  --radius: 10px;
-  --shadow: 0 1px 2px rgb(28 34 48 / 6%);
-  --shadow-raised: 0 1px 2px rgb(28 34 48 / 6%), 0 8px 24px rgb(28 34 48 / 6%);
-  --max-width: 1080px;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow: 0 1px 2px rgb(60 45 20 / 6%);
+  --shadow-raised: 0 1px 2px rgb(60 45 20 / 6%), 0 12px 32px -8px rgb(60 45 20 / 14%);
+  --max-width: 1120px;
+
+  /* motion (Astryx timing): fast for hover, medium for arrivals, slow for drawing lines */
+  --duration-fast: 175ms;
+  --duration-medium: 410ms;
+  --duration-slow: 975ms;
+  --ease-standard: cubic-bezier(0.24, 1, 0.4, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 0.6, 0.6);
 }
