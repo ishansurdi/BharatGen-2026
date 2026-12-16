@@ -116,6 +116,10 @@ export const stats = (items) =>
 export const art = (name, size = 48) =>
   h("img", { class: "art", src: CONFIG.icons8(CONFIG.art[name]), alt: "", width: size, height: size, loading: "lazy" });
 
+/** A line illustration from CONFIG.illustrations; decorative. */
+export const illustration = (name, cls = "") =>
+  h("img", { class: `illustration ${cls}`, src: CONFIG.illustrations[name], alt: "", loading: "lazy" });
+
 /** A page section with an anchor id, a heading and an optional lede. */
 export const section = (id, title, lede, ...children) =>
   h("section", { class: "block", id, "aria-labelledby": `${id}-title` },
