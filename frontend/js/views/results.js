@@ -1,9 +1,10 @@
 import { api } from "../api.js";
-import { complaintOutcome, engineSection, helpline, load } from "../components.js";
+import { card, complaintOutcome, engineSection, helpline, load } from "../components.js";
 import { CONFIG } from "../config.js";
 import { h } from "../dom.js";
 import { count, num, t } from "../i18n.js";
 import { icon } from "../icons.js";
+import { sprout } from "../scene.js";
 import { searchBox } from "./search.js";
 
 // Scripts by Unicode block, each named in itself; the first one with letters in the question wins.
@@ -26,6 +27,7 @@ export function resultsView(state, part) {
   const { form } = searchBox(query, true);
   const trace = traceSteps(query, state.health);
   const index = h("nav", { class: "drawers", "aria-label": t("drawerIndex") });
+  const spot = h("div", { class: "spot-slot" });
   const list = h("div", { class: "results__list", id: "results", "aria-live": "polite" });
   const started = performance.now();
 
@@ -34,10 +36,18 @@ export function resultsView(state, part) {
     const sure = engines.filter((e) => data.engines[e].status === "ok").length;
     trace.finish(Math.round(performance.now() - started), sure, engines.length - sure);
     index.replaceChildren(...engines.map((e, i) => drawerFront(e, i, data.engines[e])));
+    const best = bestOf(engines, data.engines);
+    spot.replaceChildren(best ? spotlight(best, query, state.lookups) : notFound());
+    const rest = engines.map((name) => {
+      const result = data.engines[name];
+      const shown = best?.engine === name ? { ...result, results: result.results.slice(1) } : result;
+      const action = name === CONFIG.complaintEngine && best?.engine !== name && complaintAction(query, state.lookups);
+      return (shown.results.length || action) && engineSection(name, shown, state.lookups, action);
+    });
     return [
-      engines.map((name) => engineSection(name, data.engines[name], state.lookups,
-        name === CONFIG.complaintEngine && complaintAction(query, state.lookups))),
-      notFound(),
+      h("div", { class: "results__also" }, h("h2", {}, t("alsoFound")), h("p", {}, t("alsoFoundLede"))),
+      rest,
+      best && notFound(),
     ];
   });
 
@@ -51,10 +61,28 @@ export function resultsView(state, part) {
         h("p", { class: "ask__meta" },
           h("span", {}, `${t("scriptLabel")}: ${scriptOf(query)}`), h("span", {}, `${num(query.length)} ${t("charsLabel")}`))),
       h("div", { class: "ask__form" }, h("p", {}, t("changeQuestion")), form)),
-    trace.el,
+    spot,
     h("div", { class: "results__grid" },
-      h("aside", { class: "results__side" }, state.figures.hero.el, index),
+      h("aside", { class: "results__side" }, state.figures.hero.el, index, trace.el),
       list));
+}
+
+/** The single strongest confident result across all collections, if any. */
+const bestOf = (engines, results) => engines
+  .filter((e) => results[e].status === "ok" && results[e].results.length)
+  .map((engine) => ({ engine, result: results[engine].results[0] }))
+  .reduce((a, b) => (!a || b.result.score > a.result.score ? b : a), null);
+
+/** The best match, given the room: which drawer it came from, the answer, and what to do next. */
+function spotlight({ engine, result }, query, lookups) {
+  const answer = card(engine, result, lookups);
+  answer.classList.add("card--spot");
+  return h("section", { class: "spot", "aria-labelledby": "spot-title" },
+    h("p", { class: "spot__kicker", id: "spot-title" },
+      h("span", { class: "spot__badge" }, icon("check"), t("bestMatch")), h("span", {}, icon(engine), t(`engine_${engine}`))),
+    answer,
+    engine === CONFIG.complaintEngine && complaintAction(query, lookups),
+    sprout());
 }
 
 /** Four steps from question to answer, ticked off one by one when the answer arrives. */
