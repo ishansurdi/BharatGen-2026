@@ -64,7 +64,7 @@ India Code, the official repository: https://www.indiacode.nic.in (search the ac
 
 | Priority | Act | Why it matters for citizens and farmers |
 |---|---|---|
-| ⏸ | Bharatiya Nyaya Sanhita 2023 (BNS) — the PRS PDF is the August 2023 **bill**, whose section numbers differ from the enacted Act (cheating: bill s.316, Act s.318); not cited until the enacted Act is downloaded from India Code | cheating, theft, threats, assault. PDF: https://prsindia.org/files/bills_acts/bills_parliament/2023/Bharatiya_Nyaya_Sanhita,_2023.pdf ; NCERT module: https://ncert.nic.in/pdf/module/New_Laws_2023/BNS68-2023E.pdf |
+| ✅ | Bharatiya Nyaya Sanhita 2023 (BNS), Act 45 of 2023 | cheating, theft, threats, hurt, trespass, mischief, extortion, cruelty. Enacted text: https://i4c.mha.gov.in/theme/resources/actRule/BNS%202023.pdf (MHA). The PRS PDF is the August 2023 bill, whose section numbers differ; not cited |
 | ⭐ | BNS ↔ IPC comparison table (BPRD) | show "formerly IPC 420": https://bprd.mha.gov.in/uploads/pdf/COMPARISON%20SUMMARY%20BNS%20to%20IPC%20.pdf |
 | ⭐ | BPRD Handbook on BNS | plain explanations: https://bprd.nic.in/uploads/pdf/Final_BNS.pdf |
 | ⭐ | Bharatiya Nagarik Suraksha Sanhita 2023 (BNSS) | filing an FIR, Zero FIR, police refusing to register |
