@@ -20,6 +20,8 @@ class Corpus:
         for i, record in enumerate(self.records):
             for field in self.text_fields:
                 value = record.get(field)
+                if isinstance(value, dict):      # one text per language, e.g. {"en": ..., "mr": ...}
+                    value = list(value.values())
                 for text in value if isinstance(value, list) else [value]:
                     if text and str(text).strip():
                         texts.append(str(text).strip())
