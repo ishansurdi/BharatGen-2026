@@ -1,0 +1,128 @@
+[
+ {
+  "id": "agriculture",
+  "name": {
+   "en": "Agriculture Department",
+   "mr": "कृषी विभाग",
+   "hi": "कृषि विभाग"
+  },
+  "description": {
+   "en": "Taluka agriculture officer: crop insurance, seeds, fertiliser, PM-Kisan.",
+   "mr": "तालुका कृषी अधिकारी: पीक विमा, बियाणे, खते, पीएम-किसान.",
+   "hi": "तालुका कृषि अधिकारी: फसल बीमा, बीज, खाद, पीएम-किसान."
+  },
+  "helpline": "1800-180-1551"
+ },
+ {
+  "id": "water",
+  "name": {
+   "en": "Water Supply",
+   "mr": "पाणीपुरवठा",
+   "hi": "जल आपूर्ति"
+  },
+  "description": {
+   "en": "Gram Panchayat and Jal Jeevan Mission: drinking water, tankers, pipelines.",
+   "mr": "ग्रामपंचायत व जल जीवन मिशन: पिण्याचे पाणी, टँकर, पाइपलाइन.",
+   "hi": "ग्राम पंचायत और जल जीवन मिशन: पीने का पानी, टैंकर, पाइपलाइन."
+  },
+  "helpline": ""
+ },
+ {
+  "id": "revenue",
+  "name": {
+   "en": "Revenue (Tehsil)",
+   "mr": "महसूल (तहसील)",
+   "hi": "राजस्व (तहसील)"
+  },
+  "description": {
+   "en": "7/12 extracts, mutation entries, land records and disputes, certificates.",
+   "mr": "७/१२ उतारा, फेरफार नोंदी, जमीन नोंदी व वाद, दाखले.",
+   "hi": "7/12 उतारा, नामांतरण, भूमि अभिलेख और विवाद, प्रमाणपत्र."
+  },
+  "helpline": ""
+ },
+ {
+  "id": "police",
+  "name": {
+   "en": "Police",
+   "mr": "पोलीस",
+   "hi": "पुलिस"
+  },
+  "description": {
+   "en": "Theft, threats, violence, missing persons and public safety.",
+   "mr": "चोरी, धमकी, हिंसा, हरवलेल्या व्यक्ती व सार्वजनिक सुरक्षा.",
+   "hi": "चोरी, धमकी, हिंसा, लापता व्यक्ति और सार्वजनिक सुरक्षा."
+  },
+  "helpline": "112"
+ },
+ {
+  "id": "electricity",
+  "name": {
+   "en": "Electricity (MSEDCL)",
+   "mr": "वीज (महावितरण)",
+   "hi": "बिजली (महावितरण)"
+  },
+  "description": {
+   "en": "Power cuts, faulty transformers, meters and electricity bills.",
+   "mr": "वीज खंडित, बिघडलेले रोहित्र, मीटर व वीज बिल.",
+   "hi": "बिजली कटौती, खराब ट्रांसफार्मर, मीटर और बिजली बिल."
+  },
+  "helpline": "1912"
+ },
+ {
+  "id": "food",
+  "name": {
+   "en": "Food and Civil Supplies",
+   "mr": "अन्न व नागरी पुरवठा",
+   "hi": "खाद्य एवं नागरिक आपूर्ति"
+  },
+  "description": {
+   "en": "Ration cards and fair price shops under the public distribution system.",
+   "mr": "शिधापत्रिका व सार्वजनिक वितरण व्यवस्थेतील रास्त भाव दुकाने.",
+   "hi": "राशन कार्ड और सार्वजनिक वितरण प्रणाली की उचित मूल्य दुकानें."
+  },
+  "helpline": "1800-22-4950"
+ },
+ {
+  "id": "cyber",
+  "name": {
+   "en": "Cyber Crime",
+   "mr": "सायबर गुन्हे",
+   "hi": "साइबर अपराध"
+  },
+  "description": {
+   "en": "Online fraud, fake calls, UPI and bank account cheating.",
+   "mr": "ऑनलाइन फसवणूक, बनावट कॉल, यूपीआय व बँक खात्यातील फसवणूक.",
+   "hi": "ऑनलाइन ठगी, फर्जी कॉल, यूपीआई और बैंक खाते में धोखाधड़ी."
+  },
+  "helpline": "1930"
+ },
+ {
+  "id": "health",
+  "name": {
+   "en": "Public Health",
+   "mr": "सार्वजनिक आरोग्य",
+   "hi": "सार्वजनिक स्वास्थ्य"
+  },
+  "description": {
+   "en": "Primary health centres, ambulances, medicines and disease outbreaks.",
+   "mr": "प्राथमिक आरोग्य केंद्र, रुग्णवाहिका, औषधे व साथीचे आजार.",
+   "hi": "प्राथमिक स्वास्थ्य केंद्र, एम्बुलेंस, दवाइयाँ और महामारी."
+  },
+  "helpline": "104"
+ },
+ {
+  "id": "panchayat",
+  "name": {
+   "en": "Gram Panchayat (Roads and Sanitation)",
+   "mr": "ग्रामपंचायत (रस्ते व स्वच्छता)",
+   "hi": "ग्राम पंचायत (सड़क और स्वच्छता)"
+  },
+  "description": {
+   "en": "Village roads, street lights, drains, garbage and stray animals.",
+   "mr": "गावातील रस्ते, पथदिवे, गटारे, कचरा व भटकी जनावरे.",
+   "hi": "गाँव की सड़कें, स्ट्रीट लाइट, नालियाँ, कचरा और आवारा पशु."
+  },
+  "helpline": ""
+ }
+]
