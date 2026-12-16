@@ -20,8 +20,11 @@ export const CONFIG = {
     { value: 1, label: "A" },
     { value: 1.2, label: "A+" },
   ],
-  // The hero figure (a Hairline figure; see js/hero.js), relative to js/hero.js.
-  figure: "../figures/cabinet.js",
+  // Hairline figures (see js/hero.js); src is relative to js/hero.js, keys prefixes the read-out strings.
+  figures: {
+    hero: { name: "cabinet", src: "../figures/cabinet.js", label: "figureLabel", keys: "figure_" },
+    board: { name: "sorter", src: "../figures/sorter.js", label: "sorterLabel", keys: "sorter_" },
+  },
   // Icons8 line icons (style "ios"), tinted navy.
   icons8: (id) => `https://img.icons8.com/?id=${id}&format=png&size=96&color=1a3d7c`,
   art: {
