@@ -4,6 +4,7 @@ import { CONFIG } from "../config.js";
 import { h } from "../dom.js";
 import { t } from "../i18n.js";
 import { icon } from "../icons.js";
+import { cyclePlaceholder } from "../motion.js";
 import { landing } from "./landing.js";
 
 /** Hero with the search box and the cabinet, the results, then the rest of the home page. */
@@ -50,9 +51,10 @@ export function searchView(state) {
           t("examples").map((ex) => h("button", { class: "chip", type: "button", onClick: () => run(ex) }, ex)))),
       state.figure.el),
     results,
-    landing(state.health, run));
+    landing(state, run, () => { scrollTo({ top: 0, behavior: "smooth" }); input.focus({ preventScroll: true }); }));
 
   input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(input.value); } });
+  cyclePlaceholder(input, t("examples"));
   if (state.query) run(state.query);
   return view;
 }
