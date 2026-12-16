@@ -57,6 +57,7 @@ complaint_board:
   repeat_threshold: 0.90
   group_threshold: 0.75         # review items this similar form one emerging issue
   recent_window: 500            # complaints kept for repeat checks
+  log_size: 50                  # latest decisions shown on the board
 
 api:
   cors_origins: ["*"]
