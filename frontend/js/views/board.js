@@ -1,5 +1,5 @@
 import { api } from "../api.js";
-import { load, tile } from "../components.js";
+import { illustration, load, tile } from "../components.js";
 import { h } from "../dom.js";
 import { count, t } from "../i18n.js";
 
@@ -19,7 +19,7 @@ export function boardView() {
           ? data.review_groups.map((g) => h("article", { class: "card" },
             h("div", { class: "card__top" }, h("h3", { class: "card__title" }, t("emerging")), h("span", { class: "chip chip--warn" }, count(g.size, "reports"))),
             h("ul", {}, g.texts.map((text) => h("li", {}, text)))))
-          : h("p", {}, t("reviewEmpty"))),
+          : h("div", { class: "empty" }, illustration("empty"), h("p", {}, t("reviewEmpty")))),
     ];
   }, 4);
   return view;
