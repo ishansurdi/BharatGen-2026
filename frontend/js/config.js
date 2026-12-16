@@ -1,7 +1,10 @@
 // Every frontend setting lives here.
 export const CONFIG = {
   appName: "Sahayak",
+  logo: "assets/logo.svg",
   apiBase: "",
+  updated: "2026-12-16",
+  repo: "https://github.com/ishansurdi/BharatGen-2026",
   languages: [
     { code: "en", label: "English" },
     { code: "mr", label: "मराठी" },
@@ -15,6 +18,13 @@ export const CONFIG = {
   ],
   // The hero figure (a Hairline figure; see js/hero.js), relative to js/hero.js.
   figure: "../figures/cabinet.js",
+  // Icons8 line icons (style "ios"), tinted navy.
+  icons8: (id) => `https://img.icons8.com/?id=${id}&format=png&size=96&color=1a3d7c`,
+  art: {
+    farmer: "HmjWrxdaZoNl", complaint: "fseuMDqa7OiL", legal: "4911", languages: "10728",
+    trust1: "37930", trust2: "6650", trust3: "I9edAfpSf8EF", trust4: "tXZRYH4mKfxQ",
+    privacy: "7968", accessibility: "23608", phone: "9659",
+  },
   // Words shown for a similarity score, highest first.
   matchLevels: [
     { min: 0.75, key: "strong" },
@@ -33,4 +43,23 @@ export const CONFIG = {
   },
   engineOrder: ["farmer", "complaint", "legal"],
   complaintEngine: "complaint",
+  // National helplines shown on the home page and in the footer.
+  helplines: [
+    { number: "112", key: "help_emergency" },
+    { number: "1930", key: "help_cyber" },
+    { number: "181", key: "help_women" },
+    { number: "1098", key: "help_child" },
+    { number: "14567", key: "help_elder" },
+    { number: "1800-180-1551", key: "help_kisan" },
+  ],
+  // Param 2 Embedding's languages, each in its own script.
+  modelLanguages: ["English", "অসমীয়া", "বাংলা", "बड़ो", "डोगरी", "ગુજરાતી", "हिन्दी", "ಕನ್ನಡ", "کٲشُر", "कोंकणी", "मैथिली",
+    "മലയാളം", "ꯃꯤꯇꯩꯂꯣꯟ", "मराठी", "नेपाली", "ଓଡ଼ିଆ", "ਪੰਜਾਬੀ", "संस्कृतम्", "ᱥᱟᱱᱛᱟᱲᱤ", "سنڌي", "தமிழ்", "తెలుగు", "اردو"],
+  // Where the records come from (names stay in English; links go to the publishers).
+  sources: [
+    { name: "Kisan Call Centre call records, Maharashtra 2024–2026", by: "data.gov.in", url: "https://www.data.gov.in/", used: "sources_kcc" },
+    { name: "Central acts (BNS, BNSS, Consumer Protection, IT Act, Seeds Act and others)", by: "India Code", url: "https://www.indiacode.nic.in/", used: "sources_central" },
+    { name: "Maharashtra state acts (19)", by: "Law and Judiciary Department, Maharashtra", url: "https://lj.maharashtra.gov.in/", used: "sources_state" },
+    { name: "Government Resolutions (GRs)", by: "Government of Maharashtra", url: "https://gr.maharashtra.gov.in/", used: "sources_gr" },
+  ],
 };
