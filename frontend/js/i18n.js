@@ -1,4 +1,5 @@
 import { CONFIG } from "./config.js";
+import { CONTENT } from "./content.js";
 
 // Interface text in each language. Content itself comes from the data, never generated.
 const STRINGS = {
@@ -8,8 +9,6 @@ const STRINGS = {
     brandSub: "Cross-language help search",
     language: "Language",
     textSize: "Text size",
-    tabSearch: "Search",
-    tabBoard: "Department board",
     kicker: "Param 2 Embedding · meaning, not keywords",
     heroTitle: "Ask once. We look in three places.",
     heroLede: "Real answers given to farmers, the right office for your complaint, and the law that may apply. Write in Marathi, Hindi or English.",
@@ -59,8 +58,6 @@ const STRINGS = {
     reports: "similar reports",
     reports_one: "similar report",
     error: "Something went wrong. Please try again.",
-    footer: "Built for BharatGen Embeddathon 2026. Param 2 Embedding is the only AI model used. Design follows UX4G and GIGW 3.0.",
-    sources: "Data: Kisan Call Centre (data.gov.in), India Code, Maharashtra Law and Judiciary Department.",
     engine_farmer: "Answers given to farmers",
     engine_complaint: "Where to complain",
     engine_legal: "Law that may apply",
@@ -71,8 +68,6 @@ const STRINGS = {
     brandSub: "भाषांपलीकडे मदत शोध",
     language: "भाषा",
     textSize: "अक्षरांचा आकार",
-    tabSearch: "शोधा",
-    tabBoard: "विभाग फलक",
     kicker: "Param 2 Embedding · शब्द नव्हे, अर्थ",
     heroTitle: "एकदा विचारा. आम्ही तीन ठिकाणी शोधतो.",
     heroLede: "शेतकऱ्यांना दिलेली खरी उत्तरे, तुमच्या तक्रारीसाठी योग्य कार्यालय आणि लागू होऊ शकणारा कायदा. मराठी, हिंदी किंवा इंग्रजीत लिहा.",
@@ -122,8 +117,6 @@ const STRINGS = {
     reports: "सारख्या तक्रारी",
     reports_one: "सारखी तक्रार",
     error: "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
-    footer: "BharatGen Embeddathon 2026 साठी बनवले. फक्त Param 2 Embedding हे AI मॉडेल वापरले आहे. रचना UX4G आणि GIGW 3.0 नुसार.",
-    sources: "माहिती स्रोत: किसान कॉल सेंटर (data.gov.in), India Code, महाराष्ट्र विधि व न्याय विभाग.",
     engine_farmer: "शेतकऱ्यांना दिलेली उत्तरे",
     engine_complaint: "तक्रार कुठे करावी",
     engine_legal: "लागू होऊ शकणारा कायदा",
@@ -134,8 +127,6 @@ const STRINGS = {
     brandSub: "भाषाओं के पार मदद खोज",
     language: "भाषा",
     textSize: "अक्षर का आकार",
-    tabSearch: "खोजें",
-    tabBoard: "विभाग बोर्ड",
     kicker: "Param 2 Embedding · शब्द नहीं, अर्थ",
     heroTitle: "एक बार पूछें. हम तीन जगह खोजते हैं.",
     heroLede: "किसानों को दिए गए असली जवाब, आपकी शिकायत के लिए सही दफ़्तर और लागू हो सकने वाला कानून. मराठी, हिंदी या अंग्रेज़ी में लिखें.",
@@ -185,13 +176,13 @@ const STRINGS = {
     reports: "मिलती-जुलती शिकायतें",
     reports_one: "मिलती-जुलती शिकायत",
     error: "कुछ गड़बड़ हुई. कृपया फिर कोशिश करें.",
-    footer: "BharatGen Embeddathon 2026 के लिए बनाया गया. केवल Param 2 Embedding AI मॉडल इस्तेमाल हुआ है. डिज़ाइन UX4G और GIGW 3.0 के अनुसार.",
-    sources: "डेटा स्रोत: किसान कॉल सेंटर (data.gov.in), India Code, महाराष्ट्र विधि एवं न्याय विभाग.",
     engine_farmer: "किसानों को दिए गए जवाब",
     engine_complaint: "शिकायत कहाँ करें",
     engine_legal: "लागू हो सकने वाला कानून",
   },
 };
+
+for (const code of Object.keys(CONTENT)) Object.assign(STRINGS[code], CONTENT[code]);
 
 let lang = localStorage.getItem("lang") || CONFIG.defaultLanguage;
 
