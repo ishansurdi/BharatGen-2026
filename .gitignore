@@ -1,0 +1,16 @@
+# Secrets: never commit
+keys.txt
+.env
+*.key
+
+# Large raw data: document sources in DATA_SOURCES.md instead of committing
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Generated data: rebuilt by scripts/
+data/clean/
+data/vectors/
