@@ -77,7 +77,7 @@ const bestOf = (engines, results) => engines
 function spotlight({ engine, result }, query, lookups) {
   const answer = card(engine, result, lookups);
   answer.classList.add("card--spot");
-  return h("section", { class: "spot", "aria-labelledby": "spot-title" },
+  return h("section", { class: `spot is-${engine}`, "aria-labelledby": "spot-title" },
     h("p", { class: "spot__kicker", id: "spot-title" },
       h("span", { class: "spot__badge" }, icon("check"), t("bestMatch")), h("span", {}, icon(engine), t(`engine_${engine}`))),
     answer,
@@ -114,7 +114,7 @@ function traceSteps(query, health) {
 /** A drawer front for each collection: its dot code, name and how sure we are; it scrolls to its results. */
 const drawerFront = (engine, i, result) =>
   h("button", {
-    type: "button", class: `drawer drawer--${result.status === "ok" ? "ok" : "warn"}`, style: `--i:${i}`,
+    type: "button", class: `drawer drawer--${result.status === "ok" ? "ok" : "warn"} is-${engine}`, style: `--i:${i}`,
     onClick: () => document.getElementById(`section-${engine}`)?.scrollIntoView({ behavior: still() ? "auto" : "smooth" }),
   },
     h("span", { class: "drawer__dots", "aria-hidden": "true" }, Array.from({ length: i + 1 }, () => h("i", {}))),
