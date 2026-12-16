@@ -1,0 +1,40 @@
+/* Reset, page layout and accessibility basics. */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3 { line-height: 1.3; margin: 0 0 var(--space-3); }
+h1 { font-size: var(--fs-xl); }
+h2 { font-size: var(--fs-lg); }
+h3 { font-size: var(--fs-md); }
+p { margin: 0 0 var(--space-3); }
+
+a { color: var(--color-primary); }
+
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+.container { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-4); }
+
+.skip-link {
+  position: absolute; left: var(--space-4); top: -100px;
+  background: var(--color-surface); padding: var(--space-2) var(--space-4); z-index: 10;
+}
+.skip-link:focus { top: var(--space-2); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+main { padding: var(--space-6) 0 var(--space-8); min-height: 60vh; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
