@@ -1,0 +1,39 @@
+/* The village strip, the walking farmer and the growing plant (js/scene.js). */
+.scene, .sprout { --scene-ink: var(--hairline-edge); }
+.scene svg, .sprout { fill: none; stroke: var(--scene-ink); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.scene .scene__accent, .sprout .sprout__bud { stroke: var(--color-accent); }
+.scene .scene__far { stroke: var(--hairline-lo); }
+
+/* the strip sits on the page ground, its bottom edge the top of the footer */
+.scene { position: relative; height: 104px; overflow: hidden; background: var(--color-bg); margin-top: var(--space-12); }
+.scene__village { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene__walker { position: absolute; bottom: 0; left: 0; width: 32px; animation: stroll 60s linear infinite; }
+.farmer { display: block; width: 32px; height: 52px; overflow: visible; }
+.farmer__body { animation: bob 0.9s ease-in-out infinite; }
+.farmer__leg, .farmer__arm { transform-box: fill-box; transform-origin: 50% 0; animation: swing 0.9s ease-in-out infinite alternate; }
+.farmer__leg--back { animation-direction: alternate-reverse; }
+@keyframes stroll { from { transform: translateX(-40px); } to { transform: translateX(calc(100vw + 40px)); } }
+@keyframes swing { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes bob { 50% { transform: translateY(-1px); } }
+
+/* the seedling: the stem draws, then each leaf unfolds from where it meets the stem */
+.sprout { width: 72px; height: 108px; overflow: visible; }
+.sprout__soil { stroke: var(--color-border-strong); }
+.sprout__stem { stroke: var(--color-ok); stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s 0.4s ease-out forwards; }
+.sprout__leaf { stroke: var(--color-ok); fill: var(--color-ok-soft); transform-box: fill-box; transform-origin: 100% 100%; transform: scale(0); animation: unfold 0.7s cubic-bezier(.3, 1.4, .5, 1) forwards, sway 5s ease-in-out infinite alternate; animation-delay: calc(0.9s + var(--d) * 0.35s), calc(2.5s + var(--d) * 0.4s); }
+.sprout__leaf--r { transform-origin: 0% 100%; }
+.sprout__bud { fill: var(--color-surface); transform-box: fill-box; transform-origin: 50% 100%; transform: scale(0); animation: unfold 0.5s ease-out forwards; animation-delay: calc(0.9s + var(--d) * 0.35s); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes unfold { to { transform: scale(1); } }
+@keyframes sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__walker { animation: none; left: 30%; }
+  .farmer__body, .farmer__leg, .farmer__arm { animation: none; }
+  .sprout__stem { animation: none; stroke-dashoffset: 0; }
+  .sprout__leaf, .sprout__bud { animation: none; transform: none; }
+}
+
+/* a seedling at the foot of the home hero, growing beside the cabinet */
+.hero > .sprout { position: absolute; right: calc(-1 * var(--space-4)); bottom: var(--space-4); width: 52px; height: 78px; z-index: 1; }
+@media (max-width: 820px) { .hero > .sprout { display: none; } }
