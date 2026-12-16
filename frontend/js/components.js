@@ -111,3 +111,14 @@ export const tile = (dept, max) =>
 export const stats = (items) =>
   h("dl", { class: "stats" }, items.map(([value, label]) =>
     h("div", { class: "stat" }, h("dt", { class: "stat__label" }, label), h("dd", { class: "stat__value" }, value))));
+
+/** An Icons8 picture named in CONFIG.art; decorative, so screen readers skip it. */
+export const art = (name, size = 48) =>
+  h("img", { class: "art", src: CONFIG.icons8(CONFIG.art[name]), alt: "", width: size, height: size, loading: "lazy" });
+
+/** A page section with an anchor id, a heading and an optional lede. */
+export const section = (id, title, lede, ...children) =>
+  h("section", { class: "block", id, "aria-labelledby": `${id}-title` },
+    h("h2", { id: `${id}-title` }, title),
+    lede && h("p", { class: "block__lede" }, lede),
+    children);
