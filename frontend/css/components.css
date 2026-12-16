@@ -11,6 +11,8 @@
 .btn:hover { background: var(--color-primary-hover); }
 .btn:disabled { opacity: 0.6; cursor: progress; }
 .btn--secondary { background: var(--color-surface); color: var(--color-primary); }
+.btn--light { background: #fff; border-color: #fff; color: var(--color-ink); }
+.btn--light:hover { background: var(--color-bg); }
 .btn--secondary:hover { background: var(--color-primary-soft); }
 .btn--small { font-size: var(--fs-sm); padding: var(--space-1) var(--space-3); min-height: 36px; }
 
@@ -24,7 +26,8 @@
 .segmented button[aria-pressed="true"] { background: var(--color-primary); color: var(--color-on-primary); }
 
 /* search box */
-.searchbox { background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius); box-shadow: var(--shadow-raised); padding: var(--space-2); }
+.searchbox { background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-raised); padding: var(--space-3); transition: border-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-medium) var(--ease-standard); }
+.searchbox:focus-within { box-shadow: 0 0 0 4px var(--color-primary-soft), var(--shadow-raised); }
 .searchbox:focus-within { border-color: var(--color-primary); }
 .searchbox label { display: block; font-weight: 600; font-size: var(--fs-sm); padding: var(--space-2) var(--space-3) 0; }
 .searchbox textarea {
@@ -97,14 +100,6 @@
 .tile__bar div { height: 100%; background: var(--color-primary); }
 .tile a { font-size: var(--fs-sm); }
 
-/* engine cards on the home page */
-.engine { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
-.engine h3 { margin: var(--space-2) 0 0; font-size: var(--fs-md); }
-.engine p { flex: 1; margin: 0; font-size: var(--fs-sm); color: var(--color-muted); }
-.engine__try { display: block; text-align: left; font: inherit; font-size: var(--fs-sm); color: var(--color-primary); background: var(--color-primary-soft); border: 1px solid transparent; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); cursor: pointer; }
-.engine__try:hover { border-color: var(--color-primary); }
-.engine__try span { display: block; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent); }
-
 /* questions: native details, styled as an accordion */
 .faq { border-top: 1px solid var(--color-border); }
 .faq details { border-bottom: 1px solid var(--color-border); }
@@ -122,7 +117,7 @@ thead th { background: var(--color-bg); font-size: var(--fs-xs); text-transform:
 tbody tr:last-child > * { border-bottom: 0; }
 tbody th { font-weight: 600; }
 
-/* charts: one navy hue, thin bars with rounded data ends, recessive tracks */
+/* charts: one ink hue, thin bars with rounded data ends, recessive tracks */
 .chart { margin: 0; padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
 .chart--wide { grid-column: 1 / -1; }
 .chart figcaption { font-weight: 600; margin-bottom: var(--space-4); }
@@ -148,14 +143,12 @@ tbody th { font-weight: 600; }
 .chart__table table { margin-top: var(--space-3); }
 
 /* motion: reveal on scroll, bars grow, hovers lift a little */
-.will-reveal { opacity: 0; transform: translateY(12px); transition: opacity 600ms ease, transform 600ms cubic-bezier(.2,.7,.2,1); }
+.will-reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--duration-medium) var(--ease-standard), transform var(--duration-medium) var(--ease-standard); }
 .will-reveal.is-in { opacity: 1; transform: none; }
 .will-reveal .grow { transform: scaleX(0); transition: transform 900ms cubic-bezier(.2,.7,.2,1) 150ms; }
 .will-reveal .cols__bar.grow { transform: scaleY(0); }
 .will-reveal.is-in .grow { transform: none; }
-.engine, .chip, .helplines li { transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
-.engine:hover { transform: translateY(-3px); box-shadow: var(--shadow-raised); }
-.helplines li:hover { background: var(--color-primary-soft); }
+.chip { transition: border-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
 .searchbox textarea::placeholder { transition: opacity 250ms ease; }
 .searchbox textarea.is-swapping::placeholder { opacity: 0; }
 .faq details[open] p { animation: open 250ms ease; }
