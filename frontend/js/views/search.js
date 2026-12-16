@@ -1,60 +1,45 @@
-import { api } from "../api.js";
-import { complaintOutcome, engineSection, load, summary } from "../components.js";
-import { CONFIG } from "../config.js";
 import { h } from "../dom.js";
 import { t } from "../i18n.js";
 import { icon } from "../icons.js";
 import { cyclePlaceholder } from "../motion.js";
 import { landing } from "./landing.js";
 
-/** Hero with the search box and the cabinet, the results, then the rest of the home page. */
+/** Opens the results page for a question; results always live at their own address. */
+export const ask = (text) => {
+  const q = text.trim();
+  if (q) location.hash = `#/results/${encodeURIComponent(q)}`;
+  return Boolean(q);
+};
+
+/** The search box, shared by the home page and the results page. */
+export function searchBox(value = "", compact = false) {
+  const input = h("textarea", { id: "query", rows: compact ? 1 : 2, wrap: compact ? "off" : null, maxlength: 500, "aria-describedby": compact ? null : "query-hint", placeholder: t("examples")[0] });
+  input.value = value;
+  const submit = () => { if (!ask(input.value)) input.focus(); };
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } });
+  if (!value) cyclePlaceholder(input, t("examples"));
+  const form = h("form", { class: `searchbox${compact ? " searchbox--compact" : ""}`, role: "search", onSubmit: (e) => { e.preventDefault(); submit(); } },
+    h("label", { for: "query", class: compact ? "visually-hidden" : null }, t("searchLabel")),
+    input,
+    h("div", { class: "searchbox__bar" },
+      !compact && h("span", { class: "hint", id: "query-hint" }, icon("mic"), t("searchHint")),
+      h("button", { class: "btn", type: "submit" }, icon("search"), t("searchButton"))));
+  return { form, input };
+}
+
+/** Home: the question and the cabinet, then the rest of the home page. */
 export function searchView(state) {
-  const input = h("textarea", { id: "query", rows: 2, maxlength: 500, "aria-describedby": "query-hint", placeholder: t("examples")[0] });
-  const button = h("button", { class: "btn", type: "submit" }, icon("search"), t("searchButton"));
-  const results = h("div", { id: "results", "aria-live": "polite" });
-
-  const complaintAction = (text) => {
-    const box = h("div", {});
-    box.append(h("button", {
-      class: "btn btn--secondary btn--small", type: "button",
-      onClick: () => load(box, () => api.fileComplaint(text), (entry) => complaintOutcome(entry, state.lookups), 1),
-    }, t("fileComplaint")));
-    return box;
-  };
-
-  const run = async (text) => {
-    state.query = text.trim();
-    if (!state.query) return input.focus();
-    input.value = state.query;
-    button.disabled = true;
-    results.scrollIntoView({ block: "start", behavior: "smooth" });
-    await load(results, () => api.search(state.query), (data) => [
-      summary(data.engines),
-      CONFIG.engineOrder.filter((name) => data.engines[name]).map((name) =>
-        engineSection(name, data.engines[name], state.lookups, name === CONFIG.complaintEngine && complaintAction(state.query))),
-    ]);
-    button.disabled = false;
-  };
-
-  const view = h("div", { class: "container" },
+  const { form, input } = searchBox();
+  return h("div", { class: "container" },
     h("div", { class: "hero" },
       h("div", {},
         h("p", { class: "hero__kicker" }, t("kicker")),
         h("h1", {}, t("heroTitle")),
         h("p", { class: "hero__lede" }, t("heroLede")),
-        h("form", { class: "searchbox", role: "search", onSubmit: (e) => { e.preventDefault(); run(input.value); } },
-          h("label", { for: "query" }, t("searchLabel")),
-          input,
-          h("div", { class: "searchbox__bar" }, h("span", { class: "hint", id: "query-hint" }, icon("mic"), t("searchHint")), button)),
+        form,
         h("div", { class: "chips" },
           h("span", {}, t("examplesLabel")),
-          t("examples").map((ex) => h("button", { class: "chip", type: "button", onClick: () => run(ex) }, ex)))),
-      state.figure.el),
-    results,
-    landing(state, run, () => { scrollTo({ top: 0, behavior: "smooth" }); input.focus({ preventScroll: true }); }));
-
-  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(input.value); } });
-  cyclePlaceholder(input, t("examples"));
-  if (state.query) run(state.query);
-  return view;
+          t("examples").map((ex) => h("button", { class: "chip", type: "button", onClick: () => ask(ex) }, ex)))),
+      state.figures.hero.el),
+    landing(state, ask, () => { scrollTo({ top: 0, behavior: "smooth" }); input.focus({ preventScroll: true }); }));
 }
