@@ -1,0 +1,66 @@
+# Every setting lives here. Code reads values only through backend.config.
+
+model:
+  name: param2-embedding
+  endpoint: https://REPLACE-WITH-HACKATHON-ENDPOINT/v1/embeddings
+  key_env: PARAM_API_KEY        # read from the environment first
+  key_file: keys.txt            # fallback: a "PARAM_API_KEY=..." line in this file
+  dim: 2048
+  batch_size: 32
+  timeout_s: 60
+  max_retries: 5
+  retry_backoff_s: 2
+  query_cache_size: 4096
+
+storage:
+  vectors_dir: data/vectors
+  dtype: float16
+
+search:
+  candidates: 50                # nearest vectors fetched before grouping
+
+engines:
+  farmer:
+    label: Farmer questions
+    corpus: data/clean/farmer.jsonl
+    text_fields: [question]
+    group_by: answer_key        # one card per distinct answer
+    aggregate: max
+    evidence_k: 3
+    top_k: 5
+    min_score: 0.55
+  complaint:
+    label: Complaint routing
+    corpus: data/curated/complaints.jsonl
+    text_fields: [text]
+    group_by: department
+    aggregate: mean             # department score = mean of its best evidence
+    evidence_k: 3
+    top_k: 3
+    min_score: 0.60
+  legal:
+    label: Legal help
+    corpus: data/curated/legal.jsonl
+    text_fields: [text, summary, situations]
+    group_by: section_id        # several vectors per section, one card
+    aggregate: max
+    evidence_k: 2
+    top_k: 5
+    min_score: 0.55
+
+complaint_board:
+  departments: data/curated/departments.json
+  repeat_threshold: 0.90
+  recent_window: 500            # complaints kept for repeat checks
+
+api:
+  cors_origins: ["*"]
+  max_query_chars: 500
+
+prepare:
+  kcc:
+    raw_glob: data/raw/kcc/kcc_maharashtra_*.jsonl
+    out: data/clean/farmer.jsonl
+    min_question_chars: 10
+    min_answer_chars: 25
+    drop_patterns: [weather, incomplete, irrelevant, call disconnect, no response, test call]
