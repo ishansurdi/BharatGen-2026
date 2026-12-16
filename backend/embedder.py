@@ -32,14 +32,16 @@ class Embedder:
         if key in self._cache:
             self._cache.move_to_end(key)
             return self._cache[key]
-        vec = self._request([key])[0]
+        vec = self._request([key], self.cfg.query_instruction)[0]
         self._cache[key] = vec
         if len(self._cache) > self.cfg.query_cache_size:
             self._cache.popitem(last=False)
         return vec
 
-    def _request(self, batch: list[str]) -> np.ndarray:
+    def _request(self, batch: list[str], instruction: str | None = None) -> np.ndarray:
         body = {"model": self.cfg.name, "input": batch}
+        if instruction:
+            body["instruction"] = instruction
         for attempt in range(1, self.cfg.max_retries + 1):
             try:
                 r = self._session.post(self.cfg.endpoint, json=body, timeout=self.cfg.timeout_s)
