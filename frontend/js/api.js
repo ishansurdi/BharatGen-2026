@@ -16,4 +16,5 @@ export const api = {
   fileComplaint: (text) => request("/api/complaints", { text }),
   board: () => request("/api/board"),
   health: () => request("/api/health"),
+  insights: () => request(CONFIG.insights),
 };
