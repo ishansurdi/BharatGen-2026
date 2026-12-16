@@ -6,7 +6,7 @@ export const CONFIG = {
   // Counts behind the home page charts, built by scripts/build_insights.py.
   insights: "/data/insights.json",
   // Line illustrations (Icons8 Open Doodles), stored in the repo.
-  illustrations: { cta: "assets/illustrations/reading.svg", about: "assets/illustrations/gardening.svg", empty: "assets/illustrations/tray.svg" },
+  illustrations: { about: "assets/illustrations/gardening.svg", empty: "assets/illustrations/tray.svg" },
   updated: "2026-12-16",
   repo: "https://github.com/ishansurdi/BharatGen-2026",
   languages: [
@@ -25,8 +25,10 @@ export const CONFIG = {
     hero: { name: "cabinet", src: "../figures/cabinet.js", label: "figureLabel", keys: "figure_" },
     board: { name: "sorter", src: "../figures/sorter.js", label: "sorterLabel", keys: "sorter_" },
   },
-  // Icons8 line icons (style "ios"), tinted navy.
-  icons8: (id) => `https://img.icons8.com/?id=${id}&format=png&size=96&color=1a3d7c`,
+  // Icons8 line icons (style "ios"), tinted ink, or a collection's own colour.
+  icons8: (id, color = "1f2a44") => `https://img.icons8.com/?id=${id}&format=png&size=96&color=${color}`,
+  // Each collection's colour, for icon tints; the same values as --c-* in css/tokens.css.
+  colors: { farmer: "2f6b3f", complaint: "a3401c", legal: "8a5a00" },
   art: {
     farmer: "HmjWrxdaZoNl", complaint: "fseuMDqa7OiL", legal: "4911", languages: "10728",
     trust1: "37930", trust2: "6650", trust3: "I9edAfpSf8EF", trust4: "tXZRYH4mKfxQ",
