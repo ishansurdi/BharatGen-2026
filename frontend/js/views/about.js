@@ -1,4 +1,4 @@
-import { art, section } from "../components.js";
+import { art, illustration, section } from "../components.js";
 import { CONFIG } from "../config.js";
 import { h } from "../dom.js";
 import { t } from "../i18n.js";
@@ -18,6 +18,7 @@ export function aboutView() {
     h("nav", { class: "about__toc", "aria-label": t("aboutTitle") },
       h("ul", {}, PARTS.map((p) => h("li", {}, h("a", { href: `#/about/${p.id}` }, t(p.title)))))),
     h("div", { class: "about__body" },
+      illustration("about", "illustration--about"),
       h("h1", {}, t("aboutTitle")),
       h("p", { class: "block__lede" }, t("about1")),
       h("p", {}, t("about2")),
