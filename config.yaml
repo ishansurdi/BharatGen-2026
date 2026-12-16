@@ -57,6 +57,7 @@ complaint_board:
 api:
   cors_origins: ["*"]
   max_query_chars: 500
+  static_dir: frontend          # served at /
 
 prepare:
   kcc:
