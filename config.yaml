@@ -2,7 +2,8 @@
 
 model:
   name: param2-embedding
-  endpoint: https://REPLACE-WITH-HACKATHON-ENDPOINT/v1/embeddings
+  query_instruction: Retrieve text based on user query.   # queries only; documents get none (model card)
+  endpoint: https://api-3cf4b59f.bharatgen.com/v1/embeddings
   key_env: PARAM_API_KEY        # read from the environment first
   key_file: keys.txt            # fallback: a "PARAM_API_KEY=..." line in this file
   dim: 2048
