@@ -3,6 +3,7 @@ import { t } from "../i18n.js";
 import { icon } from "../icons.js";
 import { cyclePlaceholder } from "../motion.js";
 import { landing } from "./landing.js";
+import { sprout } from "../scene.js";
 
 /** Opens the results page for a question; results always live at their own address. */
 export const ask = (text) => {
@@ -40,6 +41,7 @@ export function searchView(state) {
         h("div", { class: "chips" },
           h("span", {}, t("examplesLabel")),
           t("examples").map((ex) => h("button", { class: "chip", type: "button", onClick: () => ask(ex) }, ex)))),
-      state.figures.hero.el),
+      state.figures.hero.el,
+      sprout()),
     landing(state, ask, () => { scrollTo({ top: 0, behavior: "smooth" }); input.focus({ preventScroll: true }); }));
 }
