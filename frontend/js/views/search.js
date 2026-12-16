@@ -2,7 +2,7 @@ import { h } from "../dom.js";
 import { t } from "../i18n.js";
 import { icon } from "../icons.js";
 import { cyclePlaceholder } from "../motion.js";
-import { landing } from "./landing.js";
+import { facts, landing } from "./landing.js";
 import { sprout } from "../scene.js";
 
 /** Opens the results page for a question; results always live at their own address. */
@@ -28,20 +28,18 @@ export function searchBox(value = "", compact = false) {
   return { form, input };
 }
 
-/** Home: the question and the cabinet, then the rest of the home page. */
+/** Home: the question in the middle, its road to the cabinet, then the rest of the home page. */
 export function searchView(state) {
   const { form, input } = searchBox();
   return h("div", { class: "container" },
     h("div", { class: "hero" },
-      h("div", {},
-        h("p", { class: "hero__kicker" }, t("kicker")),
-        h("h1", {}, t("heroTitle")),
-        h("p", { class: "hero__lede" }, t("heroLede")),
-        form,
-        h("div", { class: "chips" },
-          h("span", {}, t("examplesLabel")),
-          t("examples").map((ex) => h("button", { class: "chip", type: "button", onClick: () => ask(ex) }, ex)))),
-      state.figures.hero.el,
-      sprout()),
+      h("p", { class: "hero__kicker" }, t("kicker")),
+      h("h1", {}, t("heroTitle")),
+      h("p", { class: "hero__lede" }, t("heroLede")),
+      h("div", { class: "hero__ask" }, form, sprout()),
+      h("div", { class: "chips" },
+        h("span", {}, t("examplesLabel")),
+        t("examples").map((ex) => h("button", { class: "chip", type: "button", onClick: () => ask(ex) }, ex))),
+      facts(state.health)),
     landing(state, ask, () => { scrollTo({ top: 0, behavior: "smooth" }); input.focus({ preventScroll: true }); }));
 }
