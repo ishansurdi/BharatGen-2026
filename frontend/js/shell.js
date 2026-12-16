@@ -19,7 +19,7 @@ export const header = (route, pages, scale, actions) => [
       h("span", {}, h("span", { class: "brand__name" }, CONFIG.appName), h("span", { class: "brand__sub" }, t("brandSub")))),
     h("p", { class: "badge" }, icon("vector"), t("poweredBy")))),
   h("nav", { class: "menu", "aria-label": t("nav_search") }, h("div", { class: "container" },
-    h("ul", {}, Object.entries(pages).map(([key, p]) => h("li", {},
+    h("ul", {}, Object.entries(pages).filter(([, p]) => p.icon).map(([key, p]) => h("li", {},
       h("a", { href: `#/${key}`, "aria-current": route === key ? "page" : null }, icon(p.icon), t(`nav_${key}`))))))),
 ];
 
