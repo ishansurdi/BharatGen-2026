@@ -4,22 +4,42 @@
 .crumbs { display: flex; gap: var(--space-2); align-items: center; padding-top: var(--space-6); font-size: var(--fs-sm); color: var(--color-muted); }
 .crumbs a { color: var(--color-primary); }
 
-/* what was asked: the question, quoted large, beside a box to ask again */
-.ask { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); gap: var(--space-8); align-items: end; padding: var(--space-5) 0 var(--space-6); }
-.ask__quote { font-size: var(--fs-2xl); line-height: 1.2; margin: 0 0 var(--space-3); overflow-wrap: anywhere; }
+/* what was asked: the question, quoted, beside a smaller box to ask again */
+.ask { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr); gap: var(--space-8); align-items: end; padding: var(--space-4) 0 var(--space-6); }
+.ask__quote { font-size: var(--fs-xl); line-height: 1.25; margin: 0 0 var(--space-3); overflow-wrap: anywhere; }
 .ask__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
 .ask__meta span { padding: 2px var(--space-3); border-radius: 999px; background: var(--color-surface); border: 1px solid var(--color-border); font-size: var(--fs-xs); color: var(--color-muted); }
 .ask__form p { margin: 0 0 var(--space-2); font-size: var(--fs-sm); font-weight: 600; }
 
-/* trace: four steps on one line, ticked off left to right as the answer lands */
-.trace { position: relative; padding: var(--space-5) var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); margin-bottom: var(--space-8); }
-.trace__title { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: var(--space-4); }
-.trace ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); list-style: none; margin: 0; padding: 0; counter-reset: trace; }
-.trace__step { position: relative; display: flex; flex-direction: column; gap: 2px; color: var(--color-muted); }
-.trace__step:not(:last-child)::after { content: ""; position: absolute; left: 36px; right: calc(-1 * var(--space-4) + 8px); top: 13px; border-radius: 2px; height: 2px; background: linear-gradient(90deg, var(--color-primary) 50%, var(--color-border) 50%) right / 200% 100% no-repeat; transition: background-position 400ms ease; }
-.trace__step.is-done:not(:last-child)::after { background-position: left; }
-.trace__dot { margin-bottom: var(--space-2); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--color-border-strong); background: var(--color-surface); color: transparent; transition: all 300ms ease; }
-.trace__dot .icon { width: 14px; height: 14px; }
+/* the best match: one answer given the room, the plant growing in its corner */
+.spot { position: relative; margin-bottom: var(--space-10); padding: var(--space-6) var(--space-6) var(--space-6); padding-right: 120px; border-radius: var(--radius); background: var(--color-surface); border: 1px solid var(--color-border); box-shadow: var(--shadow-raised); overflow: hidden; animation: lift 600ms cubic-bezier(.2, .7, .2, 1) both; }
+.spot::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--color-primary); }
+.spot::after { content: ""; position: absolute; right: -60px; bottom: -80px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(closest-side, var(--color-ok-soft), transparent); pointer-events: none; z-index: 0; }
+.spot__kicker { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: center; margin: 0 0 var(--space-3); font-size: var(--fs-sm); color: var(--color-muted); }
+.spot__kicker > span { display: inline-flex; gap: var(--space-2); align-items: center; }
+.spot__badge { padding: 2px var(--space-3) 2px var(--space-2); border-radius: 999px; background: var(--color-primary); color: var(--color-on-primary); font-weight: 600; }
+.spot__badge .icon { width: 14px; height: 14px; }
+.card--spot { position: relative; z-index: 1; padding: 0; margin: 0 0 var(--space-4); border: 0; box-shadow: none; background: none; animation: none !important; }
+.card--spot .card__rank { display: none; }
+.card--spot .card__title { font-size: var(--fs-xl); line-height: 1.25; }
+.card--spot .card__body { font-size: var(--fs-lg); line-height: 1.55; color: var(--color-ink); max-width: 62ch; }
+.spot .complaint-action { position: relative; z-index: 1; background: var(--color-primary-soft); border-style: solid; border-color: transparent; }
+.spot .sprout { position: absolute; right: var(--space-6); bottom: 0; z-index: 1; }
+@keyframes lift { from { opacity: 0; transform: translateY(14px); } }
+
+.results__also { margin-bottom: var(--space-5); }
+.results__also h2 { font-size: var(--fs-lg); margin-bottom: var(--space-1); }
+.results__also p { margin: 0; color: var(--color-muted); font-size: var(--fs-sm); }
+
+/* trace: a vertical timeline in the side column, ticked off top to bottom as the answer lands */
+.trace { padding: var(--space-4) var(--space-4) var(--space-2); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); }
+.trace__title { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-muted); margin-bottom: var(--space-3); }
+.trace ol { list-style: none; margin: 0; padding: 0; }
+.trace__step { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--space-3); padding-bottom: var(--space-4); color: var(--color-muted); }
+.trace__step:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 26px; bottom: 2px; width: 2px; border-radius: 2px; background: linear-gradient(var(--color-primary) 50%, var(--color-border) 50%) bottom / 100% 200% no-repeat; transition: background-position 400ms ease; }
+.trace__step.is-done:not(:last-child)::after { background-position: top; }
+.trace__dot { grid-row: span 2; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--color-border-strong); background: var(--color-surface); color: transparent; transition: all 300ms ease; }
+.trace__dot .icon { width: 12px; height: 12px; }
 .trace__step.is-active .trace__dot { border-color: var(--color-primary); animation: pulse 1.2s ease-in-out infinite; }
 .trace__step.is-done .trace__dot { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
 .trace__name { font-weight: 600; font-size: var(--fs-sm); color: var(--color-text); }
@@ -28,7 +48,7 @@
 
 /* results: the cabinet and its drawer fronts on the left, the drawers' contents on the right */
 .results__grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-8); align-items: start; padding-bottom: var(--space-12); }
-.results__side { position: sticky; top: 64px; display: grid; gap: var(--space-3); }
+.results__side { display: grid; gap: var(--space-3); }
 .results__side .figure { padding: var(--space-2) var(--space-2) var(--space-3); }
 .drawers { display: grid; gap: var(--space-2); }
 .drawer {
@@ -118,20 +138,15 @@
   .flow__track { grid-template-columns: 1fr 1fr; }
   .flow__branch { grid-column: 1 / -1; }
   .flow__track > .flow__step:nth-child(2)::after, .flow__track > .flow__step:nth-child(2)::before { display: none; }
-  .trace ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .trace__step:nth-child(2)::after { display: none; }
 }
 @media (max-width: 820px) {
   .ask, .results__grid, .board__hero, .board__grid { grid-template-columns: minmax(0, 1fr); }
-  .results__side { position: static; }
+  .results__side { position: static; order: 2; }
+  .ask__form p { display: none; }
+  .spot { padding: var(--space-5) var(--space-5) 96px; }
+  .spot .sprout { width: 56px; height: 84px; right: var(--space-4); }
   .results__side .figure { display: none; }
   .board__hero .figure__stage { max-width: 300px; }
   .flow__track { grid-template-columns: 1fr; }
   .flow__track > .flow__step::after, .flow__track > .flow__step::before { display: none; }
-}
-@media (max-width: 520px) {
-  .trace ol { grid-template-columns: minmax(0, 1fr); }
-  .trace__step::after { display: none; }
-  .trace__step { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); align-items: center; }
-  .trace__dot { grid-row: span 2; margin: 0; }
 }
