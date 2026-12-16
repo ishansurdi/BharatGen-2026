@@ -1,18 +1,16 @@
 import { api } from "../api.js";
-import { complaintOutcome, engineSection, load, stats, summary } from "../components.js";
+import { complaintOutcome, engineSection, load, summary } from "../components.js";
 import { CONFIG } from "../config.js";
 import { h } from "../dom.js";
-import { num, t } from "../i18n.js";
+import { t } from "../i18n.js";
 import { icon } from "../icons.js";
+import { landing } from "./landing.js";
 
-const STEPS = [1, 2, 3];
-
-/** Hero with the search box and the cabinet, facts about the data, how it works, and results. */
+/** Hero with the search box and the cabinet, the results, then the rest of the home page. */
 export function searchView(state) {
   const input = h("textarea", { id: "query", rows: 2, maxlength: 500, "aria-describedby": "query-hint", placeholder: t("examples")[0] });
   const button = h("button", { class: "btn", type: "submit" }, icon("search"), t("searchButton"));
   const results = h("div", { id: "results", "aria-live": "polite" });
-  const intro = h("div", {}, factsAbout(state.health), howItWorks());
 
   const complaintAction = (text) => {
     const box = h("div", {});
@@ -28,7 +26,7 @@ export function searchView(state) {
     if (!state.query) return input.focus();
     input.value = state.query;
     button.disabled = true;
-    intro.hidden = true;
+    results.scrollIntoView({ block: "start", behavior: "smooth" });
     await load(results, () => api.search(state.query), (data) => [
       summary(data.engines),
       CONFIG.engineOrder.filter((name) => data.engines[name]).map((name) =>
@@ -41,7 +39,7 @@ export function searchView(state) {
     h("div", { class: "hero" },
       h("div", {},
         h("p", { class: "hero__kicker" }, t("kicker")),
-        h("h2", {}, t("heroTitle")),
+        h("h1", {}, t("heroTitle")),
         h("p", { class: "hero__lede" }, t("heroLede")),
         h("form", { class: "searchbox", role: "search", onSubmit: (e) => { e.preventDefault(); run(input.value); } },
           h("label", { for: "query" }, t("searchLabel")),
@@ -51,22 +49,10 @@ export function searchView(state) {
           h("span", {}, t("examplesLabel")),
           t("examples").map((ex) => h("button", { class: "chip", type: "button", onClick: () => run(ex) }, ex)))),
       state.figure.el),
-    intro,
-    results);
+    results,
+    landing(state.health, run));
 
   input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(input.value); } });
   if (state.query) run(state.query);
   return view;
-}
-
-/** Corpus sizes from /api/health, plus the one number that never changes. */
-function factsAbout(health) {
-  const counts = health?.engines ?? {};
-  return stats([...CONFIG.engineOrder.filter((e) => counts[e] != null).map((e) => [num(counts[e]), t(`stat_${e}`)]), ["0", t("stat_generated")]]);
-}
-
-function howItWorks() {
-  return h("section", { "aria-labelledby": "steps-title" },
-    h("h2", { id: "steps-title", class: "visually-hidden" }, t("stepsTitle")),
-    h("ol", { class: "steps" }, STEPS.map((n) => h("li", { class: "step" }, h("h3", {}, t(`step${n}Title`)), h("p", {}, t(`step${n}`))))));
 }
