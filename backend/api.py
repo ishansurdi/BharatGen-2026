@@ -1,0 +1,62 @@
+"""HTTP API and static frontend. Run: uvicorn backend.api:app"""
+from __future__ import annotations
+
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from backend.config import path, settings
+from backend.search_service import SearchService
+
+cfg = settings().api
+state: dict[str, SearchService] = {}
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    state["service"] = SearchService.from_config()
+    yield
+
+
+app = FastAPI(title="BharatGen Embeddathon", lifespan=lifespan)
+app.add_middleware(CORSMiddleware, allow_origins=cfg.cors_origins, allow_methods=["*"], allow_headers=["*"])
+
+
+class TextIn(BaseModel):
+    text: str
+
+
+def _clean(body: TextIn) -> str:
+    text = body.text.strip()
+    if not text or len(text) > cfg.max_query_chars:
+        raise HTTPException(422, f"Text must be 1 to {cfg.max_query_chars} characters")
+    return text
+
+
+@app.get("/api/health")
+def health() -> dict:
+    return {"ok": True, "engines": list(state["service"].engines)}
+
+
+@app.post("/api/search")
+def search(body: TextIn) -> dict:
+    return state["service"].search(_clean(body))
+
+
+@app.post("/api/complaints")
+def file_complaint(body: TextIn) -> dict:
+    if "complaint" not in state["service"].engines:
+        raise HTTPException(503, "Complaint routing is not built yet")
+    return state["service"].file_complaint(_clean(body))
+
+
+@app.get("/api/board")
+def board() -> dict:
+    return state["service"].board.snapshot()
+
+
+if path(cfg.static_dir).exists():
+    app.mount("/", StaticFiles(directory=path(cfg.static_dir), html=True), name="frontend")
