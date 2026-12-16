@@ -3,6 +3,10 @@ export const CONFIG = {
   appName: "Sahayak",
   logo: "assets/logo.svg",
   apiBase: "",
+  // Counts behind the home page charts, built by scripts/build_insights.py.
+  insights: "/data/insights.json",
+  // Line illustrations (Icons8 Open Doodles), stored in the repo.
+  illustrations: { cta: "assets/illustrations/reading.svg", about: "assets/illustrations/gardening.svg", empty: "assets/illustrations/resting.svg" },
   updated: "2026-12-16",
   repo: "https://github.com/ishansurdi/BharatGen-2026",
   languages: [
