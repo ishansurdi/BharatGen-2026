@@ -15,4 +15,5 @@ export const api = {
   search: (text) => request("/api/search", { text }),
   fileComplaint: (text) => request("/api/complaints", { text }),
   board: () => request("/api/board"),
+  health: () => request("/api/health"),
 };
