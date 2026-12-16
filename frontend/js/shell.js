@@ -3,6 +3,7 @@ import { CONFIG } from "./config.js";
 import { h } from "./dom.js";
 import { currentLang, t } from "./i18n.js";
 import { icon } from "./icons.js";
+import { villageStrip } from "./scene.js";
 
 const logo = (size) => h("img", { src: CONFIG.logo, alt: "", width: size, height: size });
 
@@ -31,6 +32,7 @@ const links = (title, items) =>
 /** Four columns (about, explore, information, helplines) and a closing bar. */
 export const footer = () =>
   h("footer", { class: "footer" },
+    villageStrip(),
     h("div", { class: "container footer__grid" },
       h("div", { class: "footer__col footer__about" },
         h("a", { class: "brand brand--light", href: "#/search" }, logo(36), h("span", { class: "brand__name" }, CONFIG.appName)),
