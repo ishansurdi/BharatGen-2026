@@ -51,11 +51,12 @@ export const helpline = (number) =>
   /^[\d-]+$/.test(number ?? "") ? h("a", { href: `tel:${number.replace(/-/g, "")}` }, `${t("call")} ${number}`) : number;
 
 /** One result card for any engine, shaped by CONFIG.engines[engine]. */
-export function card(engine, result, lookups, muted = false) {
+export function card(engine, result, lookups, muted = false, rank = 0) {
   const spec = CONFIG.engines[engine];
   const data = spec.lookup ? { name: result.key, ...result.record, ...lookups[spec.lookup]?.[result.key] } : result.record;
   const meta = spec.meta.map((f) => (f === "helpline" ? helpline(data[f]) : pick(data[f]))).filter(Boolean);
-  return h("article", { class: `card${muted ? " card--muted" : ""}` },
+  return h("article", { class: `card${muted ? " card--muted" : ""}`, style: `--i:${rank}` },
+    h("span", { class: "card__rank", "aria-hidden": "true" }, String(rank + 1).padStart(2, "0")),
     h("div", { class: "card__top" }, h("h3", { class: "card__title" }, pick(data[spec.title])), match(result.score)),
     h("p", { class: "card__body", lang: spec.bodyLang ?? null }, pick(data[spec.body]) ?? ""),
     meta.length > 0 && h("div", { class: "card__meta" }, meta.map((m) => h("span", {}, m))),
@@ -71,16 +72,9 @@ export function engineSection(engine, result, lookups, extra = null) {
       h("h2", { id: `heading-${engine}` }, t(`engine_${engine}`)),
       h("span", { class: "section__count" }, count(result.results.length, "results"))),
     !confident && note("warn", "alert", result.results.length ? t("noMatch") : t("noResults")),
-    result.results.map((r) => card(engine, r, lookups, !confident)),
+    result.results.map((r, i) => card(engine, r, lookups, !confident, i)),
     extra);
 }
-
-/** Jump links to each engine's section, showing whether it found a confident answer. */
-export const summary = (engines) =>
-  h("nav", { class: "summary", "aria-label": t("results") },
-    CONFIG.engineOrder.filter((e) => engines[e]).map((e) => h("a", {
-      class: `chip chip--${engines[e].status === "ok" ? "ok" : "warn"}`, href: `#section-${e}`,
-    }, icon(e), t(`engine_${e}`), icon(engines[e].status === "ok" ? "check" : "alert"))));
 
 /** The routing slip for a filed complaint: where it went and why, or that a person will check it. */
 export function complaintOutcome(entry, lookups) {
