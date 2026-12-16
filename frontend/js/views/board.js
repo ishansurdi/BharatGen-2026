@@ -1,18 +1,18 @@
 import { api } from "../api.js";
-import { illustration, load, match, note, stats, tile } from "../components.js";
+import { illustration, load, match, note, tile } from "../components.js";
 import { h } from "../dom.js";
-import { count, currentLang, num, pick, t } from "../i18n.js";
+import { count, pick, t } from "../i18n.js";
 import { icon } from "../icons.js";
 
 const pct = (x) => Math.round(x * 100);
 const fill = (key, values) => Object.entries(values).reduce((s, [k, v]) => s.replace(`{${k}}`, v), t(key));
-const FILTERS = ["all", "routed", "review", "repeat"];
+const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
-/** The routing desk: how routing works, a live decision log with reasons, departments and the review queue. */
+/** The routing desk: how routing works, played on real complaints, then every decision and its reason. */
 export function boardView(state, focus) {
   const body = h("div", { "aria-live": "polite" });
-  const refresh = (highlight = focus) => load(body, api.board, (data) => desk(data, highlight, refresh), 4);
-  refresh();
+  load(body, api.board, (data) => desk(data, focus), 4);
   return h("div", { class: "container board" },
     h("header", { class: "board__hero" },
       h("div", {},
@@ -24,36 +24,21 @@ export function boardView(state, focus) {
     body);
 }
 
-function desk(data, highlight, refresh) {
+function desk(data, highlight) {
   const names = Object.fromEntries(data.departments.map((d) => [d.id, pick(d.name)]));
   const log = data.log ?? [];
-  const rules = data.rules ?? { assign_at: 0.6, repeat_at: 0.9, group_at: 0.75 };
+  const rules = data.rules ?? { assign_at: 0.6, repeat_at: 0.9 };
   const max = Math.max(0, ...data.departments.map((d) => d.count));
-  const entries = h("ol", { class: "log" }, log.map((e) => logEntry(e, names, rules, e.id === highlight)));
   if (highlight) requestAnimationFrame(() => document.getElementById(highlight)?.scrollIntoView({ block: "center" }));
-
-  const filter = (kind) => {
-    filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.value === kind)));
-    entries.querySelectorAll(".log__entry").forEach((li) => {
-      li.hidden = kind !== "all" && !(kind === "repeat" ? li.dataset.repeat : li.dataset.status === kind);
-    });
-  };
-  const filters = h("div", { class: "segmented", role: "group", "aria-label": t("logTitle") },
-    FILTERS.map((k) => h("button", { type: "button", value: k, "aria-pressed": String(k === "all"), onClick: () => filter(k) }, t(`filter_${k}`))));
-
   return [
-    flow(rules),
-    stats([
-      [num(log.length), t("stat_filed")],
-      [num(log.filter((e) => e.status === "routed").length), t("stat_assigned")],
-      [num(log.filter((e) => e.status === "review").length), t("stat_review")],
-      [num(log.filter((e) => e.repeat_of).length), t("stat_repeats")],
-    ]),
+    flowChart(rules, log, names),
     h("div", { class: "board__grid" },
       h("section", { class: "board__log", "aria-labelledby": "log-title" },
-        h("div", { class: "board__head" }, h("div", {}, h("h2", { id: "log-title" }, t("logTitle")), h("p", { class: "block__lede" }, t("logLede"))), filters),
-        tryIt(refresh),
-        log.length ? entries : h("div", { class: "empty" }, illustration("empty"), h("p", {}, t("logEmpty")))),
+        h("h2", { id: "log-title" }, t("logTitle")),
+        h("p", { class: "block__lede" }, t("logLede")),
+        log.length
+          ? h("ol", { class: "log" }, log.map((e) => logEntry(e, names, rules, e.id === highlight)))
+          : h("div", { class: "empty" }, illustration("empty"), h("p", {}, t("logEmpty")))),
       h("aside", { class: "board__side" },
         h("section", { "aria-labelledby": "dept-title" },
           h("h2", { id: "dept-title" }, t("deptTitle")),
@@ -68,63 +53,96 @@ function desk(data, highlight, refresh) {
   ];
 }
 
-/** The routing rules as a flow: arrive, compare, then assign, review or flag, with the live thresholds. */
-const flow = (rules) => {
+/** Which way one complaint went, its score, and what to say at the end of the arrow. */
+const outcome = (e, names) => {
+  if (e.status === "routed") return { kind: "ok", score: e.score, says: names[e.department.id] ?? pick(e.department.name) };
+  return { kind: "warn", score: e.closest?.[0]?.score ?? 0, says: t("decision_review") };
+};
+
+/**
+ * The routing rules as a flow chart that replays the latest complaints through it: the slip arrives,
+ * the arrow carries it to the comparison, the score fills against the line, and one branch lights up.
+ */
+function flowChart(rules, log, names) {
   const v = { a: pct(rules.assign_at), r: pct(rules.repeat_at) };
-  const step = (n, iconName, kind = "") => h("li", { class: `flow__step ${kind}` },
-    h("span", { class: "flow__icon" }, icon(iconName)),
-    h("h3", {}, fill(`flow${n}`, v)), h("p", {}, fill(`flow${n}_d`, v)));
+  const slip = h("p", { class: "flow__slip" });
+  const bar = h("i");
+  const score = h("b", {}, "—");
+  const text = (n) => [h("h3", {}, fill(`flow${n}`, v)), h("p", {}, fill(`flow${n}_d`, v))];
+  const node = (n, iconName, extra) => h("li", { class: "flow__node" }, h("span", { class: "flow__icon" }, icon(iconName)), text(n), extra);
+  const wire = () => h("li", { class: "flow__wire", "aria-hidden": "true" }, h("i"));
+  const outs = Object.fromEntries([["ok", 3, "check"], ["warn", 4, "alert"], ["info", 5, "repeat"]].map(([kind, n, name]) =>
+    [kind, h("li", { class: `flow__out is-${kind}` },
+      h("span", { class: "flow__icon" }, icon(name)), h("div", {}, text(n), h("span", { class: "flow__result" })))]));
+  const fork = h("li", { class: "flow__fork" }, h("ol", {}, Object.values(outs)));
+  const steps = [
+    node(1, "complaint", slip), wire(),
+    node(2, "vector", h("div", { class: "flow__gauge", style: `--line:${v.a}%` }, h("span", { class: "flow__meter" }, bar), score)),
+    wire(), fork,
+  ];
+  const chart = h("ol", { class: "flow__chart" }, steps);
+
+  // Each part of one complaint's journey, set only when its step lights up.
+  const arrive = (e) => { slip.textContent = `“${e.text}”`; };
+  const measure = (o) => { bar.style.width = `${pct(o.score)}%`; score.textContent = `${pct(o.score)}%`; };
+  const land = (e, o) => {
+    outs[o.kind].querySelector(".flow__result").textContent = `→ ${o.says}`;
+    if (e.repeat_of) outs.info.querySelector(".flow__result").textContent = `→ “${e.repeat_of.text}”`;
+    return [outs[o.kind], e.repeat_of && outs.info].filter(Boolean);
+  };
+  const reset = () => {
+    chart.querySelectorAll(".is-lit").forEach((el) => el.classList.remove("is-lit"));
+    chart.querySelectorAll(".flow__result").forEach((el) => { el.textContent = ""; });
+    bar.style.width = "0";
+    score.textContent = "—";
+  };
+
+  // Replay the latest few complaints, one at a time, until the page changes.
+  const recent = log.slice(0, 4);
+  const lit = (el) => el.classList.add("is-lit");
+  if (recent.length && !still()) {
+    chart.classList.add("is-playing");
+    (async () => {
+      for (let k = 0; ; k++) {
+        await wait(k ? 500 : 400);
+        if (!chart.isConnected) return;
+        reset();
+        const e = recent[k % recent.length];
+        const o = outcome(e, names);
+        arrive(e); lit(steps[0]); await wait(800);
+        lit(steps[1]); await wait(650);
+        lit(steps[2]); await wait(60); measure(o); await wait(1100);
+        lit(steps[3]); await wait(650);
+        lit(fork); await wait(400);
+        land(e, o).forEach(lit); await wait(3600);
+      }
+    })();
+  } else {
+    if (recent.length) { const o = outcome(recent[0], names); arrive(recent[0]); measure(o); land(recent[0], o); }
+    chart.querySelectorAll(".flow__node, .flow__wire, .flow__fork, .flow__out").forEach(lit);
+  }
+
   return h("section", { class: "flow", "aria-labelledby": "flow-title" },
     h("h2", { id: "flow-title" }, t("flowTitle")),
-    h("ol", { class: "flow__track" },
-      step(1, "complaint"), step(2, "vector"),
-      h("li", { class: "flow__branch" }, h("ol", {}, step(3, "check", "is-ok"), step(4, "alert", "is-warn"), step(5, "repeat", "is-info")))));
-};
+    h("p", { class: "block__lede" }, t("flowLede")),
+    chart);
+}
 
-/** A small form that files a complaint live, then reloads the board with it highlighted. */
-const tryIt = (refresh) => {
-  const input = h("textarea", { id: "try", rows: 2, maxlength: 500, placeholder: t("examples")[1] });
-  const send = h("button", { class: "btn", type: "submit" }, icon("complaint"), t("trySend"));
-  return h("form", {
-    class: "try", onSubmit: async (e) => {
-      e.preventDefault();
-      if (!input.value.trim()) return input.focus();
-      send.disabled = true;
-      try { refresh((await api.fileComplaint(input.value.trim())).id); } catch { send.disabled = false; }
-    },
-  }, h("label", { for: "try" }, t("tryTitle")), h("p", { class: "hint" }, t("tryHint")), input, h("div", {}, send));
-};
-
-const ago = (iso) => {
-  const s = Math.round((new Date(iso) - Date.now()) / 1000);
-  const [n, unit] = Math.abs(s) < 60 ? [s, "second"] : Math.abs(s) < 3600 ? [Math.round(s / 60), "minute"] : [Math.round(s / 3600), "hour"];
-  return new Intl.RelativeTimeFormat(`${currentLang()}-IN`, { numeric: "auto" }).format(n, unit);
-};
-
-/** One line of the log: the request, the decision, and why, with the matches it rests on. */
+/** One line of the log: what was asked, where it went, and why. */
 function logEntry(e, names, rules, isNew) {
   const routed = e.status === "routed";
-  const lead = routed && e.runner_up ? pct(e.score) - pct(e.runner_up.score) : null;
-  return h("li", {
-    class: `log__entry${isNew ? " is-new" : ""}`, id: e.id, "data-status": e.status, "data-repeat": e.repeat_of ? "1" : null,
-  },
-    h("div", { class: "log__head" },
-      h("span", { class: "log__id" }, e.id),
-      h("time", { datetime: e.time }, ago(e.time)),
-      h("span", { class: `chip chip--${routed ? "ok" : "warn"}` }, icon(routed ? "check" : "alert"), t(`decision_${e.status}`)),
-      e.repeat_of && h("span", { class: "chip" }, icon("repeat"), t("filter_repeat"))),
+  return h("li", { class: `log__entry${isNew ? " is-new" : ""}`, id: e.id, "data-status": e.status },
     h("p", { class: "log__text" }, `“${e.text}”`),
     h("div", { class: "log__decision" },
       routed
-        ? [h("span", { class: "log__dept" }, icon("complaint"), names[e.department.id] ?? pick(e.department.name) ?? e.department.id), match(e.score)]
-        : h("span", {}, fill("belowLine", { s: pct(e.closest?.[0]?.score ?? 0), a: pct(rules.assign_at) }))),
-    h("details", { class: "log__why", open: isNew },
-      h("summary", {}, t("why")),
+        ? [h("span", { class: "log__dept" }, icon("check"), `${t("decision_routed")}: ${names[e.department.id] ?? pick(e.department.name)}`), match(e.score)]
+        : h("span", { class: "log__review" }, icon("alert"), t("decision_review"))),
+    h("div", { class: "log__why" },
       routed
         ? [h("p", {}, t("because")),
           h("ul", {}, (e.because ?? []).map((b) => h("li", {}, `“${pick(b.record.text)}”`, h("b", {}, ` ${pct(b.score)}%`)))),
-          e.runner_up && h("p", { class: "hint" }, `${t("runnerUp")}: ${names[e.runner_up.key] ?? e.runner_up.key} (${pct(e.runner_up.score)}%) · ${fill("margin", { n: lead })}`)]
-        : [h("p", {}, t("closestLabel")),
+          e.runner_up && h("p", { class: "hint" }, `${t("runnerUp")}: ${names[e.runner_up.key] ?? e.runner_up.key} (${pct(e.runner_up.score)}%) · ${fill("margin", { n: pct(e.score) - pct(e.runner_up.score) })}`)]
+        : [h("p", {}, fill("belowLine", { s: pct(e.closest?.[0]?.score ?? 0), a: pct(rules.assign_at) })),
           h("ul", {}, (e.closest ?? []).map((c) => h("li", {}, names[c.key] ?? c.key, h("b", {}, ` ${pct(c.score)}%`))))],
       e.repeat_of && h("p", { class: "hint" }, `${t("repeat")}: “${e.repeat_of.text}” (${pct(e.repeat_of.score)}%)`)));
 }
