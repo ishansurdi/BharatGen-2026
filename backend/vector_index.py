@@ -16,7 +16,8 @@ class VectorIndex:
     @classmethod
     def load(cls, name: str) -> "VectorIndex":
         base = path(settings().storage.vectors_dir) / name
-        return cls(np.load(f"{base}.vectors.npy"), np.load(f"{base}.owners.npy"))
+        vectors = np.load(f"{base}.vectors.npy").astype(settings().search.dtype)
+        return cls(vectors, np.load(f"{base}.owners.npy"))
 
     def save(self, name: str) -> None:
         base = path(settings().storage.vectors_dir) / name
