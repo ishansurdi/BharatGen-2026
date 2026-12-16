@@ -55,7 +55,7 @@ def test_board_routes_flags_repeats_and_groups_review(tmp_path):
     depts = tmp_path / "d.json"
     depts.write_text(json.dumps([{"id": "water", "name": "Water"}, {"id": "power", "name": "Power"}]))
     board = ComplaintBoard(Config({"departments": str(depts), "repeat_threshold": 0.9,
-                                   "recent_window": 10, "group_threshold": 0.7}))
+                                   "recent_window": 10, "group_threshold": 0.7, "log_size": 10}), 0.6)
     engine = make_engine(tmp_path, ROWS)
     for text in ["tap water dirty", "tap water dirty"]:
         q = fake_embed([text])[0]
@@ -68,3 +68,6 @@ def test_board_routes_flags_repeats_and_groups_review(tmp_path):
     snap = board.snapshot()
     assert {d["id"]: d["count"] for d in snap["departments"]} == {"water": 2, "power": 0}
     assert snap["review_groups"][0]["size"] == 2
+    assert [e["id"] for e in snap["log"]] == ["C-0004", "C-0003", "C-0002", "C-0001"]
+    assert snap["log"][-1]["status"] == "routed" and snap["log"][0]["status"] == "review"
+    assert snap["rules"] == {"assign_at": 0.6, "repeat_at": 0.9, "group_at": 0.7}
