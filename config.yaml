@@ -14,13 +14,14 @@ model:
 
 storage:
   vectors_dir: data/vectors
-  dtype: float16
+  dtype: float16               # on disk (half the size)
 
 build:
   chunk_size: 2000              # texts per saved part, so a failed build resumes
 
 search:
   candidates: 50                # nearest vectors fetched before grouping
+  dtype: float32                # in memory; float16 maths is ~6x slower in NumPy
 
 engines:
   farmer:
