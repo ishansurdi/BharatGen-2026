@@ -1,0 +1,86 @@
+{
+ "total": 161785,
+ "districts": 38,
+ "topics": [
+  {
+   "label": "Plant Protection",
+   "count": 41103
+  },
+  {
+   "label": "Government Schemes",
+   "count": 39735
+  },
+  {
+   "label": "Nutrient Management",
+   "count": 15693
+  },
+  {
+   "label": "Market Information",
+   "count": 15632
+  },
+  {
+   "label": "Fertilizer Use and Availability",
+   "count": 14077
+  },
+  {
+   "label": "Weed Management",
+   "count": 7619
+  },
+  {
+   "label": "Cultural Practices",
+   "count": 7021
+  },
+  {
+   "label": "Varieties",
+   "count": 4377
+  }
+ ],
+ "crops": [
+  {
+   "label": "Cotton",
+   "count": 16074
+  },
+  {
+   "label": "Soybean",
+   "count": 12557
+  },
+  {
+   "label": "Onion",
+   "count": 9292
+  },
+  {
+   "label": "Pigeon pea",
+   "count": 7255
+  },
+  {
+   "label": "Bengal Gram",
+   "count": 5849
+  },
+  {
+   "label": "Sugarcane",
+   "count": 5782
+  },
+  {
+   "label": "Maize",
+   "count": 4212
+  },
+  {
+   "label": "Wheat",
+   "count": 4070
+  }
+ ],
+ "months": [
+  15305,
+  16732,
+  11837,
+  9480,
+  9096,
+  15690,
+  24730,
+  17841,
+  11511,
+  10783,
+  8558,
+  10222
+ ]
+}
