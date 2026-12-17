@@ -20,8 +20,8 @@ class VectorIndex:
     @classmethod
     def load(cls, name: str) -> "VectorIndex":
         base = path(settings().storage.vectors_dir) / name
-        vectors = np.load(f"{base}.vectors.npy").astype(settings().search.dtype)
-        return cls(vectors, np.load(f"{base}.owners.npy"))
+        vectors = shorten(np.load(f"{base}.vectors.npy"), settings().search.get("dims"))
+        return cls(vectors.astype(settings().search.dtype), np.load(f"{base}.owners.npy"))
 
     def save(self, name: str) -> None:
         base = path(settings().storage.vectors_dir) / name
@@ -31,6 +31,7 @@ class VectorIndex:
 
     def nearest(self, query: np.ndarray, k: int, skip: int | None = None) -> tuple[np.ndarray, np.ndarray]:
         """Return (rows, scores) of the k nearest vectors, best first; skip leaves one row out (evaluation)."""
+        query = shorten(query, self.vectors.shape[1])
         scores = (self.vectors @ query.astype(self.vectors.dtype)).astype(np.float32)
         if skip is not None:
             scores[skip] = -2.0
@@ -45,3 +46,15 @@ class VectorIndex:
         """Return (owners, scores) of the k nearest vectors, best first."""
         rows, scores = self.nearest(query, k)
         return self.owners[rows], scores
+
+
+def shorten(m: np.ndarray, dims: int | None) -> np.ndarray:
+    """Keep the first `dims` numbers of each vector and rescale to unit length.
+
+    Param 2 Embedding is trained so a vector's leading numbers carry most of its meaning (model card),
+    so shorter vectors search almost as well and take a fraction of the memory and disk.
+    """
+    if not dims or m.shape[-1] <= dims:
+        return m
+    m = np.asarray(m[..., :dims], dtype=np.float32)
+    return m / np.clip(np.linalg.norm(m, axis=-1, keepdims=True), 1e-12, None)
