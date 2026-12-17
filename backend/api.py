@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import mimetypes
+import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -35,6 +37,27 @@ async def revalidate(request, call_next):
     return response
 
 
+class RateLimit:
+    """At most `requests` model-backed calls per visitor in any `per_seconds` window."""
+
+    def __init__(self, requests: int, per_seconds: int):
+        self.requests, self.per_seconds = requests, per_seconds
+        self.seen: dict[str, deque[float]] = defaultdict(deque)
+
+    def check(self, request: Request) -> None:
+        forwarded = request.headers.get("x-forwarded-for", "")
+        who = forwarded.split(",")[0].strip() or (request.client.host if request.client else "?")
+        now, times = time.monotonic(), self.seen[who]
+        while times and now - times[0] > self.per_seconds:
+            times.popleft()
+        if len(times) >= self.requests:
+            raise HTTPException(429, "Too many searches. Please wait a minute.")
+        times.append(now)
+
+
+limit = RateLimit(cfg.rate_limit.requests, cfg.rate_limit.per_seconds)
+
+
 class TextIn(BaseModel):
     text: str
 
@@ -52,12 +75,14 @@ def health() -> dict:
 
 
 @app.post("/api/search")
-def search(body: TextIn) -> dict:
+def search(body: TextIn, request: Request) -> dict:
+    limit.check(request)
     return state["service"].search(_clean(body))
 
 
 @app.post("/api/complaints")
-def file_complaint(body: TextIn) -> dict:
+def file_complaint(body: TextIn, request: Request) -> dict:
+    limit.check(request)
     if "complaint" not in state["service"].engines:
         raise HTTPException(503, "Complaint routing is not built yet")
     return state["service"].file_complaint(_clean(body))
