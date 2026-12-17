@@ -185,3 +185,19 @@
 .section[class*="is-"] .card:not(.card--muted) { border-left: 3px solid var(--c); }
 .drawer[class*="is-"] .drawer__name .icon { color: var(--c); }
 .board__hero h1, .about h1 { font-size: var(--fs-2xl); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+
+/* Results show only the answer: one column, the answer under the question. */
+.results--answer .results__answer { max-width: 60rem; }
+.spot__lang { position: relative; z-index: 1; margin: 0 0 var(--space-4); font-size: var(--fs-sm); color: var(--color-muted); }
+
+/* Register a complaint: shown under a law or farmer answer when an office also handles it. */
+.offer { max-width: 60rem; margin-top: var(--space-6); padding: var(--space-6); border: 1px solid var(--color-border); border-left: 5px solid var(--c-complaint); border-radius: var(--radius); background: var(--color-surface); animation: lift 600ms 120ms cubic-bezier(.2, .7, .2, 1) both; }
+.offer__head { display: flex; gap: var(--space-4); align-items: flex-start; }
+.offer__icon { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: var(--c-complaint-soft); color: var(--c-complaint); }
+.offer h2 { margin: 0 0 var(--space-2); font-size: var(--fs-lg); }
+.offer__head p { margin: 0; color: var(--color-muted); }
+.offer__dept { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: baseline; margin: var(--space-4) 0; padding: var(--space-4) 0; border-block: 1px solid var(--color-border); }
+.offer__dept span { color: var(--color-muted); }
+.offer__call a { font-weight: 600; }
+.offer .complaint-action > p:first-child { display: none; }
+@media (prefers-reduced-motion: reduce) { .offer { animation: none; } }
