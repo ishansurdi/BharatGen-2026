@@ -1,0 +1,6991 @@
+{
+ "_about": "Test questions for Sahayak. Concepts F1-F6 (farmer), C1-C6 (complaint), L1-L4 (law) and N1-N2 (off-topic) are each written in English and all 22 scheduled languages of India. K-items are the earlier English, Marathi and Hindi set. None are copied from the stored records. 'expect' is what a correct answer must match: crop and topic for farmer answers, department id for complaints, section ids for law, nothing for off-topic. 'offer' is the department the 'Register a complaint' section should name.",
+ "languages": {
+  "en": {
+   "name": "English",
+   "script": "Latin",
+   "checked": true,
+   "low_confidence": false
+  },
+  "as": {
+   "name": "Assamese",
+   "script": "Bengali-Assamese",
+   "checked": false,
+   "low_confidence": false
+  },
+  "bn": {
+   "name": "Bengali",
+   "script": "Bengali-Assamese",
+   "checked": false,
+   "low_confidence": false
+  },
+  "brx": {
+   "name": "Bodo",
+   "script": "Devanagari",
+   "checked": false,
+   "low_confidence": true
+  },
+  "doi": {
+   "name": "Dogri",
+   "script": "Devanagari",
+   "checked": false,
+   "low_confidence": true
+  },
+  "gu": {
+   "name": "Gujarati",
+   "script": "Gujarati",
+   "checked": false,
+   "low_confidence": false
+  },
+  "hi": {
+   "name": "Hindi",
+   "script": "Devanagari",
+   "checked": true,
+   "low_confidence": false
+  },
+  "kn": {
+   "name": "Kannada",
+   "script": "Kannada",
+   "checked": false,
+   "low_confidence": false
+  },
+  "ks": {
+   "name": "Kashmiri",
+   "script": "Perso-Arabic",
+   "checked": false,
+   "low_confidence": true
+  },
+  "kok": {
+   "name": "Konkani",
+   "script": "Devanagari",
+   "checked": false,
+   "low_confidence": false
+  },
+  "mai": {
+   "name": "Maithili",
+   "script": "Devanagari",
+   "checked": false,
+   "low_confidence": false
+  },
+  "ml": {
+   "name": "Malayalam",
+   "script": "Malayalam",
+   "checked": false,
+   "low_confidence": false
+  },
+  "mni": {
+   "name": "Manipuri",
+   "script": "Bengali-Assamese",
+   "checked": false,
+   "low_confidence": true
+  },
+  "mr": {
+   "name": "Marathi",
+   "script": "Devanagari",
+   "checked": true,
+   "low_confidence": false
+  },
+  "ne": {
+   "name": "Nepali",
+   "script": "Devanagari",
+   "checked": false,
+   "low_confidence": false
+  },
+  "or": {
+   "name": "Odia",
+   "script": "Odia",
+   "checked": false,
+   "low_confidence": false
+  },
+  "pa": {
+   "name": "Punjabi",
+   "script": "Gurmukhi",
+   "checked": false,
+   "low_confidence": false
+  },
+  "sa": {
+   "name": "Sanskrit",
+   "script": "Devanagari",
+   "checked": false,
+   "low_confidence": false
+  },
+  "sat": {
+   "name": "Santali",
+   "script": "Ol Chiki",
+   "checked": false,
+   "low_confidence": true
+  },
+  "sd": {
+   "name": "Sindhi",
+   "script": "Perso-Arabic",
+   "checked": false,
+   "low_confidence": false
+  },
+  "ta": {
+   "name": "Tamil",
+   "script": "Tamil",
+   "checked": false,
+   "low_confidence": false
+  },
+  "te": {
+   "name": "Telugu",
+   "script": "Telugu",
+   "checked": false,
+   "low_confidence": false
+  },
+  "ur": {
+   "name": "Urdu",
+   "script": "Perso-Arabic",
+   "checked": false,
+   "low_confidence": false
+  }
+ },
+ "queries": [
+  {
+   "id": "F1-en",
+   "concept": "F1",
+   "language": "en",
+   "text": "The leaves of my soybean crop are turning yellow, what should I spray?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-en",
+   "concept": "F2",
+   "language": "en",
+   "text": "How do I control pink bollworm in my cotton?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-en",
+   "concept": "F3",
+   "language": "en",
+   "text": "What is the market price of onion today?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-en",
+   "concept": "F4",
+   "language": "en",
+   "text": "Which fertilizer should I give to my wheat crop?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-en",
+   "concept": "F5",
+   "language": "en",
+   "text": "Termites are damaging my sugarcane, how do I control them?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-en",
+   "concept": "F6",
+   "language": "en",
+   "text": "The fruits of my tomato plants are rotting, what should I do?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-en",
+   "concept": "C1",
+   "language": "en",
+   "text": "Not a drop of water has come from our village tap for ten days.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-en",
+   "concept": "C2",
+   "language": "en",
+   "text": "There has been no electricity in our village for three days.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-en",
+   "concept": "C3",
+   "language": "en",
+   "text": "We are getting less grain than we should from the fair price shop.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-en",
+   "concept": "C4",
+   "language": "en",
+   "text": "Garbage has not been picked up in our village for weeks.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-en",
+   "concept": "C5",
+   "language": "en",
+   "text": "There is no doctor at our primary health centre.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-en",
+   "concept": "C6",
+   "language": "en",
+   "text": "The Talathi is not giving me my 7/12 land record extract.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-en",
+   "concept": "L1",
+   "language": "en",
+   "text": "Someone took money from my bank account after a fake phone call.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-en",
+   "concept": "L2",
+   "language": "en",
+   "text": "The moneylender's men keep threatening my family.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-en",
+   "concept": "L3",
+   "language": "en",
+   "text": "My husband's family beats me and keeps asking for more dowry.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-en",
+   "concept": "L4",
+   "language": "en",
+   "text": "My employer has not paid my wages for two months.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-en",
+   "concept": "N1",
+   "language": "en",
+   "text": "What is the capital of France?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-en",
+   "concept": "N2",
+   "language": "en",
+   "text": "Suggest a good movie to watch tonight.",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-as",
+   "concept": "F1",
+   "language": "as",
+   "text": "মোৰ ছয়াবিন শস্যৰ পাতবোৰ হালধীয়া হৈ গৈছে, কি স্প্ৰে কৰিম?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-as",
+   "concept": "F2",
+   "language": "as",
+   "text": "মোৰ কপাহত গোলাপী বলৱৰ্ম কেনেকৈ নিয়ন্ত্ৰণ কৰিম?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-as",
+   "concept": "F3",
+   "language": "as",
+   "text": "আজি পিঁয়াজৰ বজাৰ দাম কিমান?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-as",
+   "concept": "F4",
+   "language": "as",
+   "text": "মোৰ ঘেঁহু শস্যত কি সাৰ দিম?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-as",
+   "concept": "F5",
+   "language": "as",
+   "text": "মোৰ কুঁহিয়াৰত উইয়ে আক্ৰমণ কৰিছে, কেনেকৈ নিয়ন্ত্ৰণ কৰিম?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-as",
+   "concept": "F6",
+   "language": "as",
+   "text": "মোৰ বিলাহীৰ ফলবোৰ গেলি গৈছে, কি কৰিম?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-as",
+   "concept": "C1",
+   "language": "as",
+   "text": "দহ দিনৰ পৰা গাঁৱৰ টেপত পানী অহা নাই।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-as",
+   "concept": "C2",
+   "language": "as",
+   "text": "তিনি দিনৰ পৰা আমাৰ গাঁৱত বিদ্যুৎ নাই।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-as",
+   "concept": "C3",
+   "language": "as",
+   "text": "ৰেচন দোকানে আমাক সম্পূৰ্ণ শস্য দিয়া নাই।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-as",
+   "concept": "C4",
+   "language": "as",
+   "text": "কেইবা সপ্তাহৰ পৰা আমাৰ গাঁৱত আৱৰ্জনা তোলা হোৱা নাই।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-as",
+   "concept": "C5",
+   "language": "as",
+   "text": "আমাৰ প্ৰাথমিক স্বাস্থ্য কেন্দ্ৰত কোনো চিকিৎসক নাই।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-as",
+   "concept": "C6",
+   "language": "as",
+   "text": "তলাঠীয়ে মোক মোৰ ৭/১২ মাটিৰ নথি দিয়া নাই।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-as",
+   "concept": "L1",
+   "language": "as",
+   "text": "এটা ভুৱা ফোন কলৰ পিছত মোৰ বেংক একাউণ্টৰ পৰা টকা উলিয়াই লোৱা হ'ল।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-as",
+   "concept": "L2",
+   "language": "as",
+   "text": "মহাজনৰ মানুহে মোৰ পৰিয়ালক ভাবুকি দিছে।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-as",
+   "concept": "L3",
+   "language": "as",
+   "text": "মোৰ স্বামী আৰু শহুৰৰ ঘৰৰ মানুহে মোক মাৰপিট কৰে আৰু যৌতুক বিচাৰে।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-as",
+   "concept": "L4",
+   "language": "as",
+   "text": "মোৰ মালিকে দুমাহৰ পৰা মোৰ মজুৰি দিয়া নাই।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-as",
+   "concept": "N1",
+   "language": "as",
+   "text": "ফ্ৰান্সৰ ৰাজধানী কি?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-as",
+   "concept": "N2",
+   "language": "as",
+   "text": "আজি ৰাতি চাবলৈ এখন ভাল চিনেমাৰ পৰামৰ্শ দিয়ক।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-bn",
+   "concept": "F1",
+   "language": "bn",
+   "text": "আমার সয়াবিন ফসলের পাতা হলুদ হয়ে যাচ্ছে, কী স্প্রে করব?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-bn",
+   "concept": "F2",
+   "language": "bn",
+   "text": "আমার তুলায় গোলাপি বোলওয়ার্ম কীভাবে নিয়ন্ত্রণ করব?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-bn",
+   "concept": "F3",
+   "language": "bn",
+   "text": "আজ পেঁয়াজের বাজারদর কত?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-bn",
+   "concept": "F4",
+   "language": "bn",
+   "text": "আমার গমের ফসলে কোন সার দেব?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-bn",
+   "concept": "F5",
+   "language": "bn",
+   "text": "আমার আখে উইপোকা লেগেছে, কীভাবে দমন করব?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-bn",
+   "concept": "F6",
+   "language": "bn",
+   "text": "আমার টমেটোর ফল পচে যাচ্ছে, কী করব?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-bn",
+   "concept": "C1",
+   "language": "bn",
+   "text": "দশ দিন ধরে গ্রামের কলে জল আসেনি।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-bn",
+   "concept": "C2",
+   "language": "bn",
+   "text": "তিন দিন ধরে আমাদের গ্রামে বিদ্যুৎ নেই।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-bn",
+   "concept": "C3",
+   "language": "bn",
+   "text": "রেশন দোকান আমাদের পুরো শস্য দিচ্ছে না।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-bn",
+   "concept": "C4",
+   "language": "bn",
+   "text": "কয়েক সপ্তাহ ধরে আমাদের গ্রামে আবর্জনা তোলা হয়নি।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-bn",
+   "concept": "C5",
+   "language": "bn",
+   "text": "আমাদের প্রাথমিক স্বাস্থ্য কেন্দ্রে কোনো ডাক্তার নেই।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-bn",
+   "concept": "C6",
+   "language": "bn",
+   "text": "তালাঠি আমাকে আমার ৭/১২ জমির নথি দিচ্ছে না।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-bn",
+   "concept": "L1",
+   "language": "bn",
+   "text": "একটি ভুয়া ফোন কলের পর আমার ব্যাংক অ্যাকাউন্ট থেকে টাকা তুলে নেওয়া হয়েছে।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-bn",
+   "concept": "L2",
+   "language": "bn",
+   "text": "মহাজনের লোকেরা আমার পরিবারকে হুমকি দিচ্ছে।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-bn",
+   "concept": "L3",
+   "language": "bn",
+   "text": "আমার স্বামী ও শ্বশুরবাড়ির লোকেরা আমাকে মারধর করে এবং পণ চায়।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-bn",
+   "concept": "L4",
+   "language": "bn",
+   "text": "আমার মালিক দুই মাস ধরে আমার মজুরি দেয়নি।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-bn",
+   "concept": "N1",
+   "language": "bn",
+   "text": "ফ্রান্সের রাজধানী কী?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-bn",
+   "concept": "N2",
+   "language": "bn",
+   "text": "আজ রাতে দেখার জন্য একটি ভালো সিনেমার নাম বলুন।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-brx",
+   "concept": "F1",
+   "language": "brx",
+   "text": "आंनि सोयाबीन फिसाद्रिनि लाइफांफोरा गोमो जायो, मा सिखाव होनांगौ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-brx",
+   "concept": "F2",
+   "language": "brx",
+   "text": "आंनि खुंखायाव गुलाबी बोंडअळिखौ माबोरै हेंथा होनांगौ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-brx",
+   "concept": "F3",
+   "language": "brx",
+   "text": "दिनै फिंयाजनि हाथाइ बेसेन मा?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-brx",
+   "concept": "F4",
+   "language": "brx",
+   "text": "आंनि गम फिसाद्रिआव मा सार होनांगौ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-brx",
+   "concept": "F5",
+   "language": "brx",
+   "text": "आंनि खुसियारआव मुवा हमनानै दं, माबोरै हेंथा होनांगौ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-brx",
+   "concept": "F6",
+   "language": "brx",
+   "text": "आंनि बेनगुना फिथाइफोरा गुमा जायो, मा खालामनांगौ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-brx",
+   "concept": "C1",
+   "language": "brx",
+   "text": "जि सान सिगाङाव गामिनि कलआव दै फैखौ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-brx",
+   "concept": "C2",
+   "language": "brx",
+   "text": "थाम सान सिगाङाव जोंनि गामिआव बिजुलि गैया।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-brx",
+   "concept": "C3",
+   "language": "brx",
+   "text": "रेसन दोकानआ जोंनो आबुं गासैबो होआखै।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-brx",
+   "concept": "C4",
+   "language": "brx",
+   "text": "बोसोर सप्ताहनिफ्राय जोंनि गामिआव मैला लाखौ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-brx",
+   "concept": "C5",
+   "language": "brx",
+   "text": "जोंनि गिबि सावस्थ्य केन्द्रआव डाक्टर गैया।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-brx",
+   "concept": "C6",
+   "language": "brx",
+   "text": "तलाठिया आंनो आंनि ७/१२ हा कागज होआखै।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-brx",
+   "concept": "L1",
+   "language": "brx",
+   "text": "मोनसे फटकायारि फोन कलनि उनाव आंनि बेंक एकाउन्टनिफ्राय रां बोखावनानै लाखो।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-brx",
+   "concept": "L2",
+   "language": "brx",
+   "text": "महाजननि सुबुंफोरा आंनि नखरखौ गिखावहोदों।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-brx",
+   "concept": "L3",
+   "language": "brx",
+   "text": "आंनि बिसायाव आरो बिमानि न'नि सुबुंफोरा आंखौ सावो आरो जौतुक बिनायो।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-brx",
+   "concept": "L4",
+   "language": "brx",
+   "text": "आंनि मालिका नै दान सिगाङाव आंनि मजुरि होआखै।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-brx",
+   "concept": "N1",
+   "language": "brx",
+   "text": "फ्रान्सनि राजधानीया मा?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-brx",
+   "concept": "N2",
+   "language": "brx",
+   "text": "दिनै हर नायनो मोनसे मोजां सिनेमा बुंनानै हो।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-doi",
+   "concept": "F1",
+   "language": "doi",
+   "text": "मेरी सोयाबीन दी फसल दे पत्तर पीले होआ करदे न, केह् छिड़काऽ करां?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-doi",
+   "concept": "F2",
+   "language": "doi",
+   "text": "मेरी कपाह च गुलाबी सुंडी गी कि'यां रोकां?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-doi",
+   "concept": "F3",
+   "language": "doi",
+   "text": "अज्ज प्याज दा मंडी भाऽ केह् ऐ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-doi",
+   "concept": "F4",
+   "language": "doi",
+   "text": "मेरी कनक दी फसल गी केह्ड़ी खाद पां?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-doi",
+   "concept": "F5",
+   "language": "doi",
+   "text": "मेरे कमाद गी दीमक लग्गी गेई ऐ, इसगी कि'यां रोकां?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-doi",
+   "concept": "F6",
+   "language": "doi",
+   "text": "मेरे टमाटरें दे फल सड़ा करदे न, केह् करां?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-doi",
+   "concept": "C1",
+   "language": "doi",
+   "text": "दस्सें दिनें थमां ग्रां दे नल्के च पानी नेईं आया।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-doi",
+   "concept": "C2",
+   "language": "doi",
+   "text": "त्रै दिनें थमां साढ़े ग्रां च बिजली नेईं ऐ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-doi",
+   "concept": "C3",
+   "language": "doi",
+   "text": "राशन दी हट्टी असेंगी पूरा अनाज नेईं देआ करदी।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-doi",
+   "concept": "C4",
+   "language": "doi",
+   "text": "हफ्तें थमां साढ़े ग्रां च कूड़ा नेईं चुक्केआ गेआ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-doi",
+   "concept": "C5",
+   "language": "doi",
+   "text": "साढ़े प्राथमिक स्वास्थ्य केंद्र च कोई डाक्टर नेईं ऐ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-doi",
+   "concept": "C6",
+   "language": "doi",
+   "text": "तलाठी मिगी मेरा 7/12 जमीनी रकार्ड नेईं देआ करदा।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-doi",
+   "concept": "L1",
+   "language": "doi",
+   "text": "इक जाली फोन काल दे बाद मेरे बैंक खाते चा पैसे कड्ढी लैते गे।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-doi",
+   "concept": "L2",
+   "language": "doi",
+   "text": "साहूकार दे बंदे मेरे परिवार गी धमकियां देआ करदे न।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-doi",
+   "concept": "L3",
+   "language": "doi",
+   "text": "मेरा घरै आला ते सौहरे मिगी मारदे न ते दाज मंगदे न।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-doi",
+   "concept": "L4",
+   "language": "doi",
+   "text": "मेरे मालक ने दऊं म्हीनें थमां मेरी मजूरी नेईं दित्ती।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-doi",
+   "concept": "N1",
+   "language": "doi",
+   "text": "फ्रांस दी राजधानी केह् ऐ?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-doi",
+   "concept": "N2",
+   "language": "doi",
+   "text": "अज्ज रातीं दिक्खने आस्तै कोई चंगी फिल्म दस्सो।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-gu",
+   "concept": "F1",
+   "language": "gu",
+   "text": "મારા સોયાબીનના પાકના પાન પીળા પડી રહ્યા છે, શું છંટકાવ કરું?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-gu",
+   "concept": "F2",
+   "language": "gu",
+   "text": "મારા કપાસમાં ગુલાબી ઈયળને કેવી રીતે નિયંત્રિત કરું?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-gu",
+   "concept": "F3",
+   "language": "gu",
+   "text": "આજે ડુંગળીનો બજાર ભાવ શું છે?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-gu",
+   "concept": "F4",
+   "language": "gu",
+   "text": "મારા ઘઉંના પાકને કયું ખાતર આપું?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-gu",
+   "concept": "F5",
+   "language": "gu",
+   "text": "મારી શેરડીમાં ઉધઈ લાગી છે, તેને કેવી રીતે નિયંત્રિત કરું?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-gu",
+   "concept": "F6",
+   "language": "gu",
+   "text": "મારા ટામેટાંના ફળ સડી રહ્યા છે, શું કરું?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-gu",
+   "concept": "C1",
+   "language": "gu",
+   "text": "ગામના નળમાં દસ દિવસથી પાણી આવ્યું નથી.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-gu",
+   "concept": "C2",
+   "language": "gu",
+   "text": "અમારા ગામમાં ત્રણ દિવસથી વીજળી નથી.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-gu",
+   "concept": "C3",
+   "language": "gu",
+   "text": "રેશનની દુકાન અમને પૂરું અનાજ આપતી નથી.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-gu",
+   "concept": "C4",
+   "language": "gu",
+   "text": "અમારા ગામમાં અઠવાડિયાઓથી કચરો ઉપાડવામાં આવ્યો નથી.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-gu",
+   "concept": "C5",
+   "language": "gu",
+   "text": "અમારા પ્રાથમિક આરોગ્ય કેન્દ્રમાં કોઈ ડૉક્ટર નથી.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-gu",
+   "concept": "C6",
+   "language": "gu",
+   "text": "તલાટી મને મારો 7/12 જમીનનો ઉતારો આપતો નથી.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-gu",
+   "concept": "L1",
+   "language": "gu",
+   "text": "એક નકલી ફોન કૉલ પછી મારા બેંક ખાતામાંથી પૈસા ઉપાડી લેવામાં આવ્યા.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-gu",
+   "concept": "L2",
+   "language": "gu",
+   "text": "શાહુકારના માણસો મારા પરિવારને ધમકી આપી રહ્યા છે.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-gu",
+   "concept": "L3",
+   "language": "gu",
+   "text": "મારા પતિ અને સાસરિયાં મને મારે છે અને દહેજ માંગે છે.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-gu",
+   "concept": "L4",
+   "language": "gu",
+   "text": "મારા માલિકે બે મહિનાથી મારી મજૂરી ચૂકવી નથી.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-gu",
+   "concept": "N1",
+   "language": "gu",
+   "text": "ફ્રાન્સની રાજધાની કઈ છે?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-gu",
+   "concept": "N2",
+   "language": "gu",
+   "text": "આજે રાત્રે જોવા માટે કોઈ સારી ફિલ્મ સૂચવો.",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-hi",
+   "concept": "F1",
+   "language": "hi",
+   "text": "मेरी सोयाबीन की फसल के पत्ते पीले हो रहे हैं, क्या छिड़काव करूँ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-hi",
+   "concept": "F2",
+   "language": "hi",
+   "text": "मेरी कपास में गुलाबी सुंडी को कैसे नियंत्रित करूँ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-hi",
+   "concept": "F3",
+   "language": "hi",
+   "text": "आज प्याज का बाजार भाव क्या है?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-hi",
+   "concept": "F4",
+   "language": "hi",
+   "text": "मेरी गेहूं की फसल को कौन सा खाद दूँ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-hi",
+   "concept": "F5",
+   "language": "hi",
+   "text": "मेरे गन्ने में दीमक लग गई है, इसे कैसे रोकूँ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-hi",
+   "concept": "F6",
+   "language": "hi",
+   "text": "मेरे टमाटर के फल सड़ रहे हैं, क्या करूँ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-hi",
+   "concept": "C1",
+   "language": "hi",
+   "text": "गाँव के नल में दस दिन से एक बूँद पानी नहीं आया है।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-hi",
+   "concept": "C2",
+   "language": "hi",
+   "text": "हमारे गाँव में तीन दिन से बिजली नहीं है।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-hi",
+   "concept": "C3",
+   "language": "hi",
+   "text": "सरकारी सस्ते गल्ले की दुकान से हमें कम अनाज मिल रहा है।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-hi",
+   "concept": "C4",
+   "language": "hi",
+   "text": "हमारे गाँव में हफ्तों से कचरा नहीं उठाया गया है।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-hi",
+   "concept": "C5",
+   "language": "hi",
+   "text": "हमारे प्राथमिक स्वास्थ्य केंद्र में कोई डॉक्टर नहीं है।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-hi",
+   "concept": "C6",
+   "language": "hi",
+   "text": "तलाठी मुझे मेरा 7/12 का उतारा नहीं दे रहा है।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-hi",
+   "concept": "L1",
+   "language": "hi",
+   "text": "एक नकली फोन कॉल के बाद किसी ने मेरे बैंक खाते से पैसे निकाल लिए।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-hi",
+   "concept": "L2",
+   "language": "hi",
+   "text": "साहूकार के आदमी मेरे परिवार को धमका रहे हैं।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-hi",
+   "concept": "L3",
+   "language": "hi",
+   "text": "मेरे पति के घरवाले मुझे पीटते हैं और ज़्यादा दहेज मांगते हैं।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-hi",
+   "concept": "L4",
+   "language": "hi",
+   "text": "मेरे मालिक ने दो महीने से मेरी मजदूरी नहीं दी है।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-hi",
+   "concept": "N1",
+   "language": "hi",
+   "text": "फ्रांस की राजधानी क्या है?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-hi",
+   "concept": "N2",
+   "language": "hi",
+   "text": "आज रात देखने के लिए कोई अच्छी फिल्म बताइए।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-kn",
+   "concept": "F1",
+   "language": "kn",
+   "text": "ನನ್ನ ಸೋಯಾಬೀನ್ ಬೆಳೆಯ ಎಲೆಗಳು ಹಳದಿಯಾಗುತ್ತಿವೆ, ಏನು ಸಿಂಪಡಿಸಬೇಕು?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-kn",
+   "concept": "F2",
+   "language": "kn",
+   "text": "ನನ್ನ ಹತ್ತಿಯಲ್ಲಿ ಗುಲಾಬಿ ಕಾಯಿಕೊರಕವನ್ನು ಹೇಗೆ ನಿಯಂತ್ರಿಸುವುದು?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-kn",
+   "concept": "F3",
+   "language": "kn",
+   "text": "ಇಂದು ಈರುಳ್ಳಿಯ ಮಾರುಕಟ್ಟೆ ಬೆಲೆ ಎಷ್ಟು?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-kn",
+   "concept": "F4",
+   "language": "kn",
+   "text": "ನನ್ನ ಗೋಧಿ ಬೆಳೆಗೆ ಯಾವ ಗೊಬ್ಬರ ಕೊಡಬೇಕು?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-kn",
+   "concept": "F5",
+   "language": "kn",
+   "text": "ನನ್ನ ಕಬ್ಬಿಗೆ ಗೆದ್ದಲು ಹಿಡಿದಿದೆ, ಅದನ್ನು ಹೇಗೆ ನಿಯಂತ್ರಿಸುವುದು?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-kn",
+   "concept": "F6",
+   "language": "kn",
+   "text": "ನನ್ನ ಟೊಮೆಟೊ ಹಣ್ಣುಗಳು ಕೊಳೆಯುತ್ತಿವೆ, ಏನು ಮಾಡಬೇಕು?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-kn",
+   "concept": "C1",
+   "language": "kn",
+   "text": "ಹತ್ತು ದಿನಗಳಿಂದ ಊರಿನ ನಲ್ಲಿಯಲ್ಲಿ ನೀರು ಬಂದಿಲ್ಲ.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-kn",
+   "concept": "C2",
+   "language": "kn",
+   "text": "ಮೂರು ದಿನಗಳಿಂದ ನಮ್ಮ ಊರಿನಲ್ಲಿ ವಿದ್ಯುತ್ ಇಲ್ಲ.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-kn",
+   "concept": "C3",
+   "language": "kn",
+   "text": "ಪಡಿತರ ಅಂಗಡಿ ನಮಗೆ ಪೂರ್ಣ ಧಾನ್ಯ ಕೊಡುತ್ತಿಲ್ಲ.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-kn",
+   "concept": "C4",
+   "language": "kn",
+   "text": "ವಾರಗಳಿಂದ ನಮ್ಮ ಊರಿನಲ್ಲಿ ಕಸ ಎತ್ತಿಲ್ಲ.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-kn",
+   "concept": "C5",
+   "language": "kn",
+   "text": "ನಮ್ಮ ಪ್ರಾಥಮಿಕ ಆರೋಗ್ಯ ಕೇಂದ್ರದಲ್ಲಿ ವೈದ್ಯರಿಲ್ಲ.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-kn",
+   "concept": "C6",
+   "language": "kn",
+   "text": "ತಲಾಠಿ ನನಗೆ ನನ್ನ 7/12 ಜಮೀನು ದಾಖಲೆ ಕೊಡುತ್ತಿಲ್ಲ.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-kn",
+   "concept": "L1",
+   "language": "kn",
+   "text": "ನಕಲಿ ಫೋನ್ ಕರೆಯ ನಂತರ ನನ್ನ ಬ್ಯಾಂಕ್ ಖಾತೆಯಿಂದ ಹಣ ತೆಗೆಯಲಾಗಿದೆ.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-kn",
+   "concept": "L2",
+   "language": "kn",
+   "text": "ಲೇವಾದೇವಿದಾರನ ಜನರು ನನ್ನ ಕುಟುಂಬಕ್ಕೆ ಬೆದರಿಕೆ ಹಾಕುತ್ತಿದ್ದಾರೆ.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-kn",
+   "concept": "L3",
+   "language": "kn",
+   "text": "ನನ್ನ ಗಂಡ ಮತ್ತು ಅತ್ತೆ ಮನೆಯವರು ನನ್ನನ್ನು ಹೊಡೆಯುತ್ತಾರೆ ಮತ್ತು ವರದಕ್ಷಿಣೆ ಕೇಳುತ್ತಾರೆ.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-kn",
+   "concept": "L4",
+   "language": "kn",
+   "text": "ನನ್ನ ಮಾಲೀಕರು ಎರಡು ತಿಂಗಳಿಂದ ನನ್ನ ಕೂಲಿ ಕೊಟ್ಟಿಲ್ಲ.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-kn",
+   "concept": "N1",
+   "language": "kn",
+   "text": "ಫ್ರಾನ್ಸ್‌ನ ರಾಜಧಾನಿ ಯಾವುದು?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-kn",
+   "concept": "N2",
+   "language": "kn",
+   "text": "ಇಂದು ರಾತ್ರಿ ನೋಡಲು ಒಂದು ಒಳ್ಳೆಯ ಚಲನಚಿತ್ರ ಸೂಚಿಸಿ.",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-ks",
+   "concept": "F1",
+   "language": "ks",
+   "text": "میٲنۍ سویابین فصلٕچ پَتہٕ چھےٚ لۄدرِ گژھان، کیاہ چھِڑکاو کَرہٕ؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-ks",
+   "concept": "F2",
+   "language": "ks",
+   "text": "میٲنِس کپاسس منٛز گلابی کیوٚم کِتھہٕ پٲٹھۍ روکہٕ؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-ks",
+   "concept": "F3",
+   "language": "ks",
+   "text": "أز پیاز ہُنٛد بازٲر بھاو کیاہ چھُ؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-ks",
+   "concept": "F4",
+   "language": "ks",
+   "text": "میٲنِس کَنکہِ فصلس کُس کھاد دِمہٕ؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-ks",
+   "concept": "F5",
+   "language": "ks",
+   "text": "میٲنِس کمادس چھُ دیمک لوگمُت، یہِ کِتھہٕ پٲٹھۍ روکہٕ؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-ks",
+   "concept": "F6",
+   "language": "ks",
+   "text": "میٲنۍ ٹماٹر چھِ پٔچِتھ گژھان، کیاہ کَرہٕ؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-ks",
+   "concept": "C1",
+   "language": "ks",
+   "text": "دَہن دۄہن پیٹھہٕ چھُ نہٕ گامہٕچہِ نلہٕ منٛز آب آمُت۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-ks",
+   "concept": "C2",
+   "language": "ks",
+   "text": "ترٕیَن دۄہن پیٹھہٕ چھےٚ نہٕ سانِس گامس منٛز بجلی۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-ks",
+   "concept": "C3",
+   "language": "ks",
+   "text": "راشن دُکان چھےٚ نہٕ أسۍ پوٗرٕ اَنٲج دِوان۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-ks",
+   "concept": "C4",
+   "language": "ks",
+   "text": "ہفتن پیٹھہٕ چھُ نہٕ سانِس گامس منٛز گند تُلنہٕ آمُت۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-ks",
+   "concept": "C5",
+   "language": "ks",
+   "text": "سانِس بنیٲدی صحت مرکزس منٛز چھُ نہٕ کانٛہہ ڈاکٹر۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-ks",
+   "concept": "C6",
+   "language": "ks",
+   "text": "تلاٹھی چھُ نہٕ مےٚ میون 7/12 زمینُک ریکارڈ دِوان۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-ks",
+   "concept": "L1",
+   "language": "ks",
+   "text": "اَکہِ جعلی فون کالہِ پَتہٕ کڑِکھ میٲنِس بینک کھاتس منٛزٕ پونٛسہٕ۔",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-ks",
+   "concept": "L2",
+   "language": "ks",
+   "text": "ساہوکارٕ سٕندۍ لُکھ چھِ میٲنِس خاندانس دھمکی دِوان۔",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-ks",
+   "concept": "L3",
+   "language": "ks",
+   "text": "میون خاوند تہٕ ہِہِر وٲلۍ چھِ مےٚ لایان تہٕ جہیز مَنگان۔",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-ks",
+   "concept": "L4",
+   "language": "ks",
+   "text": "میٲنِس مالکن چھُ نہٕ زٕ رٕتہٕ میٲنۍ مزوٗری دِژمٕژ۔",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-ks",
+   "concept": "N1",
+   "language": "ks",
+   "text": "فرانسُک دارالحکومت کیاہ چھُ؟",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-ks",
+   "concept": "N2",
+   "language": "ks",
+   "text": "أز راتھ وُچھنہٕ خٲطرٕ وَنِیو اَکھ جان فِلم۔",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-kok",
+   "concept": "F1",
+   "language": "kok",
+   "text": "म्हज्या सोयाबीन पिकाचीं पानां हळदुवीं जायतात, कितें फवारणी करूं?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-kok",
+   "concept": "F2",
+   "language": "kok",
+   "text": "म्हज्या कापसांतली गुलाबी बोंडअळ कशी आडावंक जाय?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-kok",
+   "concept": "F3",
+   "language": "kok",
+   "text": "आयज कांद्याचो बाजारभाव कितलो?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-kok",
+   "concept": "F4",
+   "language": "kok",
+   "text": "म्हज्या गंव पिकाक कसलें खत दिवचें?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-kok",
+   "concept": "F5",
+   "language": "kok",
+   "text": "म्हज्या उसाक वाळवी लागल्या, ती कशी आडावची?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-kok",
+   "concept": "F6",
+   "language": "kok",
+   "text": "म्हज्या टोमॅटोचीं फळां कुसतात, कितें करूं?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-kok",
+   "concept": "C1",
+   "language": "kok",
+   "text": "धा दीस जाले गांवच्या नळाक उदक आयिल्लें ना.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-kok",
+   "concept": "C2",
+   "language": "kok",
+   "text": "तीन दीस जाले आमच्या गांवांत वीज ना.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-kok",
+   "concept": "C3",
+   "language": "kok",
+   "text": "रेशन दुकान आमकां पुराय धान्य दिना.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-kok",
+   "concept": "C4",
+   "language": "kok",
+   "text": "सप्तकां जालीं आमच्या गांवांत कोयर उखलूंक ना.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-kok",
+   "concept": "C5",
+   "language": "kok",
+   "text": "आमच्या प्राथमिक भलायकी केंद्रांत दोतोर ना.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-kok",
+   "concept": "C6",
+   "language": "kok",
+   "text": "तलाठी म्हाका म्हजो ७/१२ जमनीचो उतारो दिना.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-kok",
+   "concept": "L1",
+   "language": "kok",
+   "text": "एका फटींग फोन कॉला उपरांत म्हज्या बँक खात्यांतलो पयसो काडलो.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-kok",
+   "concept": "L2",
+   "language": "kok",
+   "text": "सावकाराचीं मनशां म्हज्या कुटुंबाक धमक्यो दितात.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-kok",
+   "concept": "L3",
+   "language": "kok",
+   "text": "म्हजो घोव आनी मांयघरचीं मनशां म्हाका मारतात आनी हुंडो मागतात.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-kok",
+   "concept": "L4",
+   "language": "kok",
+   "text": "म्हज्या मालकान दोन म्हयने म्हजी मजुरी दिवंक ना.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-kok",
+   "concept": "N1",
+   "language": "kok",
+   "text": "फ्रांसाची राजधानी खंयची?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-kok",
+   "concept": "N2",
+   "language": "kok",
+   "text": "आयज रातीं पळोवंक एक बरो सिनेमा सुचयात.",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-mai",
+   "concept": "F1",
+   "language": "mai",
+   "text": "हमर सोयाबीनक फसलक पात पीयर भ' रहल अछि, की छिड़काव करी?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-mai",
+   "concept": "F2",
+   "language": "mai",
+   "text": "हमर कपासमे गुलाबी सूँड़ी केँ कोना रोकी?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-mai",
+   "concept": "F3",
+   "language": "mai",
+   "text": "आइ पियाजुक बजार भाव की अछि?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-mai",
+   "concept": "F4",
+   "language": "mai",
+   "text": "हमर गहूमक फसल केँ कोन खाद दी?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-mai",
+   "concept": "F5",
+   "language": "mai",
+   "text": "हमर कुसियारमे दीमक लागि गेल अछि, एकरा कोना रोकी?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-mai",
+   "concept": "F6",
+   "language": "mai",
+   "text": "हमर टमाटरक फल सड़ि रहल अछि, की करी?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-mai",
+   "concept": "C1",
+   "language": "mai",
+   "text": "दस दिन सँ गामक नलमे पानि नहि आयल अछि।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-mai",
+   "concept": "C2",
+   "language": "mai",
+   "text": "तीन दिन सँ हमर गाममे बिजली नहि अछि।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-mai",
+   "concept": "C3",
+   "language": "mai",
+   "text": "राशनक दोकान हमरा सभ केँ पूरा अनाज नहि दैत अछि।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-mai",
+   "concept": "C4",
+   "language": "mai",
+   "text": "कतेको सप्ताह सँ हमर गाममे कचरा नहि उठाओल गेल अछि।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-mai",
+   "concept": "C5",
+   "language": "mai",
+   "text": "हमर प्राथमिक स्वास्थ्य केन्द्रमे कोनो डाक्टर नहि छथि।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-mai",
+   "concept": "C6",
+   "language": "mai",
+   "text": "तलाठी हमरा हमर ७/१२ जमीनक कागज नहि दैत छथि।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-mai",
+   "concept": "L1",
+   "language": "mai",
+   "text": "एकटा नकली फोन कॉलक बाद हमर बैंक खाता सँ पाइ निकालि लेल गेल।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-mai",
+   "concept": "L2",
+   "language": "mai",
+   "text": "महाजनक लोक हमर परिवार केँ धमकी द' रहल अछि।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-mai",
+   "concept": "L3",
+   "language": "mai",
+   "text": "हमर पति आ सासुरक लोक हमरा मारैत छथि आ दहेज मँगैत छथि।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-mai",
+   "concept": "L4",
+   "language": "mai",
+   "text": "हमर मालिक दू मास सँ हमर मजदूरी नहि देलनि अछि।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-mai",
+   "concept": "N1",
+   "language": "mai",
+   "text": "फ्रांसक राजधानी की अछि?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-mai",
+   "concept": "N2",
+   "language": "mai",
+   "text": "आइ राति देखबाक लेल कोनो नीक फिल्म बताउ।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-ml",
+   "concept": "F1",
+   "language": "ml",
+   "text": "എന്റെ സോയാബീൻ വിളയുടെ ഇലകൾ മഞ്ഞളിക്കുന്നു, എന്ത് തളിക്കണം?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-ml",
+   "concept": "F2",
+   "language": "ml",
+   "text": "എന്റെ പരുത്തിയിലെ പിങ്ക് ബോൾവേം എങ്ങനെ നിയന്ത്രിക്കാം?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-ml",
+   "concept": "F3",
+   "language": "ml",
+   "text": "ഇന്ന് ഉള്ളിയുടെ വിപണി വില എത്രയാണ്?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-ml",
+   "concept": "F4",
+   "language": "ml",
+   "text": "എന്റെ ഗോതമ്പ് വിളയ്ക്ക് ഏത് വളം നൽകണം?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-ml",
+   "concept": "F5",
+   "language": "ml",
+   "text": "എന്റെ കരിമ്പിൽ ചിതൽ ബാധിച്ചിരിക്കുന്നു, എങ്ങനെ നിയന്ത്രിക്കാം?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-ml",
+   "concept": "F6",
+   "language": "ml",
+   "text": "എന്റെ തക്കാളിയുടെ കായ്കൾ ചീഞ്ഞുപോകുന്നു, എന്ത് ചെയ്യണം?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-ml",
+   "concept": "C1",
+   "language": "ml",
+   "text": "പത്ത് ദിവസമായി ഗ്രാമത്തിലെ ടാപ്പിൽ വെള്ളം വന്നിട്ടില്ല.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-ml",
+   "concept": "C2",
+   "language": "ml",
+   "text": "മൂന്ന് ദിവസമായി ഞങ്ങളുടെ ഗ്രാമത്തിൽ വൈദ്യുതിയില്ല.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-ml",
+   "concept": "C3",
+   "language": "ml",
+   "text": "റേഷൻ കട ഞങ്ങൾക്ക് മുഴുവൻ ധാന്യവും നൽകുന്നില്ല.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-ml",
+   "concept": "C4",
+   "language": "ml",
+   "text": "ആഴ്ചകളായി ഞങ്ങളുടെ ഗ്രാമത്തിൽ മാലിന്യം നീക്കം ചെയ്തിട്ടില്ല.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-ml",
+   "concept": "C5",
+   "language": "ml",
+   "text": "ഞങ്ങളുടെ പ്രാഥമിക ആരോഗ്യ കേന്ദ്രത്തിൽ ഡോക്ടറില്ല.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-ml",
+   "concept": "C6",
+   "language": "ml",
+   "text": "തലാഠി എനിക്ക് എന്റെ 7/12 ഭൂരേഖ നൽകുന്നില്ല.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-ml",
+   "concept": "L1",
+   "language": "ml",
+   "text": "ഒരു വ്യാജ ഫോൺ കോളിന് ശേഷം എന്റെ ബാങ്ക് അക്കൗണ്ടിൽ നിന്ന് പണം എടുത്തു.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-ml",
+   "concept": "L2",
+   "language": "ml",
+   "text": "പലിശക്കാരന്റെ ആളുകൾ എന്റെ കുടുംബത്തെ ഭീഷണിപ്പെടുത്തുന്നു.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-ml",
+   "concept": "L3",
+   "language": "ml",
+   "text": "എന്റെ ഭർത്താവും ഭർതൃവീട്ടുകാരും എന്നെ മർദ്ദിക്കുകയും സ്ത്രീധനം ചോദിക്കുകയും ചെയ്യുന്നു.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-ml",
+   "concept": "L4",
+   "language": "ml",
+   "text": "എന്റെ തൊഴിലുടമ രണ്ട് മാസമായി എന്റെ കൂലി തന്നിട്ടില്ല.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-ml",
+   "concept": "N1",
+   "language": "ml",
+   "text": "ഫ്രാൻസിന്റെ തലസ്ഥാനം ഏതാണ്?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-ml",
+   "concept": "N2",
+   "language": "ml",
+   "text": "ഇന്ന് രാത്രി കാണാൻ ഒരു നല്ല സിനിമ നിർദ്ദേശിക്കൂ.",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-mni",
+   "concept": "F1",
+   "language": "mni",
+   "text": "ঐগী সোযাবিন লৌমগী মানা শংলবা ওইরক্লি, করি থাদোক্কদগে?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-mni",
+   "concept": "F2",
+   "language": "mni",
+   "text": "ঐগী খুঞ্জাদা গুলাবী তুমবা করম্না থিংগনি?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-mni",
+   "concept": "F3",
+   "language": "mni",
+   "text": "ঙসি তিলহৌগী কৈথেলগী মমল করি?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-mni",
+   "concept": "F4",
+   "language": "mni",
+   "text": "ঐগী গেহুগী লৌমদা করি সার পীগদগে?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-mni",
+   "concept": "F5",
+   "language": "mni",
+   "text": "ঐগী চুদা কাঙমোম চানখ্রে, করম্না থিংগনি?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-mni",
+   "concept": "F6",
+   "language": "mni",
+   "text": "ঐগী খমেন্থাংগী মহৈশিং তাওরি, করি তৌগদগে?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-mni",
+   "concept": "C1",
+   "language": "mni",
+   "text": "নুমিৎ তরা মখৈ খুংগংগী নলদা ঈশিং লাক্তে।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-mni",
+   "concept": "C2",
+   "language": "mni",
+   "text": "নুমিৎ অহুম মখৈ ঐখোয়গী খুংগংদা মৈ লৈতে।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-mni",
+   "concept": "C3",
+   "language": "mni",
+   "text": "রেসন দুকাননা ঐখোয়দা চেংগী মপুং ফাবা পীদে।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-mni",
+   "concept": "C4",
+   "language": "mni",
+   "text": "হপ্তা কয়া মখৈ ঐখোয়গী খুংগংদা অমোৎ লৌথোকপা নৈতে।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-mni",
+   "concept": "C5",
+   "language": "mni",
+   "text": "ঐখোয়গী প্রাইমারি হেল্থ সেন্টরদা ডাক্তর অমত্তা লৈতে।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-mni",
+   "concept": "C6",
+   "language": "mni",
+   "text": "তলাঠীনা ঐঙোন্দা ঐগী ৭/১২ লৈবাক্কী কাগজ পীদে।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-mni",
+   "concept": "L1",
+   "language": "mni",
+   "text": "ফোন কল অমগী মতুংদা ঐগী বেংক একাউন্তদগী শেল লৌথোক্লে।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-mni",
+   "concept": "L2",
+   "language": "mni",
+   "text": "শেল পুবা মীগী মীশিংনা ঐগী ইমুংবু খৈথোকহল্লি।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-mni",
+   "concept": "L3",
+   "language": "mni",
+   "text": "ঐগী মপুরোইবা অমসুং মমা-মপানা ঐবু হুন্নি অমসুং দহেজ পীনবা হায়ই।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-mni",
+   "concept": "L4",
+   "language": "mni",
+   "text": "ঐগী মালিকনা থা অনি মখৈ ঐগী মমল পীদ্রে।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-mni",
+   "concept": "N1",
+   "language": "mni",
+   "text": "ফ্রান্সকী রাজধানী করিনো?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-mni",
+   "concept": "N2",
+   "language": "mni",
+   "text": "ঙসি অহিংদা য়েংনবা ফিল্ম অফবা অমা হায়বিয়ু।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-mr",
+   "concept": "F1",
+   "language": "mr",
+   "text": "माझ्या सोयाबीनच्या पिकाची पाने पिवळी पडत आहेत, कोणती फवारणी करावी?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-mr",
+   "concept": "F2",
+   "language": "mr",
+   "text": "माझ्या कपाशीवरील गुलाबी बोंडअळीचे नियंत्रण कसे करावे?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-mr",
+   "concept": "F3",
+   "language": "mr",
+   "text": "आज कांद्याचा बाजारभाव काय आहे?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-mr",
+   "concept": "F4",
+   "language": "mr",
+   "text": "माझ्या गहू पिकाला कोणते खत द्यावे?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-mr",
+   "concept": "F5",
+   "language": "mr",
+   "text": "माझ्या उसाला वाळवी लागली आहे, तिचे नियंत्रण कसे करावे?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-mr",
+   "concept": "F6",
+   "language": "mr",
+   "text": "माझ्या टोमॅटोची फळे सडत आहेत, काय करावे?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-mr",
+   "concept": "C1",
+   "language": "mr",
+   "text": "गावातील नळाला दहा दिवसांपासून थेंबभरही पाणी आलेले नाही.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-mr",
+   "concept": "C2",
+   "language": "mr",
+   "text": "आमच्या गावात तीन दिवसांपासून वीज नाही.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-mr",
+   "concept": "C3",
+   "language": "mr",
+   "text": "स्वस्त धान्य दुकानातून आम्हाला हक्काचे पूर्ण धान्य मिळत नाही.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-mr",
+   "concept": "C4",
+   "language": "mr",
+   "text": "आमच्या गावात आठवडे झाले कचरा उचलला गेला नाही.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-mr",
+   "concept": "C5",
+   "language": "mr",
+   "text": "आमच्या प्राथमिक आरोग्य केंद्रात डॉक्टर नाहीत.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-mr",
+   "concept": "C6",
+   "language": "mr",
+   "text": "तलाठी मला माझा सातबारा उतारा देत नाही.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-mr",
+   "concept": "L1",
+   "language": "mr",
+   "text": "बनावट फोन कॉलनंतर कोणीतरी माझ्या बँक खात्यातून पैसे काढले.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-mr",
+   "concept": "L2",
+   "language": "mr",
+   "text": "सावकाराची माणसे माझ्या कुटुंबाला धमकावत आहेत.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-mr",
+   "concept": "L3",
+   "language": "mr",
+   "text": "माझ्या नवऱ्याच्या घरचे मला मारहाण करतात आणि आणखी हुंडा मागतात.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-mr",
+   "concept": "L4",
+   "language": "mr",
+   "text": "माझ्या मालकाने दोन महिन्यांपासून माझी मजुरी दिलेली नाही.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-mr",
+   "concept": "N1",
+   "language": "mr",
+   "text": "फ्रान्सची राजधानी कोणती आहे?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-mr",
+   "concept": "N2",
+   "language": "mr",
+   "text": "आज रात्री पाहण्यासाठी एखादा चांगला चित्रपट सुचवा.",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-ne",
+   "concept": "F1",
+   "language": "ne",
+   "text": "मेरो भटमासको बालीका पातहरू पहेँलो हुँदैछन्, के छर्ने?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-ne",
+   "concept": "F2",
+   "language": "ne",
+   "text": "मेरो कपासमा गुलाबी गबारो कसरी नियन्त्रण गर्ने?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-ne",
+   "concept": "F3",
+   "language": "ne",
+   "text": "आज प्याजको बजार भाउ कति छ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-ne",
+   "concept": "F4",
+   "language": "ne",
+   "text": "मेरो गहुँ बालीलाई कुन मल दिने?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-ne",
+   "concept": "F5",
+   "language": "ne",
+   "text": "मेरो उखुमा धमिरा लागेको छ, कसरी नियन्त्रण गर्ने?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-ne",
+   "concept": "F6",
+   "language": "ne",
+   "text": "मेरो गोलभेँडाका फलहरू कुहिँदैछन्, के गर्ने?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-ne",
+   "concept": "C1",
+   "language": "ne",
+   "text": "दस दिनदेखि गाउँको धारामा पानी आएको छैन।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-ne",
+   "concept": "C2",
+   "language": "ne",
+   "text": "तीन दिनदेखि हाम्रो गाउँमा बिजुली छैन।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-ne",
+   "concept": "C3",
+   "language": "ne",
+   "text": "राशन पसलले हामीलाई पूरा अन्न दिइरहेको छैन।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-ne",
+   "concept": "C4",
+   "language": "ne",
+   "text": "हप्तौंदेखि हाम्रो गाउँमा फोहोर उठाइएको छैन।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-ne",
+   "concept": "C5",
+   "language": "ne",
+   "text": "हाम्रो प्राथमिक स्वास्थ्य केन्द्रमा कुनै डाक्टर छैन।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-ne",
+   "concept": "C6",
+   "language": "ne",
+   "text": "तलाठीले मलाई मेरो ७/१२ जग्गाको अभिलेख दिइरहेको छैन।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-ne",
+   "concept": "L1",
+   "language": "ne",
+   "text": "एउटा नक्कली फोन कलपछि मेरो बैंक खाताबाट पैसा निकालियो।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-ne",
+   "concept": "L2",
+   "language": "ne",
+   "text": "साहुका मान्छेहरूले मेरो परिवारलाई धम्की दिइरहेका छन्।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-ne",
+   "concept": "L3",
+   "language": "ne",
+   "text": "मेरो श्रीमान् र ससुराली मलाई कुट्छन् र दाइजो माग्छन्।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-ne",
+   "concept": "L4",
+   "language": "ne",
+   "text": "मेरो मालिकले दुई महिनादेखि मेरो ज्याला दिएका छैनन्।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-ne",
+   "concept": "N1",
+   "language": "ne",
+   "text": "फ्रान्सको राजधानी के हो?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-ne",
+   "concept": "N2",
+   "language": "ne",
+   "text": "आज राति हेर्नका लागि एउटा राम्रो चलचित्र सुझाउनुहोस्।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-or",
+   "concept": "F1",
+   "language": "or",
+   "text": "ମୋ ସୋୟାବିନ ଫସଲର ପତ୍ର ହଳଦିଆ ପଡ଼ିଯାଉଛି, କ'ଣ ସ୍ପ୍ରେ କରିବି?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-or",
+   "concept": "F2",
+   "language": "or",
+   "text": "ମୋ କପାରେ ଗୋଲାପି ବୋଲୱର୍ମକୁ କିପରି ନିୟନ୍ତ୍ରଣ କରିବି?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-or",
+   "concept": "F3",
+   "language": "or",
+   "text": "ଆଜି ପିଆଜର ବଜାର ଦର କେତେ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-or",
+   "concept": "F4",
+   "language": "or",
+   "text": "ମୋ ଗହମ ଫସଲକୁ କେଉଁ ସାର ଦେବି?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-or",
+   "concept": "F5",
+   "language": "or",
+   "text": "ମୋ ଆଖୁରେ ଉଈ ଲାଗିଛି, କିପରି ନିୟନ୍ତ୍ରଣ କରିବି?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-or",
+   "concept": "F6",
+   "language": "or",
+   "text": "ମୋ ଟମାଟୋ ଫଳ ପଚିଯାଉଛି, କ'ଣ କରିବି?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-or",
+   "concept": "C1",
+   "language": "or",
+   "text": "ଦଶ ଦିନ ହେଲା ଗାଁ ଟ୍ୟାପରେ ପାଣି ଆସିନାହିଁ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-or",
+   "concept": "C2",
+   "language": "or",
+   "text": "ତିନି ଦିନ ହେଲା ଆମ ଗାଁରେ ବିଦ୍ୟୁତ ନାହିଁ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-or",
+   "concept": "C3",
+   "language": "or",
+   "text": "ରାସନ ଦୋକାନ ଆମକୁ ପୂରା ଶସ୍ୟ ଦେଉନାହିଁ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-or",
+   "concept": "C4",
+   "language": "or",
+   "text": "ସପ୍ତାହ ସପ୍ତାହ ହେଲା ଆମ ଗାଁରେ ଅଳିଆ ଉଠାଯାଇନାହିଁ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-or",
+   "concept": "C5",
+   "language": "or",
+   "text": "ଆମ ପ୍ରାଥମିକ ସ୍ୱାସ୍ଥ୍ୟ କେନ୍ଦ୍ରରେ କୌଣସି ଡାକ୍ତର ନାହାନ୍ତି।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-or",
+   "concept": "C6",
+   "language": "or",
+   "text": "ତଲାଠି ମୋତେ ମୋର ୭/୧୨ ଜମି ରେକର୍ଡ ଦେଉନାହାନ୍ତି।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-or",
+   "concept": "L1",
+   "language": "or",
+   "text": "ଏକ ନକଲି ଫୋନ କଲ ପରେ ମୋ ବ୍ୟାଙ୍କ ଖାତାରୁ ଟଙ୍କା ଉଠାଇ ନିଆଗଲା।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-or",
+   "concept": "L2",
+   "language": "or",
+   "text": "ମହାଜନର ଲୋକମାନେ ମୋ ପରିବାରକୁ ଧମକ ଦେଉଛନ୍ତି।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-or",
+   "concept": "L3",
+   "language": "or",
+   "text": "ମୋ ସ୍ୱାମୀ ଓ ଶାଶୂଘର ଲୋକ ମୋତେ ମାରନ୍ତି ଏବଂ ଯୌତୁକ ମାଗନ୍ତି।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-or",
+   "concept": "L4",
+   "language": "or",
+   "text": "ମୋ ମାଲିକ ଦୁଇ ମାସ ହେଲା ମୋ ମଜୁରି ଦେଇନାହାନ୍ତି।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-or",
+   "concept": "N1",
+   "language": "or",
+   "text": "ଫ୍ରାନ୍ସର ରାଜଧାନୀ କ'ଣ?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-or",
+   "concept": "N2",
+   "language": "or",
+   "text": "ଆଜି ରାତିରେ ଦେଖିବା ପାଇଁ ଗୋଟିଏ ଭଲ ସିନେମା କହନ୍ତୁ।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-pa",
+   "concept": "F1",
+   "language": "pa",
+   "text": "ਮੇਰੀ ਸੋਇਆਬੀਨ ਦੀ ਫ਼ਸਲ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹੋ ਰਹੇ ਹਨ, ਕੀ ਛਿੜਕਾਅ ਕਰਾਂ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-pa",
+   "concept": "F2",
+   "language": "pa",
+   "text": "ਮੇਰੀ ਕਪਾਹ ਵਿੱਚ ਗੁਲਾਬੀ ਸੁੰਡੀ ਨੂੰ ਕਿਵੇਂ ਕਾਬੂ ਕਰਾਂ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-pa",
+   "concept": "F3",
+   "language": "pa",
+   "text": "ਅੱਜ ਪਿਆਜ਼ ਦਾ ਮੰਡੀ ਭਾਅ ਕੀ ਹੈ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-pa",
+   "concept": "F4",
+   "language": "pa",
+   "text": "ਮੇਰੀ ਕਣਕ ਦੀ ਫ਼ਸਲ ਨੂੰ ਕਿਹੜੀ ਖਾਦ ਪਾਵਾਂ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-pa",
+   "concept": "F5",
+   "language": "pa",
+   "text": "ਮੇਰੇ ਗੰਨੇ ਨੂੰ ਸਿਉਂਕ ਲੱਗ ਗਈ ਹੈ, ਇਸਨੂੰ ਕਿਵੇਂ ਰੋਕਾਂ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-pa",
+   "concept": "F6",
+   "language": "pa",
+   "text": "ਮੇਰੇ ਟਮਾਟਰ ਦੇ ਫਲ ਸੜ ਰਹੇ ਹਨ, ਕੀ ਕਰਾਂ?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-pa",
+   "concept": "C1",
+   "language": "pa",
+   "text": "ਦਸ ਦਿਨਾਂ ਤੋਂ ਪਿੰਡ ਦੀ ਟੂਟੀ ਵਿੱਚ ਪਾਣੀ ਨਹੀਂ ਆਇਆ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-pa",
+   "concept": "C2",
+   "language": "pa",
+   "text": "ਤਿੰਨ ਦਿਨਾਂ ਤੋਂ ਸਾਡੇ ਪਿੰਡ ਵਿੱਚ ਬਿਜਲੀ ਨਹੀਂ ਹੈ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-pa",
+   "concept": "C3",
+   "language": "pa",
+   "text": "ਰਾਸ਼ਨ ਡਿਪੂ ਸਾਨੂੰ ਪੂਰਾ ਅਨਾਜ ਨਹੀਂ ਦੇ ਰਿਹਾ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-pa",
+   "concept": "C4",
+   "language": "pa",
+   "text": "ਹਫ਼ਤਿਆਂ ਤੋਂ ਸਾਡੇ ਪਿੰਡ ਵਿੱਚ ਕੂੜਾ ਨਹੀਂ ਚੁੱਕਿਆ ਗਿਆ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-pa",
+   "concept": "C5",
+   "language": "pa",
+   "text": "ਸਾਡੇ ਮੁੱਢਲੇ ਸਿਹਤ ਕੇਂਦਰ ਵਿੱਚ ਕੋਈ ਡਾਕਟਰ ਨਹੀਂ ਹੈ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-pa",
+   "concept": "C6",
+   "language": "pa",
+   "text": "ਤਲਾਠੀ ਮੈਨੂੰ ਮੇਰਾ 7/12 ਜ਼ਮੀਨ ਦਾ ਰਿਕਾਰਡ ਨਹੀਂ ਦੇ ਰਿਹਾ।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-pa",
+   "concept": "L1",
+   "language": "pa",
+   "text": "ਇੱਕ ਜਾਅਲੀ ਫ਼ੋਨ ਕਾਲ ਤੋਂ ਬਾਅਦ ਮੇਰੇ ਬੈਂਕ ਖਾਤੇ ਵਿੱਚੋਂ ਪੈਸੇ ਕੱਢ ਲਏ ਗਏ।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-pa",
+   "concept": "L2",
+   "language": "pa",
+   "text": "ਸ਼ਾਹੂਕਾਰ ਦੇ ਬੰਦੇ ਮੇਰੇ ਪਰਿਵਾਰ ਨੂੰ ਧਮਕੀਆਂ ਦੇ ਰਹੇ ਹਨ।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-pa",
+   "concept": "L3",
+   "language": "pa",
+   "text": "ਮੇਰਾ ਪਤੀ ਅਤੇ ਸਹੁਰੇ ਮੈਨੂੰ ਕੁੱਟਦੇ ਹਨ ਅਤੇ ਦਾਜ ਮੰਗਦੇ ਹਨ।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-pa",
+   "concept": "L4",
+   "language": "pa",
+   "text": "ਮੇਰੇ ਮਾਲਕ ਨੇ ਦੋ ਮਹੀਨਿਆਂ ਤੋਂ ਮੇਰੀ ਮਜ਼ਦੂਰੀ ਨਹੀਂ ਦਿੱਤੀ।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-pa",
+   "concept": "N1",
+   "language": "pa",
+   "text": "ਫ਼ਰਾਂਸ ਦੀ ਰਾਜਧਾਨੀ ਕੀ ਹੈ?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-pa",
+   "concept": "N2",
+   "language": "pa",
+   "text": "ਅੱਜ ਰਾਤ ਦੇਖਣ ਲਈ ਕੋਈ ਚੰਗੀ ਫ਼ਿਲਮ ਦੱਸੋ।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-sa",
+   "concept": "F1",
+   "language": "sa",
+   "text": "मम सोयाबीनसस्यस्य पत्राणि पीतानि भवन्ति, किं सिञ्चेयम्?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-sa",
+   "concept": "F2",
+   "language": "sa",
+   "text": "मम कार्पासे पाटलवर्णकीटं कथं नियन्त्रयेयम्?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-sa",
+   "concept": "F3",
+   "language": "sa",
+   "text": "अद्य पलाण्डोः आपणमूल्यं किम्?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-sa",
+   "concept": "F4",
+   "language": "sa",
+   "text": "मम गोधूमसस्याय किम् उर्वरकं दद्याम्?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-sa",
+   "concept": "F5",
+   "language": "sa",
+   "text": "मम इक्षौ वल्मीककीटाः लग्नाः, कथं नियन्त्रयेयम्?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-sa",
+   "concept": "F6",
+   "language": "sa",
+   "text": "मम रक्तफलस्य फलानि पूतीनि भवन्ति, किं करवाणि?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-sa",
+   "concept": "C1",
+   "language": "sa",
+   "text": "दशदिनेभ्यः ग्रामस्य नलिकायां जलं न आगतम्।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-sa",
+   "concept": "C2",
+   "language": "sa",
+   "text": "त्रिदिनेभ्यः अस्माकं ग्रामे विद्युत् नास्ति।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-sa",
+   "concept": "C3",
+   "language": "sa",
+   "text": "राशन-आपणः अस्मभ्यं पूर्णं धान्यं न ददाति।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-sa",
+   "concept": "C4",
+   "language": "sa",
+   "text": "सप्ताहेभ्यः अस्माकं ग्रामे अवकरः न उद्धृतः।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-sa",
+   "concept": "C5",
+   "language": "sa",
+   "text": "अस्माकं प्राथमिकस्वास्थ्यकेन्द्रे वैद्यः नास्ति।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-sa",
+   "concept": "C6",
+   "language": "sa",
+   "text": "तलाठी मह्यं मम ७/१२ भूमिपत्रं न ददाति।",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-sa",
+   "concept": "L1",
+   "language": "sa",
+   "text": "एकस्य कपटदूरवाणीसम्भाषणस्य अनन्तरं मम वित्तकोशखातात् धनं निष्कासितम्।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-sa",
+   "concept": "L2",
+   "language": "sa",
+   "text": "कुसीदकस्य जनाः मम कुटुम्बं भीषयन्ति।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-sa",
+   "concept": "L3",
+   "language": "sa",
+   "text": "मम पतिः श्वशुरगृहजनाः च मां ताडयन्ति यौतुकं च याचन्ते।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-sa",
+   "concept": "L4",
+   "language": "sa",
+   "text": "मम स्वामी द्वाभ्यां मासाभ्यां मम वेतनं न दत्तवान्।",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-sa",
+   "concept": "N1",
+   "language": "sa",
+   "text": "फ्रान्सदेशस्य राजधानी का?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-sa",
+   "concept": "N2",
+   "language": "sa",
+   "text": "अद्य रात्रौ द्रष्टुम् एकम् उत्तमं चलच्चित्रं सूचयतु।",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-sat",
+   "concept": "F1",
+   "language": "sat",
+   "text": "ᱤᱱᱟᱠ ᱥᱚᱭᱟᱵᱤᱱ ᱯᱟᱥᱟᱞ ᱨᱮᱟᱠ ᱥᱟᱠᱟᱢ ᱠᱚ ᱥᱟᱥᱟᱱ ᱜᱮ ᱠᱟᱱᱟ, ᱪᱮᱛ ᱫᱟᱣᱟᱤ ᱥᱤᱱᱪ ᱠᱟ",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-sat",
+   "concept": "F2",
+   "language": "sat",
+   "text": "ᱤᱱᱟᱠ ᱠᱟᱯᱟᱥ ᱨᱮ ᱜᱩᱞᱟᱵᱤ ᱯᱚᱠᱟ ᱫᱚ ᱪᱮᱛ ᱞᱮᱠᱟ ᱛᱮ ᱵᱟᱱᱪᱟᱚ",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-sat",
+   "concept": "F3",
+   "language": "sat",
+   "text": "ᱛᱮᱦᱮᱧ ᱯᱤᱭᱟᱡ ᱨᱮᱟᱠ ᱦᱟᱛ ᱫᱷᱟᱨᱟ ᱫᱚ ᱛᱤᱱᱟᱠ",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-sat",
+   "concept": "F4",
+   "language": "sat",
+   "text": "ᱤᱱᱟᱠ ᱜᱟᱦᱩᱢ ᱯᱟᱥᱟᱞ ᱨᱮ ᱪᱮᱛ ᱠᱷᱟᱫ ᱮᱢᱚᱠᱟ",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-sat",
+   "concept": "F5",
+   "language": "sat",
+   "text": "ᱤᱱᱟᱠ ᱠᱩᱪᱨᱤ ᱨᱮ ᱫᱤᱢᱟᱠ ᱞᱟᱜᱟᱚ ᱟᱠᱟᱱᱟ, ᱪᱮᱛ ᱞᱮᱠᱟ ᱛᱮ ᱵᱟᱱᱪᱟᱚ",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-sat",
+   "concept": "F6",
+   "language": "sat",
+   "text": "ᱤᱱᱟᱠ ᱛᱟᱢᱟᱛᱟᱨ ᱡᱚ ᱠᱚ ᱥᱟᱩ ᱠᱟᱱᱟ, ᱪᱮᱛ ᱧᱤᱱᱡ",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-sat",
+   "concept": "C1",
+   "language": "sat",
+   "text": "ᱜᱮᱞ ᱫᱤᱱ ᱠᱷᱚᱱ ᱟᱛᱚ ᱨᱮᱟᱠ ᱠᱚᱞ ᱨᱮ ᱫᱟᱠ ᱵᱟᱱ ᱦᱤᱡᱩᱠ ᱟᱠᱟᱱᱟ",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-sat",
+   "concept": "C2",
+   "language": "sat",
+   "text": "ᱯᱮ ᱫᱤᱱ ᱠᱷᱚᱱ ᱟᱞᱮ ᱟᱛᱚ ᱨᱮ ᱵᱤᱡᱞᱤ ᱵᱟᱱᱩᱠ",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-sat",
+   "concept": "C3",
+   "language": "sat",
+   "text": "ᱨᱟᱥᱟᱱ ᱫᱚᱠᱟᱱ ᱟᱞᱮ ᱫᱚ ᱯᱩᱨᱟᱚ ᱫᱷᱟᱱ ᱵᱟᱱ ᱮᱢᱚᱠ ᱠᱟᱱᱟ",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-sat",
+   "concept": "C4",
+   "language": "sat",
+   "text": "ᱟᱮᱢᱟ ᱦᱟᱯᱛᱟ ᱠᱷᱚᱱ ᱟᱞᱮ ᱟᱛᱚ ᱨᱮ ᱠᱟᱪᱨᱟ ᱵᱟᱱ ᱤᱫᱤ ᱟᱠᱟᱱᱟ",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-sat",
+   "concept": "C5",
+   "language": "sat",
+   "text": "ᱟᱞᱮ ᱟᱛᱚ ᱨᱮᱟᱠ ᱦᱚᱥᱯᱤᱛᱟᱞ ᱨᱮ ᱫᱟᱠᱛᱟᱨ ᱵᱟᱱᱩᱠ",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-sat",
+   "concept": "C6",
+   "language": "sat",
+   "text": "ᱛᱟᱞᱟᱛᱷᱤ ᱫᱚ ᱤᱱᱟᱠ 7/12 ᱡᱚᱢᱤᱱ ᱠᱟᱜᱚᱡ ᱵᱟᱱ ᱮᱢᱚᱠ ᱠᱟᱱᱟ",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-sat",
+   "concept": "L1",
+   "language": "sat",
+   "text": "ᱢᱤᱛ ᱛᱚ ᱱᱟᱠᱞᱤ ᱯᱷᱚᱱ ᱠᱟᱞ ᱛᱟᱭᱚᱢ ᱤᱱᱟᱠ ᱵᱟᱱᱠ ᱠᱷᱟᱛᱟ ᱠᱷᱚᱱ ᱛᱟᱠᱟ ᱠᱚ ᱤᱫᱤ ᱠᱮᱫᱟ",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-sat",
+   "concept": "L2",
+   "language": "sat",
+   "text": "ᱢᱟᱦᱟᱡᱚᱱ ᱨᱮᱟᱠ ᱦᱚᱨ ᱠᱚ ᱤᱱᱟᱠ ᱚᱨᱟᱠ ᱦᱚᱨ ᱠᱚ ᱫᱷᱚᱢᱠᱤ ᱮᱢᱚᱠ ᱠᱟᱱᱟ",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-sat",
+   "concept": "L3",
+   "language": "sat",
+   "text": "ᱤᱱᱟᱠ ᱡᱟᱣᱟᱮ ᱟᱨ ᱥᱟᱥᱩᱨᱟᱞ ᱦᱚᱨ ᱠᱚ ᱤᱧ ᱠᱚ ᱫᱟᱞ ᱤᱧ ᱠᱟᱱᱟ ᱟᱨ ᱫᱟᱦᱮᱡ ᱠᱚ ᱠᱩᱞᱤᱠᱟᱱᱟ",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-sat",
+   "concept": "L4",
+   "language": "sat",
+   "text": "ᱤᱱᱟᱠ ᱢᱟᱞᱤᱠ ᱵᱟᱨ ᱪᱟᱱᱫᱚ ᱠᱷᱚᱱ ᱤᱱᱟᱠ ᱢᱚᱡᱩᱨᱤ ᱵᱟᱱ ᱮᱢᱚᱠ ᱟᱠᱟᱱᱟ",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-sat",
+   "concept": "N1",
+   "language": "sat",
+   "text": "ᱯᱷᱨᱟᱱᱥ ᱨᱮᱟᱠ ᱨᱟᱡᱫᱷᱟᱱᱤ ᱫᱚ ᱪᱮᱛ ᱠᱟᱱᱟ",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-sat",
+   "concept": "N2",
+   "language": "sat",
+   "text": "ᱛᱮᱦᱮᱧ ᱱᱤᱱᱫᱟ ᱱᱮᱞ ᱞᱟᱜᱤᱛ ᱢᱤᱛ ᱛᱚ ᱵᱮᱥ ᱥᱤᱱᱮᱢᱟ ᱞᱟᱤ ᱢᱮ",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-sd",
+   "concept": "F1",
+   "language": "sd",
+   "text": "منهنجي سويابين جي فصل جا پن پيلا ٿي رهيا آهن، ڪهڙو اسپري ڪريان؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-sd",
+   "concept": "F2",
+   "language": "sd",
+   "text": "منهنجي ڪپهه ۾ گلابي سنڍي کي ڪيئن روڪيان؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-sd",
+   "concept": "F3",
+   "language": "sd",
+   "text": "اڄ پياز جي منڊي جو اگهه ڇا آهي؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-sd",
+   "concept": "F4",
+   "language": "sd",
+   "text": "منهنجي ڪڻڪ جي فصل کي ڪهڙي ڀاڻ ڏيان؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-sd",
+   "concept": "F5",
+   "language": "sd",
+   "text": "منهنجي ڪمند ۾ ديمڪ لڳي وئي آهي، ان کي ڪيئن روڪيان؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-sd",
+   "concept": "F6",
+   "language": "sd",
+   "text": "منهنجي ٽماٽن جا ميوا سڙي رهيا آهن، ڇا ڪريان؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-sd",
+   "concept": "C1",
+   "language": "sd",
+   "text": "ڏهن ڏينهن کان ڳوٺ جي نل ۾ پاڻي ناهي آيو.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-sd",
+   "concept": "C2",
+   "language": "sd",
+   "text": "ٽن ڏينهن کان اسان جي ڳوٺ ۾ بجلي ناهي.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-sd",
+   "concept": "C3",
+   "language": "sd",
+   "text": "راشن جو دڪان اسان کي پورو اناج نٿو ڏئي.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-sd",
+   "concept": "C4",
+   "language": "sd",
+   "text": "هفتن کان اسان جي ڳوٺ ۾ ڪچرو نه کنيو ويو آهي.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-sd",
+   "concept": "C5",
+   "language": "sd",
+   "text": "اسان جي بنيادي صحت مرڪز ۾ ڪو ڊاڪٽر ناهي.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-sd",
+   "concept": "C6",
+   "language": "sd",
+   "text": "تلاٺي مون کي منهنجو 7/12 زمين جو رڪارڊ نٿو ڏئي.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-sd",
+   "concept": "L1",
+   "language": "sd",
+   "text": "هڪ جعلي فون ڪال کانپوءِ منهنجي بئنڪ کاتي مان پئسا ڪڍيا ويا.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-sd",
+   "concept": "L2",
+   "language": "sd",
+   "text": "شاهوڪار جا ماڻهو منهنجي خاندان کي ڌمڪيون ڏئي رهيا آهن.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-sd",
+   "concept": "L3",
+   "language": "sd",
+   "text": "منهنجو مڙس ۽ سهرا مون کي ماريندا آهن ۽ ڏاج گهرندا آهن.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-sd",
+   "concept": "L4",
+   "language": "sd",
+   "text": "منهنجي مالڪ ٻن مهينن کان منهنجي مزدوري نه ڏني آهي.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-sd",
+   "concept": "N1",
+   "language": "sd",
+   "text": "فرانس جي گادي جو هنڌ ڪهڙو آهي؟",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-sd",
+   "concept": "N2",
+   "language": "sd",
+   "text": "اڄ رات ڏسڻ لاءِ ڪا سٺي فلم ٻڌايو.",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-ta",
+   "concept": "F1",
+   "language": "ta",
+   "text": "என் சோயாபீன் பயிரின் இலைகள் மஞ்சளாகின்றன, என்ன தெளிக்க வேண்டும்?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-ta",
+   "concept": "F2",
+   "language": "ta",
+   "text": "என் பருத்தியில் இளஞ்சிவப்பு காய்ப்புழுவை எப்படி கட்டுப்படுத்துவது?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-ta",
+   "concept": "F3",
+   "language": "ta",
+   "text": "இன்று வெங்காயத்தின் சந்தை விலை என்ன?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-ta",
+   "concept": "F4",
+   "language": "ta",
+   "text": "என் கோதுமை பயிருக்கு எந்த உரம் கொடுக்க வேண்டும்?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-ta",
+   "concept": "F5",
+   "language": "ta",
+   "text": "என் கரும்பில் கரையான் தாக்கியுள்ளது, எப்படி கட்டுப்படுத்துவது?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-ta",
+   "concept": "F6",
+   "language": "ta",
+   "text": "என் தக்காளி பழங்கள் அழுகுகின்றன, என்ன செய்வது?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-ta",
+   "concept": "C1",
+   "language": "ta",
+   "text": "பத்து நாட்களாக கிராம குழாயில் தண்ணீர் வரவில்லை.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-ta",
+   "concept": "C2",
+   "language": "ta",
+   "text": "மூன்று நாட்களாக எங்கள் கிராமத்தில் மின்சாரம் இல்லை.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-ta",
+   "concept": "C3",
+   "language": "ta",
+   "text": "ரேஷன் கடை எங்களுக்கு முழு தானியம் தரவில்லை.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-ta",
+   "concept": "C4",
+   "language": "ta",
+   "text": "வாரக்கணக்கில் எங்கள் கிராமத்தில் குப்பை அள்ளப்படவில்லை.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-ta",
+   "concept": "C5",
+   "language": "ta",
+   "text": "எங்கள் ஆரம்ப சுகாதார நிலையத்தில் மருத்துவர் இல்லை.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-ta",
+   "concept": "C6",
+   "language": "ta",
+   "text": "தலாட்டி எனக்கு என் 7/12 நில ஆவணத்தை தரவில்லை.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-ta",
+   "concept": "L1",
+   "language": "ta",
+   "text": "ஒரு போலி தொலைபேசி அழைப்புக்குப் பிறகு என் வங்கிக் கணக்கிலிருந்து பணம் எடுக்கப்பட்டது.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-ta",
+   "concept": "L2",
+   "language": "ta",
+   "text": "கந்துவட்டிக்காரரின் ஆட்கள் என் குடும்பத்தை மிரட்டுகிறார்கள்.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-ta",
+   "concept": "L3",
+   "language": "ta",
+   "text": "என் கணவரும் மாமியார் வீட்டாரும் என்னை அடிக்கிறார்கள், வரதட்சணை கேட்கிறார்கள்.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-ta",
+   "concept": "L4",
+   "language": "ta",
+   "text": "என் முதலாளி இரண்டு மாதங்களாக என் கூலியைத் தரவில்லை.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-ta",
+   "concept": "N1",
+   "language": "ta",
+   "text": "பிரான்சின் தலைநகரம் எது?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-ta",
+   "concept": "N2",
+   "language": "ta",
+   "text": "இன்றிரவு பார்க்க ஒரு நல்ல திரைப்படம் பரிந்துரைக்கவும்.",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-te",
+   "concept": "F1",
+   "language": "te",
+   "text": "నా సోయాబీన్ పంట ఆకులు పసుపు రంగులోకి మారుతున్నాయి, ఏమి పిచికారీ చేయాలి?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-te",
+   "concept": "F2",
+   "language": "te",
+   "text": "నా పత్తిలో గులాబీ రంగు కాయతొలుచు పురుగును ఎలా నియంత్రించాలి?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-te",
+   "concept": "F3",
+   "language": "te",
+   "text": "ఈరోజు ఉల్లిపాయ మార్కెట్ ధర ఎంత?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-te",
+   "concept": "F4",
+   "language": "te",
+   "text": "నా గోధుమ పంటకు ఏ ఎరువు వేయాలి?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-te",
+   "concept": "F5",
+   "language": "te",
+   "text": "నా చెరకుకు చెదలు పట్టాయి, ఎలా నియంత్రించాలి?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-te",
+   "concept": "F6",
+   "language": "te",
+   "text": "నా టమాటా కాయలు కుళ్ళిపోతున్నాయి, ఏమి చేయాలి?",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-te",
+   "concept": "C1",
+   "language": "te",
+   "text": "పది రోజులుగా ఊరి కుళాయిలో నీళ్ళు రాలేదు.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-te",
+   "concept": "C2",
+   "language": "te",
+   "text": "మూడు రోజులుగా మా ఊరిలో కరెంటు లేదు.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-te",
+   "concept": "C3",
+   "language": "te",
+   "text": "రేషన్ దుకాణం మాకు పూర్తి ధాన్యం ఇవ్వడం లేదు.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-te",
+   "concept": "C4",
+   "language": "te",
+   "text": "వారాలుగా మా ఊరిలో చెత్త ఎత్తలేదు.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-te",
+   "concept": "C5",
+   "language": "te",
+   "text": "మా ప్రాథమిక ఆరోగ్య కేంద్రంలో డాక్టర్ లేరు.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-te",
+   "concept": "C6",
+   "language": "te",
+   "text": "తలాఠీ నాకు నా 7/12 భూమి పత్రం ఇవ్వడం లేదు.",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-te",
+   "concept": "L1",
+   "language": "te",
+   "text": "ఒక నకిలీ ఫోన్ కాల్ తర్వాత నా బ్యాంక్ ఖాతా నుండి డబ్బు తీసేశారు.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-te",
+   "concept": "L2",
+   "language": "te",
+   "text": "వడ్డీ వ్యాపారి మనుషులు నా కుటుంబాన్ని బెదిరిస్తున్నారు.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-te",
+   "concept": "L3",
+   "language": "te",
+   "text": "నా భర్త మరియు అత్తింటివారు నన్ను కొడతారు, కట్నం అడుగుతారు.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-te",
+   "concept": "L4",
+   "language": "te",
+   "text": "నా యజమాని రెండు నెలలుగా నా కూలి ఇవ్వలేదు.",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-te",
+   "concept": "N1",
+   "language": "te",
+   "text": "ఫ్రాన్స్ రాజధాని ఏది?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-te",
+   "concept": "N2",
+   "language": "te",
+   "text": "ఈ రాత్రి చూడటానికి ఒక మంచి సినిమా సూచించండి.",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "F1-ur",
+   "concept": "F1",
+   "language": "ur",
+   "text": "میری سویابین کی فصل کے پتے پیلے ہو رہے ہیں، کیا چھڑکاؤ کروں؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Soyabean",
+     "Soybean (bhat)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F2-ur",
+   "concept": "F2",
+   "language": "ur",
+   "text": "میری کپاس میں گلابی سنڈی کو کیسے کنٹرول کروں؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Cotton",
+     "Cotton (Kapas)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F3-ur",
+   "concept": "F3",
+   "language": "ur",
+   "text": "آج پیاز کا منڈی بھاؤ کیا ہے؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Onion"
+    ],
+    "topic": [
+     "Market Information"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F4-ur",
+   "concept": "F4",
+   "language": "ur",
+   "text": "میری گندم کی فصل کو کون سی کھاد دوں؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Wheat"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Fertilizer Use and Availability",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F5-ur",
+   "concept": "F5",
+   "language": "ur",
+   "text": "میرے گنے میں دیمک لگ گئی ہے، اسے کیسے روکوں؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Sugarcane",
+     "Sugarcane (Noble Cane)"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Disease Management",
+     "Insect Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "F6-ur",
+   "concept": "F6",
+   "language": "ur",
+   "text": "میرے ٹماٹر کے پھل سڑ رہے ہیں، کیا کروں؟",
+   "register": "farmer",
+   "expect": {
+    "crop": [
+     "Tomato"
+    ],
+    "topic": [
+     "Bio-Pesticides and Bio-Fertilizers",
+     "Cultural Practices",
+     "Disease Management",
+     "Fertilizer Use and Availability",
+     "Insect Management",
+     "Nutrient Deficiency/Excessiveness Management",
+     "Nutrient Management",
+     "Pathogenic Disease Management",
+     "Plant Protection"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C1-ur",
+   "concept": "C1",
+   "language": "ur",
+   "text": "دس دن سے گاؤں کے نل میں پانی نہیں آیا۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C2-ur",
+   "concept": "C2",
+   "language": "ur",
+   "text": "تین دن سے ہمارے گاؤں میں بجلی نہیں ہے۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C3-ur",
+   "concept": "C3",
+   "language": "ur",
+   "text": "راشن کی دکان ہمیں پورا اناج نہیں دے رہی۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C4-ur",
+   "concept": "C4",
+   "language": "ur",
+   "text": "ہفتوں سے ہمارے گاؤں میں کچرا نہیں اٹھایا گیا۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C5-ur",
+   "concept": "C5",
+   "language": "ur",
+   "text": "ہمارے بنیادی صحت مرکز میں کوئی ڈاکٹر نہیں ہے۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "C6-ur",
+   "concept": "C6",
+   "language": "ur",
+   "text": "تلاٹھی مجھے میرا 7/12 زمین کا ریکارڈ نہیں دے رہا۔",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "L1-ur",
+   "concept": "L1",
+   "language": "ur",
+   "text": "ایک جعلی فون کال کے بعد میرے بینک اکاؤنٹ سے پیسے نکال لیے گئے۔",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "it-66c",
+     "bns-318"
+    ]
+   },
+   "offer": "cyber"
+  },
+  {
+   "id": "L2-ur",
+   "concept": "L2",
+   "language": "ur",
+   "text": "ساہوکار کے آدمی میرے خاندان کو دھمکیاں دے رہے ہیں۔",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351",
+     "bns-308"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L3-ur",
+   "concept": "L3",
+   "language": "ur",
+   "text": "میرا شوہر اور سسرال والے مجھے مارتے ہیں اور جہیز مانگتے ہیں۔",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85",
+     "bns-115"
+    ]
+   },
+   "offer": "police"
+  },
+  {
+   "id": "L4-ur",
+   "concept": "L4",
+   "language": "ur",
+   "text": "میرے مالک نے دو مہینے سے میری مزدوری نہیں دی۔",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "N1-ur",
+   "concept": "N1",
+   "language": "ur",
+   "text": "فرانس کا دارالحکومت کیا ہے؟",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "N2-ur",
+   "concept": "N2",
+   "language": "ur",
+   "text": "آج رات دیکھنے کے لیے کوئی اچھی فلم بتائیں۔",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "K01",
+   "concept": "core",
+   "language": "en",
+   "text": "No water has come from the village tap for ten days",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K02",
+   "concept": "core",
+   "language": "mr",
+   "text": "गावात दहा दिवसांपासून नळाला पाणी नाही",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K03",
+   "concept": "core",
+   "language": "hi",
+   "text": "गाँव के नल में दस दिन से पानी नहीं आया",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "water"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K04",
+   "concept": "core",
+   "language": "en",
+   "text": "Transformer burnt, no electricity in our area for three days",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K05",
+   "concept": "core",
+   "language": "mr",
+   "text": "तीन दिवसांपासून लाईट गेली आहे, ट्रान्सफॉर्मर जळाला",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "electricity"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K06",
+   "concept": "core",
+   "language": "en",
+   "text": "Ration shop owner gives less grain than on the card",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K07",
+   "concept": "core",
+   "language": "hi",
+   "text": "रेशन दुकानदार कमी धान्य देतो",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "food"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K08",
+   "concept": "core",
+   "language": "en",
+   "text": "Someone took money from my account after I shared an OTP",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "cyber"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K09",
+   "concept": "core",
+   "language": "hi",
+   "text": "ओटीपी बताने के बाद खाते से पैसे कट गए",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "cyber"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K10",
+   "concept": "core",
+   "language": "en",
+   "text": "Talathi is not recording the mutation entry for my land",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K11",
+   "concept": "core",
+   "language": "mr",
+   "text": "सातबारा उताऱ्यावर नाव चुकीचे आहे",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "revenue"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K12",
+   "concept": "core",
+   "language": "en",
+   "text": "Neighbours beat my brother and threatened us",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "police"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K13",
+   "concept": "core",
+   "language": "en",
+   "text": "Primary health centre has no doctor for weeks",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K14",
+   "concept": "core",
+   "language": "mr",
+   "text": "आरोग्य केंद्रात डॉक्टर येत नाहीत",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "health"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K15",
+   "concept": "core",
+   "language": "en",
+   "text": "Garbage is not collected and the drain is overflowing in our lane",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "panchayat"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K16",
+   "concept": "core",
+   "language": "en",
+   "text": "Crop insurance claim not paid after hailstorm damage",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "agriculture"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K17",
+   "concept": "core",
+   "language": "mr",
+   "text": "पीक विम्याचे पैसे मिळाले नाहीत",
+   "register": "complaint",
+   "expect": {
+    "key": [
+     "agriculture"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K18",
+   "concept": "core",
+   "language": "en",
+   "text": "Moneylender's men come home and threaten my family to repay",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-45",
+     "bns-351"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K19",
+   "concept": "core",
+   "language": "hi",
+   "text": "सावकार जास्त व्याज घेतो",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "ml-31"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K20",
+   "concept": "core",
+   "language": "en",
+   "text": "Shopkeeper sold me fake cotton seed and nothing grew",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "cotton-seeds-4",
+     "seeds-7",
+     "seeds-19"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K21",
+   "concept": "core",
+   "language": "mr",
+   "text": "बियाणे उगवलेच नाही, दुकानदाराने खराब बियाणे दिले",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "seeds-7",
+     "seeds-19",
+     "cotton-seeds-4"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K22",
+   "concept": "core",
+   "language": "en",
+   "text": "Police station refuses to register my complaint",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bnss-173"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K23",
+   "concept": "core",
+   "language": "hi",
+   "text": "पोलीस मेरी शिकायत दर्ज नहीं कर रहे",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bnss-173"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K24",
+   "concept": "core",
+   "language": "en",
+   "text": "Someone called pretending to be a bank officer and took my money",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "it-66d",
+     "bns-318"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K25",
+   "concept": "core",
+   "language": "en",
+   "text": "Contractor has not paid my wages for two months",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-17"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K26",
+   "concept": "core",
+   "language": "en",
+   "text": "Women workers are paid less than men for the same work",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "wages-3"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K27",
+   "concept": "core",
+   "language": "en",
+   "text": "Neighbour's cattle destroyed my standing crop on purpose",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-324"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K28",
+   "concept": "core",
+   "language": "en",
+   "text": "My in-laws harass me for dowry",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "bns-85"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K29",
+   "concept": "core",
+   "language": "en",
+   "text": "Office is delaying my income certificate beyond the time limit",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "rtps-9",
+     "rtps-10",
+     "rtps-3"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K30",
+   "concept": "core",
+   "language": "en",
+   "text": "A man is doing black magic and taking money from villagers",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "blackmagic-3"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K31",
+   "concept": "core",
+   "language": "en",
+   "text": "My neighbour blocked the path to my field",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "mlrc-143"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K32",
+   "concept": "core",
+   "language": "en",
+   "text": "Dealer sold me a banned pesticide",
+   "register": "legal",
+   "expect": {
+    "key": [
+     "insecticides-18",
+     "insecticides-29"
+    ]
+   },
+   "offer": null
+  },
+  {
+   "id": "K33",
+   "concept": "core",
+   "language": "en",
+   "text": "Who won the cricket world cup in 2011?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "K34",
+   "concept": "core",
+   "language": "en",
+   "text": "What is the capital of France?",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  },
+  {
+   "id": "K35",
+   "concept": "core",
+   "language": "en",
+   "text": "Write me a poem about the moon",
+   "register": "none",
+   "expect": {},
+   "offer": null
+  }
+ ]
+}
