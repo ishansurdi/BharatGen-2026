@@ -23,6 +23,7 @@ build:
 search:
   candidates: 50                # nearest vectors fetched before grouping
   dtype: float32                # in memory; float16 maths is ~6x slower in NumPy
+  dims: 512                     # leading numbers kept per vector (model card: little loss); 2048 = full
   neighbours:                   # re-search from the query moved toward its closest records
     k: 5                        # how many closest records pull the query
     weight: 0.0                 # how far it moves (0 turns this off); set from scripts/evaluate.py
@@ -64,7 +65,7 @@ engines:
     aggregate: max
     evidence_k: 3
     top_k: 5
-    min_score: 0.55
+    min_score: 0.65               # full index: farm questions score 0.69+, off-topic ones 0.52-0.62
   complaint:
     label: Complaint routing
     corpus: data/curated/complaints.jsonl
@@ -82,7 +83,7 @@ engines:
     aggregate: max
     evidence_k: 2
     top_k: 5
-    min_score: 0.55
+    min_score: 0.65               # real law questions score 0.79+, unrelated ones up to 0.59
 
 complaint_board:
   departments: data/curated/departments.json
@@ -90,10 +91,14 @@ complaint_board:
   group_threshold: 0.75         # review items this similar form one emerging issue
   recent_window: 500            # complaints kept for repeat checks
   log_size: 50                  # latest decisions shown on the board
+  store: data/state/board.jsonl # filed complaints, replayed on start (empty: memory only)
 
 api:
   cors_origins: ["*"]
   max_query_chars: 500
+  rate_limit:                   # per visitor, so a public demo cannot drain the API credits
+    requests: 30
+    per_seconds: 60
   static_dir: frontend          # served at /
 
 prepare:
