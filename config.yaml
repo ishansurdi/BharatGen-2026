@@ -116,9 +116,11 @@ prepare:
     skip: [Others, NA, ""]
 
 # scripts/evaluate.py: judges the answer the results page shows, in every language tested.
+# Every question calls Param 2 Embedding live; nothing is cached.
 evaluation:
   queries: eval/queries.json
   out_dir: eval
   frontend_config: frontend/js/config.js   # the answer-picking settings the page uses
   farmer_holdout: 400                      # stored farmer questions searched with their own record left out
   sweep: [0.55, 0.60, 0.65, 0.70, 0.75]    # minimum scores compared in the report
+  repeat: 50                               # questions asked twice, live, to check Param 2 gives the same answer
