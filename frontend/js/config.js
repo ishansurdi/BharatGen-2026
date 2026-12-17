@@ -52,6 +52,8 @@ export const CONFIG = {
   },
   engineOrder: ["farmer", "complaint", "legal"],
   complaintEngine: "complaint",
+  // A law match this close leads the results as the law card, with the complaint office below it.
+  lawFirstAt: 0.75,
   // National helplines shown on the home page and in the footer.
   helplines: [
     { number: "112", key: "help_emergency" },
