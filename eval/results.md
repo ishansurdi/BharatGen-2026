@@ -4,7 +4,7 @@ Complaint questions: 17. Law questions: 15. Off-topic questions: 3. Farmer leave
 
 | Setting | Complaint top-1 | Law top-1 | Law top-3 | Off-topic left unsure | Farmer top-1 same crop and topic | Farmer top-5 |
 |---|---|---|---|---|---|---|
-| plain | 100% | 93% | 100% | 100% | 65% | 82% |
-| neighbours 0.15 | 100% | 93% | 100% | 100% | 66% | 82% |
-| neighbours 0.3 | 100% | 93% | 100% | 100% | 66% | 83% |
-| neighbours 0.6 | 100% | 93% | 100% | 100% | 66% | 83% |
+| plain | 100% | 100% | 100% | 100% | 64% | 81% |
+| neighbours 0.15 | 100% | 100% | 100% | 100% | 62% | 81% |
+| neighbours 0.3 | 100% | 100% | 100% | 100% | 61% | 81% |
+| neighbours 0.6 | 94% | 100% | 100% | 100% | 61% | 80% |
