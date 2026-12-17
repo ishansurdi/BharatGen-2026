@@ -51,16 +51,17 @@ export const helpline = (number) =>
   /^[\d-]+$/.test(number ?? "") ? h("a", { href: `tel:${number.replace(/-/g, "")}` }, `${t("call")} ${number}`) : number;
 
 /** One result card for any engine, shaped by CONFIG.engines[engine]. */
-export function card(engine, result, lookups, muted = false, rank = 0) {
+export function card(engine, result, lookups, muted = false, rank = 0, { plain = false, lang } = {}) {
   const spec = CONFIG.engines[engine];
   const data = spec.lookup ? { name: result.key, ...result.record, ...lookups[spec.lookup]?.[result.key] } : result.record;
-  const meta = spec.meta.map((f) => (f === "helpline" ? helpline(data[f]) : pick(data[f]))).filter(Boolean);
+  const meta = spec.meta.map((f) => (f === "helpline" ? helpline(data[f]) : pick(data[f], lang))).filter(Boolean);
+  // plain: the answer alone, for the results page; no rank, score or matched records
   return h("article", { class: `card${muted ? " card--muted" : ""}`, style: `--i:${rank}` },
-    h("span", { class: "card__rank", "aria-hidden": "true" }, String(rank + 1).padStart(2, "0")),
-    h("div", { class: "card__top" }, h("h3", { class: "card__title" }, pick(data[spec.title])), match(result.score)),
-    h("p", { class: "card__body", lang: spec.bodyLang ?? null }, pick(data[spec.body]) ?? ""),
+    !plain && h("span", { class: "card__rank", "aria-hidden": "true" }, String(rank + 1).padStart(2, "0")),
+    h("div", { class: "card__top" }, h("h3", { class: "card__title" }, pick(data[spec.title], lang)), !plain && match(result.score)),
+    h("p", { class: "card__body", lang: spec.bodyLang ?? null }, pick(data[spec.body], lang) ?? ""),
     meta.length > 0 && h("div", { class: "card__meta" }, meta.map((m) => h("span", {}, m))),
-    spec.evidence && result.evidence?.length > 1 && evidenceList(result.evidence, spec.evidence));
+    !plain && spec.evidence && result.evidence?.length > 1 && evidenceList(result.evidence, spec.evidence));
 }
 
 /** A titled block of results from one engine, with a warning when nothing is confident. */
