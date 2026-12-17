@@ -8,7 +8,7 @@ import numpy as np
 
 from backend.config import Config, settings
 from backend.corpus import Corpus
-from backend.vector_index import VectorIndex
+from backend.vector_index import VectorIndex, shorten
 
 DEVANAGARI = re.compile(r"[ऀ-ॿ]")
 
@@ -37,6 +37,7 @@ class Engine:
         self.indexes = [self.index, *extras]
 
     def search(self, query: np.ndarray, lang: str | None = None, skip_owner: int | None = None) -> dict:
+        query = shorten(query, self.index.vectors.shape[1])
         best = self._nearest(query, skip_owner)
         groups: dict[str, list[tuple[float, int]]] = defaultdict(list)
         for owner, score in best.items():
