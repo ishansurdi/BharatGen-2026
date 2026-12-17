@@ -23,6 +23,33 @@ build:
 search:
   candidates: 50                # nearest vectors fetched before grouping
   dtype: float32                # in memory; float16 maths is ~6x slower in NumPy
+  neighbours:                   # re-search from the query moved toward its closest records
+    k: 5                        # how many closest records pull the query
+    weight: 0.0                 # how far it moves (0 turns this off); set from scripts/evaluate.py
+    blend: 0.5                  # ranking = (1 - blend) * first score + blend * moved score
+
+# The question's language, so the answer is shown in it (plain code, run with every search).
+language:
+  default: en
+  shown: [en, mr, hi]           # languages the stored records are written in
+  fallback: en                  # shown for any other language
+  scripts:                      # first script found decides; "deva" is split into Marathi or Hindi
+    deva: "[\u0900-\u097F]"
+    ta: "[\u0B80-\u0BFF]"
+    te: "[\u0C00-\u0C7F]"
+    kn: "[\u0C80-\u0CFF]"
+    ml: "[\u0D00-\u0D7F]"
+    gu: "[\u0A80-\u0AFF]"
+    pa: "[\u0A00-\u0A7F]"
+    bn: "[\u0980-\u09FF]"
+    or: "[\u0B00-\u0B7F]"
+    ur: "[\u0600-\u06FF]"
+  markers:
+    mr: [आहे, आहेत, नाही, नाहीत, माझा, माझी, माझे, माझ्या, आमच्या, आमचे, आमचा, काय, कसे, कुठे, मध्ये, होत, पडत, करावे, द्यावे, मिळाला, मिळाले, मिळत, गेली, गेले, आले, झाले, आणि, पण, किंवा, तर, खूप]
+    hi: [है, हैं, नहीं, मेरा, मेरी, मेरे, हमारे, हमारा, हमारी, क्या, कैसे, कहाँ, में, रहा, रही, रहे, करें, दें, मिला, मिली, गया, गई, आया, हुआ, और, लेकिन, या, तो, बहुत, को, से, का, की, के]
+  endings:
+    mr: [ाचा, ाची, ाचे, ाला, ्या, ंना, ांचे]
+    hi: [ियाँ, ाएँ, ोंगे]
 
 engines:
   farmer:
@@ -30,6 +57,10 @@ engines:
     corpus: data/clean/farmer.jsonl
     text_fields: [question]
     group_by: answer_key        # one card per distinct answer
+    extra_indexes: [answer]     # farmer answers embedded too (scripts/build_index.py farmer --field answer)
+    language_field: answer      # among near-equal answers, one in the asker's language goes first
+    language_margin: 0.02
+    devanagari_readers: [mr, hi]
     aggregate: max
     evidence_k: 3
     top_k: 5
