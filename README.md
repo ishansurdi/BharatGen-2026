@@ -25,7 +25,7 @@ Built for **BharatGen Embeddathon 2026**, Problem Statement 1, Techfest 2026-27,
 6. [Every Param 2 model call](#6-every-param-2-model-call)
 7. [Data](#7-data)
 8. [Engineering decisions](#8-engineering-decisions)
-9. [How we built it](#9-how-we-built-it)
+9. [How I built it](#9-how-i-built-it)
 10. [Run it yourself](#10-run-it-yourself)
 11. [Repository layout](#11-repository-layout)
 12. [Rules compliance](#12-rules-compliance)
@@ -64,10 +64,7 @@ The Embeddathon asks for a product that **finds and shows the right existing con
 
 ## 3. What Sahayak does
 
-> **[Diagram 1: System overview]**: *to be added*
-> `docs/diagrams/01-system-overview.png`
->
-> ![System overview](docs/diagrams/01-system-overview.png)
+![System overview](docs/diagrams/01-system-overview.png)
 
 **Search.** One box. Sahayak searches all three collections at once and shows **one answer**:
 
@@ -76,7 +73,7 @@ The Embeddathon asks for a product that **finds and shows the right existing con
 | A crop, a pest, a price, livestock | The closest Kisan Call Centre expert answer, with the crop and topic |
 | A public service that failed | The right department, what it handles, its helpline and portal, and a button to file the complaint |
 | A wrong done to the person | The law card: act, section number, central or Maharashtra, and a plain-words summary. Underneath is **"Register a complaint"**, naming the office to go to (Cyber Crime and 1930 for fraud, Police for threats) |
-| Nothing we hold (cricket scores, a movie tip) | Nothing. Sahayak says it has no confident answer rather than guess |
+| Nothing I hold (cricket scores, a movie tip) | Nothing. Sahayak says it has no confident answer rather than guess |
 
 **Department board.** Filed complaints are routed to departments live, with an animated routing view and a decision log. It also shows:
 - **repeat detection:** a complaint 90% similar to a recent one is flagged as a repeat;
@@ -98,7 +95,7 @@ The Embeddathon asks for a product that **finds and shows the right existing con
 
 Every question was sent to **Param 2 live**, with no cache, and judged on **the one answer the page actually shows**.
 
-| What we measured | Result |
+| What I measured | Result |
 |---|---|
 | Law questions: need served | **90%** |
 | Law questions: correct section in the top 3 | **98%** |
@@ -122,10 +119,7 @@ Every question was sent to **Param 2 live**, with no cache, and judged on **the 
 
 ### Build time: turn records into vectors, once
 
-> **[Diagram 2: Build pipeline]**: *to be added*
-> `docs/diagrams/02-build-pipeline.png`
->
-> ![Build pipeline](docs/diagrams/02-build-pipeline.png)
+![Build pipeline](docs/diagrams/02-build-pipeline.png)
 
 1. **Clean** (`scripts/prepare_kcc.py`, no model):
    - 3,60,071 raw KCC records go in.
@@ -142,10 +136,7 @@ Every question was sent to **Param 2 live**, with no cache, and judged on **the 
 
 ### Query time: one model call, three searches, one answer
 
-> **[Diagram 3: Query flow]**: *to be added*
-> `docs/diagrams/03-query-flow.png`
->
-> ![Query flow](docs/diagrams/03-query-flow.png)
+![Query flow](docs/diagrams/03-query-flow.png)
 
 1. **Embed the question.** One Param 2 call with the query instruction *"Retrieve text based on user query."*
 2. **Shorten to 512 dimensions.** Param 2 is a Matryoshka model: its leading 512 numbers carry almost all the meaning (see § 8). Stored vectors are shortened the same way and re-normalised.
@@ -159,10 +150,7 @@ Every question was sent to **Param 2 live**, with no cache, and judged on **the 
 
 ### Choosing what to show
 
-> **[Diagram 4: Answer decision]**: *to be added*
-> `docs/diagrams/04-answer-decision.png`
->
-> ![Answer decision](docs/diagrams/04-answer-decision.png)
+![Answer decision](docs/diagrams/04-answer-decision.png)
 
 - **No engine confident:** show "no confident answer". This is how off-topic questions are held back (97%).
 - **Otherwise:** show the highest-scoring confident engine's best record.
@@ -171,10 +159,7 @@ Every question was sent to **Param 2 live**, with no cache, and judged on **the 
 
 ### Deployment
 
-> **[Diagram 5: Deployment]**: *to be added*
-> `docs/diagrams/05-deployment.png`
->
-> ![Deployment](docs/diagrams/05-deployment.png)
+![Deployment](docs/diagrams/05-deployment.png)
 
 | Part | Where |
 |---|---|
@@ -213,7 +198,7 @@ Language detection, grouping, cut-offs and the answer rule are plain code that r
 | Kisan Call Centre questions and answers, Maharashtra, 2024–2026 | [data.gov.in](https://www.data.gov.in/resource/kisan-call-centre-kcc-transcripts-farmers-queries-answers) / [AIKosh](https://aikosh.indiaai.gov.in/home/datasets/details/kisan_call_centre_kcc_transcripts_of_farmers_queries_and_answers.html), Ministry of Agriculture & Farmers Welfare | Government Open Data Licence – India | 1,61,785 records after cleaning |
 | Central acts (BNS, BNSS, IT Act, Consumer Protection, Seeds, Insecticides, Essential Commodities, Code on Wages) | [India Code](https://www.indiacode.nic.in), MHA, ministry websites | Copyright Act s.52(1)(q): acts published with original commentary | 20 sections |
 | Maharashtra acts (Money-Lending, Land Revenue Code, Right to Public Services, APMC, Black Magic, Cotton Seeds) | [Law & Judiciary Department, Maharashtra](https://lj.maharashtra.gov.in) | as above | 13 sections |
-| Plain-words summaries, example situations, complaint examples, department descriptions | Written by the team for this project | Apache-2.0, with the code | 33 summaries, 62 complaints, 9 departments |
+| Plain-words summaries, example situations, complaint examples, department descriptions | Written by me for this project | Apache-2.0, with the code | 33 summaries, 62 complaints, 9 departments |
 | Helplines and portals | Official portals: cybercrime.gov.in, pmfby.gov.in, consumerhelpline.gov.in, pgportal.gov.in, grievances.maharashtra.gov.in and others | Public information | 9 departments |
 
 Every source and link is listed in [`DATA_SOURCES.md`](DATA_SOURCES.md). Datasets under non-commercial licences were avoided, as the organisers advised.
@@ -226,7 +211,7 @@ Every source and link is listed in [`DATA_SOURCES.md`](DATA_SOURCES.md). Dataset
 | **Retrieve, never generate** | Every answer is a real expert answer, office or law section, traceable to its source | – |
 | **One `Engine` class, three configs** | Farmer, complaint and law search differ only in corpus, grouping and cut-off, all in `config.yaml`. A new register is a config block, not new code | `backend/engine.py` |
 | **Every setting in one file** | Cut-offs, dimensions, rate limits and evaluation settings live in `config.yaml` (backend) and `frontend/js/config.js` (page). Nothing is hard-coded | – |
-| **512 of 2,048 dimensions** | Param 2 is trained Matryoshka-style. Our tests: farmer hold-out 67.5% at 2,048, 67.0% at 1,024, 67.8% at 512. 4× less memory and upload, same quality | build-time check |
+| **512 of 2,048 dimensions** | Param 2 is trained Matryoshka-style. My tests: farmer hold-out 67.5% at 2,048, 67.0% at 1,024, 67.8% at 512. 4× less memory and upload, same quality | build-time check |
 | **float16 on disk, float32 in memory** | Half the storage. NumPy float16 maths is about 6× slower, so vectors are widened once at load | `config.yaml` → `storage`, `search` |
 | **Per-engine cut-offs** | Real farm questions score 0.69+ and off-topic ones 0.52–0.62. At 0.65, off-topic questions are held back 97% of the time while needs served stays at its peak | `eval/results.md` § 7 |
 | **Law first at 0.75** | For fraud, threats and dowry, people must first know it's a crime, then where to go. Both appear on one page | § 5 |
@@ -234,7 +219,7 @@ Every source and link is listed in [`DATA_SOURCES.md`](DATA_SOURCES.md). Dataset
 | **Same rule in page and evaluation** | The evaluation reads `lawFirstAt` and the engine order from `frontend/js/config.js` and judges exactly what users see | `scripts/evaluate.py` → `ResultsPage` |
 | **Resumable builds** | 1,61,785 texts are embedded in saved parts of 2,000, so a dropped connection never restarts the build | `scripts/build_index.py` |
 
-## 9. How we built it
+## 9. How I built it
 
 **16 December, before 6 pm: plan only.**
 - Read the Param 2 model card. Took from it the query instruction, the Matryoshka dimensions and dot-product similarity.
@@ -257,14 +242,11 @@ Every source and link is listed in [`DATA_SOURCES.md`](DATA_SOURCES.md). Dataset
    - Added realistic typing: code-mixing, Latin letters, two needs in one question, typos and long stories.
    - Param 2 is called live, with 95% intervals, calibration, failure analysis and a stability check.
 
-**Things we tried and set aside.**
+**Things I tried and set aside.**
 - **Neighbour re-search:** the query is moved toward its nearest records and searched again. It's built and configurable (`search.neighbours`) but off (`weight: 0.0`), because it didn't improve the hold-out.
 - **A second farmer index of embedded answers:** supported (`extra_indexes`) but not built, to save API credits.
 
-> **[Diagram 6: Evaluation pipeline (optional)]**: *to be added*
-> `docs/diagrams/06-evaluation.png`
->
-> ![Evaluation pipeline](docs/diagrams/06-evaluation.png)
+![Evaluation pipeline](docs/diagrams/06-evaluation.png)
 
 ## 10. Run it yourself
 
@@ -359,11 +341,11 @@ DATA_SOURCES.md       every data source and link
 
 ## 13. Credits and acknowledgements
 
-**Built by:** [@ishansurdi](https://github.com/ishansurdi) <!-- add team members' names here -->
+**Built by:** [@ishansurdi](https://github.com/ishansurdi)
 
 **Model:** **Param 2 Embedding** (`bharatgenai/Param2-Embedding-1.4B`) by **BharatGen**, the Government of India's initiative for sovereign multilingual AI, accessed through the BharatGen API provided for the Embeddathon.
 
-**Event:** **BharatGen Embeddathon 2026**, Techfest 2026-27, **IIT Bombay**. Thanks to the BharatGen team for the workshop, the model card, and answering our questions during the build.
+**Event:** **BharatGen Embeddathon 2026**, Techfest 2026-27, **IIT Bombay**. Thanks to the BharatGen team for the workshop, the model card, and answering my questions during the build.
 
 **Data:**
 - Kisan Call Centre transcripts: Department of Agriculture & Farmers Welfare, Government of India, through data.gov.in and AIKosh (IndiaAI).
@@ -383,4 +365,4 @@ DATA_SOURCES.md       every data source and link
 - [Mukta](https://fonts.google.com/specimen/Mukta) typeface by Ek Type: SIL Open Font License.
 - [Hugging Face Spaces](https://huggingface.co/spaces): hosting.
 
-**Licence:** code and team-written content are released under **Apache-2.0** (see [`LICENSE`](LICENSE)). Act texts and KCC data remain under their original terms, listed above.
+**Licence:** code and the content I wrote are released under **Apache-2.0** (see [`LICENSE`](LICENSE)). Act texts and KCC data remain under their original terms, listed above.
