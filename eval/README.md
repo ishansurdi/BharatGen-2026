@@ -1,119 +1,134 @@
 # Sahayak: evaluation metrics
 
-We judged the answer the results page actually shows: one question in, one answer out. The rule that picks it is the same as the page's (`frontend/js/views/results.js`).
+We judged the answer the results page actually shows: one question in, one answer out. The rule that picks it is the page's own (`frontend/js/views/results.js`).
 
-- **Questions:** 449 in all.
-  - 414 come from 18 test questions written in **English and all 22 scheduled languages of India**.
-  - 35 are an earlier set in English, Marathi and Hindi.
-- **Model:** Param 2 Embedding is the only model used. Each question was embedded once and cached, so re-running makes no model calls.
-- **Data:** the same as the live demo.
-  - 1,61,785 Kisan Call Centre answers;
-  - 62 complaint examples covering 9 departments;
-  - 33 central and Maharashtra law sections.
+**909 questions** in **English and all 22 scheduled languages of India**, typed **8 different ways**. Every question called **Param 2 Embedding live**: 959 calls in all, none served from a cache, and none failed.
 
 | File | What it holds |
 |---|---|
-| [`queries.json`](queries.json) | Every test question, its language and script, and what a correct answer must match |
-| [`outputs.csv`](outputs.csv) / [`outputs.jsonl`](outputs.jsonl) | One row per question: the language we detected, the register and record shown, its score, whether the complaint section appeared, right or wrong, and timings |
-| [`results.md`](results.md) | Every table: by language, by register, where answers went, a question-by-language grid, cut-off sweep, farmer hold-out, speed and the copy check |
+| [`queries.json`](queries.json) | Every question: its language, script, way of typing, and what a correct answer must match |
+| [`outputs.csv`](outputs.csv) / [`outputs.jsonl`](outputs.jsonl) | One row per question: the language we detected, the register and record shown, the score, the margin to the next register, the complaint section, right or wrong, and Param 2 call time |
+| [`results.md`](results.md) | Every table: by way of typing, language and register; a question-by-language grid; agreement across languages; cut-off sweep; score calibration; failure analysis; farmer hold-out; model speed and stability |
+| [`figures/`](figures) | The three charts below |
 
-To reproduce: `python scripts/evaluate.py`. It writes the three output files. Settings are under `evaluation` in `config.yaml`.
+To reproduce: `python scripts/evaluate.py`. It needs `PARAM_API_KEY` and takes about 17 minutes, almost all of it waiting on Param 2. Settings are under `evaluation` in `config.yaml`.
 
-## Headline (414 questions, 23 languages)
+## What was tested
 
-| Metric | Result |
+- **28 questions in all 23 languages (644).**
+  - 10 farmer questions: soybean, cotton, onion price, wheat fertiliser, sugarcane termites, tomato rot, chickpea wilt, paddy spots, chilli leaf curl, a sick cow.
+  - 8 complaints: water, electricity, ration shop, garbage, no doctor, 7/12 extract, crop insurance, street lights.
+  - 7 law questions: fake bank call, moneylender threats, dowry, unpaid wages, seeds that didn't germinate, a blocked field path, a trader who didn't pay.
+  - 3 off-topic questions: the capital of France, a movie tip, a cricket score.
+- **The same needs typed the way people really type (230)**, 10 per language:
+  - mixed with English words (*"मेरे soybean की leaves yellow हो रही हैं"*);
+  - written in Latin letters (*"aaj kandyacha bhav kay ahe"*);
+  - two needs in one question (*cotton pest **and** no water in the tap*);
+  - a few keywords (*"टमाटर सड़न दवा"*);
+  - spelling mistakes with no punctuation;
+  - a long story with the question at the end;
+  - mixed with Hindi.
+- **35 earlier questions** in English, Marathi and Hindi.
+
+**Data:** the same as the live demo.
+- 1,61,785 Kisan Call Centre answers;
+- 62 complaint examples covering 9 departments;
+- 33 central and Maharashtra law sections.
+
+## Headline
+
+| Metric | Result (95% interval) |
 |---|---|
-| **Need served**: the right answer, or for a complaint, the right office | **81%** |
-| Answer correct: the shown answer is exactly what was expected | 70% |
-| Shown from the right register (farmer, complaint or law) | 85% |
-| Correct record ranked first within the expected register | 80% |
-| Correct record in the top 3 within the expected register | 87% |
-| Mean reciprocal rank within the expected register | 0.84 |
-| Off-topic questions correctly left unanswered | 96% |
+| **Need served**: the right answer, or for a complaint, the right office | **73%** (71–76%) |
+| Answer correct: the first thing shown is an expected record | 63% (60–66%) |
+| Shown from the right register (farmer, complaint or law) | 82% |
+| Correct record ranked first / in the top 3 within its register | 72% / 83% (MRR 0.77) |
+| Off-topic questions left unanswered | **97%** (90–99%) |
+| Answerable questions left unanswered | 2% |
 | Law answers that also offered the right complaint office | 94% |
-| Complaints where the right office was shown | 93% |
-| Answerable questions left unanswered | 1% |
-| Search time once the question's vector is known (median / 95th percentile) | 26 ms / 30 ms |
-| Param 2 call for one question, network included (median / 95th percentile) | 92 ms / 587 ms |
-
-The 35 earlier English, Marathi and Hindi questions are 100% served. All of them rank the right record first (top-1 100%, MRR 1.00), and every off-topic one is left unanswered.
+| Same question asked twice: identical vector and identical answer | 50 of 50 (similarity 1.0000) |
+| Param 2 call, network included (median / 95th percentile) | 571 ms / 2.6 s |
+| Search once the vector is back (median) | 30 ms |
 
 ## By register
 
-| Register | Questions | Need served | Answer correct | Right register | Top-1 in register | Top-3 in register |
-|---|---|---|---|---|---|---|
-| Law | 92 | 92% | 92% | 97% | 95% | 99% |
-| Complaint | 138 | 93% | 61% | 65% | 94% | 100% |
-| Farmer | 138 | 56% | 56% | 98% | 56% | 66% |
-| Off-topic | 46 | 96% held back | – | – | – | – |
+| Register | Questions | Need served | Top-1 in register | Top-3 in register | Wrong shown |
+|---|---|---|---|---|---|
+| Law | 222 | **90%** | 92% | 98% | 9% |
+| Complaint | 270 | **88%** | 89% | 100% | 11% |
+| Off-topic | 72 | **97%** held back | – | – | 3% |
+| Farmer | 345 | 46% | 45% | 60% | 51% |
 
-**Complaints.** For "less grain from the ration shop" and "the Talathi won't give my 7/12", the law section scores higher than the complaint, so the page shows the law (Essential Commodities Act s.7, MLRC s.155) and lists the right office in its "Register a complaint" section. The **Need served** column counts that as served. **Answer correct** does not, because it counts only the record shown first.
+Law and complaint questions are served about 9 times in 10 in every language. Farmer questions are the weak part, covered under "What we saw" below.
 
 ## By language
 
-Stored records are in English, Marathi and Hindi. Questions in the other 20 languages still find them, because Param 2 places all languages in one shared vector space.
+![Need served by language](figures/by_language.png)
 
-| Language | Checked by a speaker | Answer correct | Need served | Top-1 in register | Unanswered | Off-topic held back | Language detected |
-|---|---|---|---|---|---|---|---|
-| English (en) | yes | 89% | 100% | 100% | 0% | 100% | 100% |
-| Bengali (bn) | no | 83% | 94% | 94% | 0% | 100% | 100% |
-| Hindi (hi) | yes | 83% | 94% | 94% | 0% | 100% | 100% |
-| Dogri (doi) | no, low confidence | 78% | 89% | 88% | 0% | 100% | script only |
-| Gujarati (gu) | no | 78% | 89% | 88% | 0% | 100% | 100% |
-| Kannada (kn) | no | 78% | 89% | 88% | 0% | 100% | 100% |
-| Maithili (mai) | no | 78% | 89% | 88% | 0% | 100% | script only |
-| Malayalam (ml) | no | 78% | 89% | 88% | 0% | 100% | 100% |
-| Punjabi (pa) | no | 78% | 89% | 88% | 0% | 100% | 100% |
-| Telugu (te) | no | 78% | 89% | 88% | 0% | 100% | 100% |
-| Urdu (ur) | no | 78% | 89% | 88% | 0% | 100% | 100% |
-| Assamese (as) | no | 72% | 83% | 81% | 0% | 100% | script only |
-| Konkani (kok) | no | 72% | 83% | 81% | 0% | 100% | script only |
-| Marathi (mr) | yes | 72% | 83% | 81% | 0% | 100% | 100% |
-| Nepali (ne) | no | 72% | 83% | 81% | 0% | 100% | script only |
-| Tamil (ta) | no | 72% | 83% | 81% | 0% | 100% | 100% |
-| Kashmiri (ks) | no, low confidence | 67% | 78% | 75% | 6% | 100% | script only |
-| Bodo (brx) | no, low confidence | 61% | 72% | 69% | 0% | 100% | script only |
-| Odia (or) | no | 61% | 72% | 69% | 0% | 100% | 100% |
-| Sanskrit (sa) | no | 61% | 72% | 69% | 0% | 100% | script only |
-| Manipuri (mni) | no, low confidence | 56% | 67% | 62% | 6% | 100% | script only |
-| Sindhi (sd) | no | 39% | 50% | 50% | 0% | 50% | script only |
-| Santali (sat) | no, low confidence | 28% | 33% | 50% | 6% | 50% | no |
+Each bar is one language's share of needs served, and the line is its 95% interval. **20 of 23 languages serve 63–98% of needs**, although only English, Hindi and Marathi are in the stored records. The other 20 reach the same records through Param 2's shared vector space; nothing is translated.
 
-**Language detected** is plain code that reads the writing system; no model is involved. It names the exact language for 13 of the 23. Languages that share a script with one we name are reported as that one:
-- Dogri, Maithili, Konkani, Nepali, Sanskrit and Bodo as Hindi or Marathi;
-- Assamese and Manipuri as Bengali;
-- Kashmiri and Sindhi as Urdu.
+Full per-language tables are in [`results.md`](results.md) § 3. They include top-1, MRR, wrong answers, unanswered questions, off-topic held back, mean score and language detection.
 
-Santali's Ol Chiki script isn't recognised. Detection only decides which language a record is shown in; it never changes which records are found.
+## By way of typing
 
-## Other checks
+![Need served by way of typing](figures/by_typing.png)
 
-| Check | Result |
-|---|---|
-| Farmer hold-out: 400 stored questions, each searched with its own record removed. Correct answer is about the same crop, ranked first | 82% |
-| The same, same crop and same topic, ranked first / in the top 5 | 62% / 80% |
-| Minimum-score sweep, cut-off 0.55 / 0.65 / 0.75: answers correct | 64% / **70%** / 59% |
-| The same sweep: off-topic held back | 37% / **96%** / 100% |
-| Mean score of correct answers vs wrong answers | 0.788 vs 0.763 |
-| Test questions close to a stored complaint example (similarity 0.95 or above) | 0 of 449 (highest 0.949, median 0.673) |
+| Way of typing | Need served | Plain questions, same needs |
+|---|---|---|
+| Spelling mistakes, no punctuation | 96% | 100% |
+| Mixed with English words | 93% | 91% |
+| Two needs in one question | 85% (one need met) | 89% |
+| A few keywords | 57% | 61% |
+| Written in Latin letters | 54% | 76% |
+| Mixed with Hindi | 52% | 87% |
+| Long story, question at the end | 43% | 52% |
 
-The product uses a 0.65 cut-off for farmer and law answers and 0.60 for complaints. In the sweep, 0.65 gives the most correct answers while holding back 96% of off-topic questions.
+Each way of typing covers one or two needs per language, so it is compared with the plain questions for the same needs (right-hand column), not with the overall plain average.
+
+## Can the score be trusted?
+
+![Scores of shown answers and the cut-off sweep](figures/scores_and_cutoff.png)
+
+| Score of the shown answer | Answers | Right |
+|---|---|---|
+| 0.60–0.70 | 119 | 49% |
+| 0.70–0.75 | 180 | 61% |
+| 0.75–0.80 | 251 | 71% |
+| 0.80–0.85 | 179 | 89% |
+| 0.85 and above | 94 | **99%** |
+
+The score is well calibrated: the higher it is, the more often the answer is right. On the right-hand chart, the 0.65 cut-off used by the product is where off-topic questions are almost all held back (97%) and needs served is still at its peak. At 0.60, a third of off-topic questions get through; at 0.70, 16% of real questions go unanswered.
+
+## What we saw
+
+1. **Meaning beats wording for laws and complaints.** For 16 of 28 questions, at least 80% of the 23 languages landed on the same answer. These include the fake bank call, water, no doctor, the blocked path and the trader who didn't pay, each at 96–100% (`results.md` § 6).
+2. **Mixing English in does no harm.** *"मेरे soybean की leaves yellow…"* is served 93% of the time, about the same as plain text, because the English crop name matches stored records directly. Spelling mistakes did no harm either (96%).
+3. **Latin letters hurt.** *"aaj kandyacha bhav kay ahe"* (Marathi written in Latin letters) is served 54% of the time, against 76% in the language's own script. Romanised onion price is served in only 2 of 23 languages.
+4. **Long stories bury the question.** When the need comes after a backstory, the backstory wins: a wheat question that mentions last year's soybean loss gets a soybean answer. This is the weakest way of typing, at 43%.
+5. **Two needs in one question get one answer.** 85% of these get one need right, but only 22% get both on the page (an answer plus the right office below it). The page shows one answer and one office, by design.
+6. **Farmer answers are the weak spot.** 93% of farmer questions get a farmer answer, but the crop is often wrong: 174 of the 241 failures are a farmer answer about another crop. The KCC data has 1,61,785 short logs across hundreds of crops. Common crops do well (soybean 20 of 23 languages, cotton 17), while chickpea, paddy, chilli and sugarcane don't (1–4 of 23). The most confident wrong answers are wheat questions answered about sorghum or maize fertiliser (score up to 0.87).
+7. **Hard to read in some languages.** Santali (34%, in Ol Chiki letters mapped from Latin), Sindhi (53%) and Manipuri (58%) are lowest. In these, both off-topic and real questions drift toward farmer records. Their 95% intervals overlap the middle languages, but the drop is consistent across questions.
+8. **The model is stable.** 50 questions asked twice returned identical vectors and identical answers. All 959 calls succeeded. One call took 51 s because of retries on the API side, while the median was 0.57 s.
 
 ## What each metric means
 
-- **Answer correct:** the first thing the page shows is what the question expects. For a farmer answer, the record's crop must match; KCC answers are written differently on every call, so exact text can't be checked. For a complaint, the department must match. For law, one of the listed sections must match. For an off-topic question, nothing must be shown.
-- **Need served:** the same, except that a complaint also counts when the right office appears in the "Register a complaint" section under a law answer.
-- **Crop and topic correct:** for a farmer answer, the KCC topic (pest control, nutrients, market price and so on) must match as well as the crop.
-- **Right register:** the answer came from the expected register (farmer, complaint or law).
-- **Top-1 / top-3 in register, MRR:** where the first correct record ranks within the expected register's own list, whatever the page shows first. MRR is the average of 1 divided by that rank, and 0 when the correct record isn't listed.
-- **Wrong shown / unanswered:** for questions that have an answer, how often the page showed a wrong one, and how often it showed nothing.
-- **Off-topic held back:** questions with no answer in the data (the capital of France, a movie tip) for which the page showed nothing.
-- **Complaint offer correct:** for law questions that need a complaint (fraud, threats, dowry), the "Register a complaint" section named the expected office (Cyber Crime or Police).
+- **Need served:** the first answer shown is what the question expects. For a complaint, the right office also counts when it appears in the "Register a complaint" section under a law or farmer answer. For an off-topic question, nothing must be shown.
+- **Answer correct:** the first answer shown matches exactly what was expected:
+  - farmer answers: the record's crop;
+  - complaints: the department;
+  - law: one of the listed sections;
+  - two-need questions: either need.
 
-## Limits, stated plainly
+  KCC answers are worded differently on every call, so farmer answers are judged by crop.
+- **Right register:** the answer came from the expected register: farmer, complaint or law.
+- **Top-1 / top-3, MRR:** where the first correct record ranks within the expected register's own list, whatever the page shows first. MRR is the average of 1 divided by that rank.
+- **Off-topic held back:** questions with no answer in the data for which the page showed nothing.
+- **95% interval:** the Wilson score interval for a proportion. With 38 questions per language, an interval is about ±14 points.
 
-- **Who wrote the questions.** The team wrote all of them, and none were copied from the stored records (see the copy check above). Only English, Hindi and Marathi were checked by speakers. Bodo, Dogri, Kashmiri, Manipuri and Santali are low confidence: their lower scores partly measure our imperfect writing, not the model. Santali was written in Latin letters and converted to Ol Chiki mechanically.
-- **Small number per language.** Each language has 18 questions, so one question is about 6 percentage points. Differences between languages under about 12 points are within noise.
-- **Weakest farmer questions.** "Termites in sugarcane" is correct in 2 of 23 languages; most get an answer about a different crop's pests. Onion price and wheat fertiliser are correct in 12 of 23.
-- **Answer language.** Answers are only in English, Marathi or Hindi, because that is how the records are stored. A Tamil speaker finds the right record but reads it in Marathi or English. Nothing is translated, since no other model is allowed.
-- **Vector length.** Vectors are shortened to 512 of Param 2's 2,048 dimensions, which the model card supports. On this test set that gave the same complaint and law scores as 1,024 dimensions, and farmer scores within noise.
+## Limits
+
+- **Who wrote the questions:** the team, without copying stored records. Santali was written in Latin letters and mapped mechanically to Ol Chiki. Bodo, Dogri, Kashmiri and Manipuri wording may read stiffly to native speakers.
+- **Sample size:** each language has 38 questions and each way of typing 23–46. Differences between languages under about 15 points are within noise.
+- **Detection:** language detection reads the script, without a model. It names the exact language for 13 of 23 and the script for 22 of 23 (Ol Chiki isn't recognised). It only decides which language a record is shown in, never which records are found.
+- **Answer language:** answers are shown in English, Marathi or Hindi, because the records are stored that way. Nothing is translated, since Param 2 Embedding is the only model allowed.
+- **Speed:** Param 2 call times depend on the API's load on the day. In this run the median was 571 ms; in an earlier run it was 92 ms.
