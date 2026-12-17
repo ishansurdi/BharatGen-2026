@@ -35,7 +35,7 @@ language:
   shown: [en, mr, hi]           # languages the stored records are written in
   fallback: en                  # shown for any other language
   scripts:                      # first script found decides; "deva" is split into Marathi or Hindi
-    deva: "[\u0900-\u097F]"
+    deva: "[\u0900-\u0963\u0966-\u097F]"   # leaves out the danda (।), which Bengali, Odia and Punjabi also use
     ta: "[\u0B80-\u0BFF]"
     te: "[\u0C00-\u0C7F]"
     kn: "[\u0C80-\u0CFF]"
@@ -114,3 +114,11 @@ prepare:
     out: frontend/data/insights.json
     top_n: 8
     skip: [Others, NA, ""]
+
+# scripts/evaluate.py: judges the answer the results page shows, in every language tested.
+evaluation:
+  queries: eval/queries.json
+  out_dir: eval
+  frontend_config: frontend/js/config.js   # the answer-picking settings the page uses
+  farmer_holdout: 400                      # stored farmer questions searched with their own record left out
+  sweep: [0.55, 0.60, 0.65, 0.70, 0.75]    # minimum scores compared in the report
