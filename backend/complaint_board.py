@@ -22,9 +22,30 @@ class ComplaintBoard:
         self.recent: deque[tuple[np.ndarray, dict]] = deque(maxlen=cfg.recent_window)
         self.log: deque[dict] = deque(maxlen=cfg.log_size)
         self.filed = 0
+        self.store = path(cfg.store) if cfg.get("store") else None
+        self._replay()
 
     def route(self, text: str, query: np.ndarray, result: dict) -> dict:
-        """Assign a complaint from an Engine result, or send it to human review."""
+        """Assign a complaint from an Engine result, or send it to human review, and save it."""
+        entry = self._apply(text, query, result)
+        if self.store:
+            self.store.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.store, "a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"text": text, "result": result,
+                                     "vector": np.round(query.astype(float), 5).tolist()}, ensure_ascii=False) + "\n")
+        return entry
+
+    def _replay(self) -> None:
+        """Rebuild the board from saved complaints, so a restart keeps it."""
+        if not (self.store and self.store.exists()):
+            return
+        with open(self.store, encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    row = json.loads(line)
+                    self._apply(row["text"], np.asarray(row["vector"], dtype=np.float32), row["result"])
+
+    def _apply(self, text: str, query: np.ndarray, result: dict) -> dict:
         ranked = result["results"]
         self.filed += 1
         entry = {"id": f"C-{self.filed:04d}", "time": datetime.now(timezone.utc).isoformat(timespec="seconds"),
