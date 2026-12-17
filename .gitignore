@@ -17,3 +17,7 @@ data/vectors/
 
 # Local editor and preview settings
 .claude/
+
+# Filed complaints from local runs
+data/state/
+deploy/data/
