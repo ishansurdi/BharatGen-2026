@@ -198,8 +198,8 @@ export function setLang(code) {
 export const t = (key) => STRINGS[lang]?.[key] ?? STRINGS.en[key] ?? key;
 
 /** A data value that may be {en, mr, hi}: pick the current language. */
-export const pick = (value) =>
-  value && typeof value === "object" && !Array.isArray(value) ? value[lang] ?? value.en ?? "" : value;
+export const pick = (value, want = lang) =>
+  value && typeof value === "object" && !Array.isArray(value) ? value[want] ?? value[lang] ?? value.en ?? "" : value;
 
 /** A number written the Indian way (1,61,785). */
 export const num = (n) => new Intl.NumberFormat("en-IN").format(n);
